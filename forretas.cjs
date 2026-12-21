@@ -105,7 +105,8 @@ function normShop(raw){
    const prodTitle=String(ld.name||$('h1').first().text()||'').replace(/\s+/g,' ').trim()
    if(!prodTitle||NOT_LAPTOP_ITEM.test(prodTitle))continue
    const ean=String(ld.gtin13||ld.gtin||'').replace(/\D/g,'')||undefined
-   const img=Array.isArray(ld.image)?ld.image[0]:(ld.image||'')
+   const rawImg=Array.isArray(ld.image)?ld.image[0]:(ld.image||'')
+   const img=/forretas-brevemente|brevemente-disponivel|imagem[-_ ]?indispon|no[-_ ]?image/i.test(rawImg)?'':rawImg
    const perPageSeen=new Set()
    $('a[onclick*="stampGoogleTags"]').each((idx,el)=>{
     const rawShop=($(el).attr('onclick')||'').match(/stampGoogleTags\('([^']+)'/)?.[1]

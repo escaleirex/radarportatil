@@ -90,9 +90,9 @@ async function branches(rows){
 async function refresh(){
  let seenBit=new Set,rows=new Map,errors=[],prior=new Map(state.rows.map(x=>[x.url,x]))
  async function fetchRaw(url){
-  const args=['-fsSL','--retry','2','--retry-delay','2','--retry-all-errors','--max-time','28','-A','Mozilla/5.0 (compatible; RadarPortatil/1.0)',url]
+  const args=['-fsSL','--retry','2','--retry-delay','2','--max-time','24',url]
   try{return (await get('curl',args,{maxBuffer:12e6})).stdout}
-  catch{await new Promise(r=>setTimeout(r,2500));return (await get('curl',args,{maxBuffer:12e6})).stdout}
+  catch{await new Promise(r=>setTimeout(r,2000));return (await get('curl',args,{maxBuffer:12e6})).stdout}
  }
  async function page(url,shop){
  try{
