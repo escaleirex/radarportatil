@@ -1,6 +1,6 @@
 const fs=require('fs'),{load}=require('cheerio'),exec=require('util').promisify(require('child_process').execFile)
 const sleep=n=>new Promise(r=>setTimeout(r,n))
-const shops={'Dex':'dex1','iSolutions':'iso','Stock In':'st2','Shopinpex':'17','ElectroAlem':'27','Funky Smart':'fun','Oportunidade 24':'o24','MEO Loja Online':'cat24','You Get':'yg'}
+const shops={'Dex':'dex1','iSolutions':'iso','Stock In':'st2','Shopinpex':'17','ElectroAlem':'27','Funky Smart':'fun','Oportunidade 24':'o24','You Get':'yg'}
 const read=f=>fs.existsSync(f)?fs.readFileSync(f,'utf8'):''
 async function crawl([shop,id]){
  const file='imports/map'+id+'.json',old=JSON.parse(read(file)||'[]'),map=new Map(old.map(x=>[x.url,x]))

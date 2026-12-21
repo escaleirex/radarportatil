@@ -81,6 +81,7 @@ O servidor agenda todas as atualizações de forma automática e não bloqueante
 | `server.js` (`refresh`) | API pública KK (`cat 3` novos + `cat 116` recondicionados) + HTML/JSON direto | KuantoKusta base, Globaldata, Rádio Popular, Tek4life, Bitcc, MisterPC, Império Multimédia | Verificado nas lojas diretas | 30 min |
 | `darty.cjs` | API JSON pública Shopify (`/collections/portateis/products.json`) | DARTY | Verificado (`Em stock` / `Sem stock`) | 30 min |
 | `pcdiga.cjs` | Sitemap oficial + JSON-LD | PCDIGA | Verificado (`InStock` / `OutOfStock`) | 30 min |
+| `meo.cjs` | Sitemap oficial (`loja.meo.pt/sitemap.xml`) + JSON-LD | MEO Loja Online | Verificado (`InStock` / `OutOfStock`) | 30 min |
 | `poupando.cjs` | JSON Next.js público | Worten, PCDIGA, Rádio Popular, CHIP7, Chipman, Clickfiel, Globaldata, Euronics | Por confirmar | 30 min |
 | `forretas.cjs` | Páginas públicas + JSON-LD | Fnac Portugal, Pc Componentes, Worten, Rádio Popular, Globaldata, Hipermercado, Digibest, etc. | Por confirmar | 30 min |
 | `sapocheck.cjs` | Páginas públicas + JSON-LD | NovoAtalho, MHR, PCDIGA, CHIP7, Rádio Popular, Globaldata, Worten, Auchan, Fnac, Castro Electrónica, El Corte Inglés | Por confirmar | 30 min |

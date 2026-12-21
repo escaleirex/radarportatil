@@ -157,7 +157,7 @@ const vals=(x,k)=>[x[k]].flat().filter(Boolean).map(String)
 function label(k,v){if(k==='disk'&&+v>=1000)return Math.round(+v/1000)+' TB';return v+({ram:' GB',disk:' GB',hz:' Hz'}[k]||'')}
 function logo(k,v){
  if(k==='shop'){
- let domain={'Fnac Portugal':'www.fnac.pt','Worten':'www.worten.pt','PCDIGA':'www.pcdiga.com','Pc Componentes':'www.pccomponentes.pt','CHIP7':'chip7.pt','DARTY':'darty.pt','Auchan':'auchan.pt','El Corte Inglés':'www.elcorteingles.pt','NovoAtalho':'www.novoatalho.pt','MHR':'www.mhr.pt','MisterPC':'loja.misterpc.pt','Império Multimédia':'imperiomultimedia.pt','Tek4life':'www.tek4life.pt','Bitcc':'bitcc.pt','Globaldata':'www.globaldata.pt','Rádio Popular':'www.radiopopular.pt'}[v]
+ let domain={'Fnac Portugal':'www.fnac.pt','Worten':'www.worten.pt','PCDIGA':'www.pcdiga.com','Pc Componentes':'www.pccomponentes.pt','CHIP7':'chip7.pt','DARTY':'darty.pt','MEO Loja Online':'loja.meo.pt','Auchan':'auchan.pt','El Corte Inglés':'www.elcorteingles.pt','NovoAtalho':'www.novoatalho.pt','MHR':'www.mhr.pt','MisterPC':'loja.misterpc.pt','Império Multimédia':'imperiomultimedia.pt','Tek4life':'www.tek4life.pt','Bitcc':'bitcc.pt','Globaldata':'www.globaldata.pt','Rádio Popular':'www.radiopopular.pt'}[v]
  if(domain)return '<img class=logo alt="" src="https://www.google.com/s2/favicons?domain='+domain+'&sz=32" referrerpolicy=no-referrer onerror="this.hidden=true">'
  }
  let slug=fold(v).replace(/[^a-z0-9]/g,'')
