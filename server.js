@@ -1,6 +1,6 @@
 // títulos que não são portáteis (o KuantoKusta mistura desktops e workstations na categoria)
 const NOT_LAPTOP=/\b(tower|workstation|thinkstation|mini[ -]?pc|mac ?mini|mac ?studio|imac|all[- ]in[- ]one|aio|barebone|nuc|chromebox|thinkcentre|optiplex|prodesk|elitedesk|ideacentre|z[12] (?:mini|tower|sff)|desktop(?! replacement)|monitor|computador de secret[aá]ria)\b/i
-const fs=require('fs'),crypto=require('crypto'),{load}=require('cheerio'),get=require('util').promisify(require('child_process').execFile)
+const fs=require('fs'),crypto=require('crypto'),zlib=require('zlib'),{load}=require('cheerio'),get=require('util').promisify(require('child_process').execFile)
 fs.mkdirSync('imports',{recursive:true});fs.mkdirSync('tmp',{recursive:true})
 const clean=s=>s.replace(/\s+/g,' ').trim(), norm=s=>s.toLowerCase().replace(/intel|amd|apple|core|\W/g,'')
 let $=load(fs.readFileSync('nb')),cpus=[]
@@ -91,7 +91,7 @@ async function refresh(){
  let seenBit=new Set,rows=new Map,errors=[],prior=new Map(state.rows.map(x=>[x.url,x]))
  async function page(url,shop){
  try{
- let raw=(await get('curl',['-fsSL','--max-time','24',url],{maxBuffer:12e6})).stdout,$=load(raw)
+ let raw=(await get('curl',['-fsSL','--retry','1','--retry-delay','1','--max-time','24',url],{maxBuffer:12e6})).stdout,$=load(raw)
  const add=(...args)=>addRow(rows,shop,...args)
   if(shop==='Bitcc'){
  if(url.includes('/509-portateis')){
@@ -286,18 +286,50 @@ function catalogue(){
  if(id&&sp.data[id])x.spec=id}
  return data
 }
+let apiCache={key:'',raw:null,gz:null}
+function apiPayload(){
+ const mtimes=[state.time||0,fs.existsSync('sellers.json')?fs.statSync('sellers.json').mtimeMs:0,fs.existsSync('specs.json')?fs.statSync('specs.json').mtimeMs:0,...fs.readdirSync('imports').filter(f=>f.endsWith('.json')).map(f=>f+':'+fs.statSync('imports/'+f).mtimeMs)].join('|')
+ if(apiCache.key!==mtimes){
+  const raw=Buffer.from(JSON.stringify({...state,rows:catalogue(),scores:JSON.parse(fs.readFileSync('scores.json'))}))
+  apiCache={key:mtimes,raw,gz:zlib.gzipSync(raw,{level:6})}
+ }
+ return apiCache
+}
+function sendBody(req,res,ct,buf){
+ res.setHeader('Content-Type',ct)
+ if(/\bgzip\b/i.test(req.headers['accept-encoding']||'')&&buf.length>1024){
+  res.setHeader('Content-Encoding','gzip');res.setHeader('Vary','Accept-Encoding')
+  return res.end(zlib.gzipSync(buf,{level:6}))
+ }
+ res.end(buf)
+}
 require('http').createServer((req,res)=>{
  res.setHeader('Cache-Control','no-store')
  const pathname=(req.url||'/').split('?')[0]
+ const PUBLIC_ORIGIN=(process.env.PUBLIC_ORIGIN||'https://radarportatil.escaleira.dev').replace(/\/$/,'')
  if(req.method==='POST'&&pathname==='/share'){
   let body='',tooBig=false
   req.on('data',c=>{body+=c;if(body.length>150000){tooBig=true;req.destroy()}})
-  req.on('end',()=>{
+  req.on('end',async()=>{
    if(tooBig){res.statusCode=413;return res.end('Payload too large')}
    try{
     const p=JSON.parse(body||'{}')
     const urls=[...new Set((Array.isArray(p.urls)?p.urls:[]).filter(u=>typeof u==='string'&&/^https?:\/\//.test(u)))].slice(0,12)
     if(!urls.length){res.statusCode=400;return res.end('No URLs')}
+    const host=String(req.headers.host||'').split(':')[0]
+    const isLocal=host==='127.0.0.1'||host==='localhost'
+    if(isLocal&&!req.headers['x-radar-local-only']){
+     try{
+      const r=await fetch(PUBLIC_ORIGIN+'/share',{method:'POST',headers:{'Content-Type':'application/json'},body,signal:AbortSignal.timeout(8000)})
+      if(r.ok){
+       const j=await r.json()
+       if(j.id){
+        res.setHeader('Content-Type','application/json')
+        return res.end(JSON.stringify({id:j.id,url:PUBLIC_ORIGIN+'/?c='+encodeURIComponent(j.id)}))
+       }
+      }
+     }catch{}
+    }
     const key=urls.slice().sort().join('\n')
     let existing=Object.entries(sharesData).find(([,v])=>Array.isArray(v.urls)&&v.urls.slice().sort().join('\n')===key)
     let id=existing?.[0]
@@ -316,7 +348,7 @@ require('http').createServer((req,res)=>{
      saveShares()
     }
     res.setHeader('Content-Type','application/json')
-    return res.end(JSON.stringify({id}))
+    return res.end(JSON.stringify({id,url:PUBLIC_ORIGIN+'/?c='+encodeURIComponent(id)}))
    }catch{res.statusCode=400;return res.end('Invalid JSON')}
   })
   return
@@ -327,12 +359,16 @@ require('http').createServer((req,res)=>{
   res.setHeader('Content-Type','application/json')
   return res.end(JSON.stringify(entry))
  }
- if(req.url==='/export.js'){res.setHeader('Content-Type','text/javascript');return res.end(fs.readFileSync('export.js'))}
- if(req.url==='/icons.js'){res.setHeader('Content-Type','text/javascript');return res.end(fs.readFileSync('icons.js'))}
- if(/^\/brand\/[a-z0-9]+$/.test(req.url)){let f='node_modules/simple-icons/icons/'+req.url.slice(7)+'.svg';res.setHeader('Content-Type','image/svg+xml');return res.end(fs.existsSync(f)?fs.readFileSync(f):fs.existsSync(f.replace('simple-icons','simple-icons-legacy'))?fs.readFileSync(f.replace('simple-icons','simple-icons-legacy')):'')}
+ if(pathname==='/export.js')return sendBody(req,res,'text/javascript',fs.readFileSync('export.js'))
+ if(pathname==='/icons.js')return sendBody(req,res,'text/javascript',fs.readFileSync('icons.js'))
+ if(/^\/brand\/[a-z0-9]+$/.test(pathname)){let f='node_modules/simple-icons/icons/'+pathname.slice(7)+'.svg';res.setHeader('Content-Type','image/svg+xml');return res.end(fs.existsSync(f)?fs.readFileSync(f):fs.existsSync(f.replace('simple-icons','simple-icons-legacy'))?fs.readFileSync(f.replace('simple-icons','simple-icons-legacy')):'')}
  if(req.url.startsWith('/img?')){let u=new URLSearchParams(req.url.slice(5)).get('u')||'';if(!/^https:\/\/[^/]+\//.test(u)||/^https:\/\/(localhost|127\.|10\.|192\.168\.)/.test(u)){res.statusCode=400;return res.end()}
  fetch(u,{signal:AbortSignal.timeout(8000)}).then(async r=>{let b=Buffer.from(await r.arrayBuffer());if(!r.ok||b.length>4e6||!/^image\//.test(r.headers.get('content-type')||'')){res.statusCode=404;return res.end()}res.setHeader('Content-Type',r.headers.get('content-type'));res.end(b)}).catch(()=>{res.statusCode=504;res.end()});return}
- if(req.url.startsWith('/specs?')){let ids=new URLSearchParams(req.url.slice(7)).get('ids')?.split(',').slice(0,40)||[],d=specs().data,o={};for(let id of ids)if(d[id])o[id]=d[id].g.concat([['_desc',[['d',d[id].d||'']]]]);res.setHeader('Content-Type','application/json');return res.end(JSON.stringify(o))}
- if(req.url==='/api'){res.setHeader('Content-Type','application/json');return res.end(JSON.stringify({...state,rows:catalogue(),scores:JSON.parse(fs.readFileSync('scores.json'))}))}
- res.setHeader('Content-Type','text/html;charset=utf-8');res.end(fs.readFileSync('index.html'))
+ if(req.url.startsWith('/specs?')){let ids=new URLSearchParams(req.url.slice(7)).get('ids')?.split(',').slice(0,40)||[],d=specs().data,o={};for(let id of ids)if(d[id])o[id]=d[id].g.concat([['_desc',[['d',d[id].d||'']]]]);return sendBody(req,res,'application/json',Buffer.from(JSON.stringify(o)))}
+ if(pathname==='/api'){
+  const p=apiPayload();res.setHeader('Content-Type','application/json')
+  if(/\bgzip\b/i.test(req.headers['accept-encoding']||'')){res.setHeader('Content-Encoding','gzip');res.setHeader('Vary','Accept-Encoding');return res.end(p.gz)}
+  return res.end(p.raw)
+ }
+ sendBody(req,res,'text/html;charset=utf-8',fs.readFileSync('index.html'))
 }).listen(Number(process.env.PORT)||4187,process.env.HOST||'127.0.0.1')

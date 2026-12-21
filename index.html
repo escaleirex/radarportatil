@@ -409,9 +409,9 @@ async function shareComparison(){
    items:models.map(x=>({url:x.url,go:x.go,title:x.title,shop:x.shop,price:x.price,img:x.img,ean:x.ean,spec:x.spec,ram:x.ram,disk:x.disk,os:x.os,brand:x.brand,name:x.name,single:x.single,multi:x.multi,condition:x.condition,source:x.source,desc:x.desc}))
   })})
   if(!r.ok)throw Error('HTTP '+r.status)
-  const {id}=await r.json()
-  const link=location.origin+'/?c='+encodeURIComponent(id)
-  try{history.replaceState(null,'','/?c='+encodeURIComponent(id))}catch{}
+  const {id,url:sharedUrl}=await r.json()
+  const link=sharedUrl||(location.origin+'/?c='+encodeURIComponent(id))
+  if(location.hostname!=='127.0.0.1'&&location.hostname!=='localhost'){try{history.replaceState(null,'','/?c='+encodeURIComponent(id))}catch{}}
   let copied=false
   try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(link);copied=true}}catch{}
   if(!copied){
@@ -636,7 +636,7 @@ async function sync(){
  let sharedOpen=!restored&&await restoreSharedComparison(d)
  let reopen=sharedOpen||(!restored&&restoreState())
  picked=new Set([...picked].filter(u=>rows.some(x=>x.url===u)))
- statusText.textContent='Atualizado às '+new Date(d.time).toLocaleTimeString('pt-PT')+' · aprox. 30 min'+(d.errors.length?' · '+d.errors.length+' falhas':'')
+ statusText.textContent='Atualizado às '+new Date(d.time).toLocaleTimeString('pt-PT')+' · aprox. 30 min'+(d.errors.length?' · '+d.errors.length+(d.errors.length===1?' falha':' falhas'):'')
  sizeBounds();renderFilters();prices();if(sharedOpen)expandPane(true);if(!panel.hidden||reopen)compare()
  }catch(e){statusText.textContent='Não foi possível atualizar';console.error(e)}
 }
