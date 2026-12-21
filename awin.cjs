@@ -3,7 +3,7 @@
 // Corre automaticamente de 30 em 30 min a partir do server.js; sem feeds ativos, termina sem fazer nada.
 const fs=require('fs'),zlib=require('zlib')
 const CONFIG='feeds.json'
-const NOT_LAPTOP_ITEM=/\b(mochila|mala |mala$|bolsa|capa |funda|sleeve|carregador|bateria|adaptador|cabo |rato |mouse|teclado para|base |suporte|cooler|hub usb|docking|película|protetor|ecrã lcd|monitor |impressora|tinteiro|toner|cadeira|secretária|webcam|auscultadores|colunas|disco externo|ssd interno|memória ram|router|pendrive|tablet |ipad|galaxy tab|caneta|stylus|para portátil|para macbook|para laptop|desktop|mini pc|all[- ]in[- ]one|workstation|tower|imac|mac mini|mac studio)\b/i
+const NOT_LAPTOP_ITEM=/\b(mochila|mala |mala$|bolsa|capa |funda|sleeve|carregador|bateria|adaptador|cabo |rato |mouse|teclado para|base |suporte|cooler|hub usb|docking|película|protetor|ecrã lcd|monitor |impressora|tinteiro|toner|cadeira|secretária|webcam|auscultadores|colunas|disco externo|ssd interno|memória ram|router|pendrive|tablet |ipad|galaxy tab|caneta|stylus|para portátil|para macbook|para laptop|desktop|mini pc|all[- ]in[- ]one|workstation|tower|imac|mac mini|mac studio|apple\s*care|protection plan|care\s*pack|contrato (?:estendido|extendido)|extended (?:service|warranty)|extens[ãa]o de garantia|danos acidentais|garantia|seguro)\b/i
 const IS_LAPTOP=/\b(port[aá]til|macbook|chromebook|laptop|thinkpad|ideapad|vivobook|zenbook|omnibook|elitebook|probook|pavilion|victus|omen|legion|yoga|latitude|inspiron|xps|aspire|swift|nitro|predator|katana|stealth|cyborg|raider|zephyrus|surface laptop|galaxy book|matebook|expertbook|travelmate|thinkbook)\b/i
 
 function parseCsvLine(line,sep=','){

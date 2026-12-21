@@ -18,7 +18,7 @@ const SHOP_MAP={
 }
 // Lojas que já têm recolha direta completa dedicada (não duplicar via agregador)
 const SKIP_SHOPS=new Set(['darty'])
-const NOT_LAPTOP_ITEM=/\b(mochila|mala |mala$|bolsa|capa |funda|sleeve|carregador|bateria|adaptador|cabo |rato |mouse|teclado para|base |suporte|cooler|hub usb|docking|dock |película|protetor|ecrã lcd|ecra lcd|display lcd|monitor |impressora|tinteiro|toner|cadeira|secretária|webcam|auscultadores|headset|colunas|microfone|disco externo|ssd interno|memória ram|router|pendrive|tablet |ipad|galaxy tab|redmi pad|xiaomi pad|lenovo tab|caneta|stylus|para portátil|para macbook|para laptop|caixa aberta.*acessório|garantia|extensão de garantia|seguro|serviço|instalação|office 365|microsoft 365|antivírus)\b/i
+const NOT_LAPTOP_ITEM=/\b(mochila|mala |mala$|bolsa|capa |funda|sleeve|carregador|bateria|adaptador|cabo |rato |mouse|teclado para|base |suporte|cooler|hub usb|docking|dock |película|protetor|ecrã lcd|ecra lcd|display lcd|monitor |impressora|tinteiro|toner|cadeira|secretária|webcam|auscultadores|headset|colunas|microfone|disco externo|ssd interno|memória ram|router|pendrive|tablet |ipad|galaxy tab|redmi pad|xiaomi pad|lenovo tab|caneta|stylus|para portátil|para macbook|para laptop|caixa aberta.*acessório|garantia|extensão de garantia|seguro|apple\s*care|protection plan|care\s*pack|contrato (?:estendido|extendido)|extended (?:service|warranty)|danos acidentais|serviço|instalação|office 365|microsoft 365|antivírus)\b/i
 
 async function getJson(u){
  const r=await fetch(u,{headers:{'User-Agent':UA,'Accept-Language':'pt-PT,pt;q=0.9'},signal:AbortSignal.timeout(15000)})

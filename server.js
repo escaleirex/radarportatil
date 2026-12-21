@@ -1,5 +1,5 @@
 // títulos que não são portáteis (o KuantoKusta mistura desktops e workstations na categoria)
-const NOT_LAPTOP=/\b(tower|workstation|thinkstation|mini[ -]?pc|mac ?mini|mac ?studio|imac|all[- ]in[- ]one|aio|barebone|nuc|chromebox|thinkcentre|optiplex|prodesk|elitedesk|ideacentre|z[12] (?:mini|tower|sff)|desktop(?! replacement)|monitor|computador de secret[aá]ria)\b/i
+const NOT_LAPTOP=/\b(tower|workstation|thinkstation|mini[ -]?pc|mac ?mini|mac ?studio|imac|all[- ]in[- ]one|aio|barebone|nuc|chromebox|thinkcentre|optiplex|prodesk|elitedesk|ideacentre|z[12] (?:mini|tower|sff)|desktop(?! replacement)|monitor|computador de secret[aá]ria|apple\s*care|protection plan|care\s*pack|contrato (?:estendido|extendido)|extended (?:service|warranty)|extens[ãa]o de garantia|danos acidentais|garantia (?:estendida|extendida|adicional)|hp care|lenovo premier|dell prosupport|asus perfect warranty)\b/i
 const fs=require('fs'),crypto=require('crypto'),zlib=require('zlib'),{load}=require('cheerio'),get=require('util').promisify(require('child_process').execFile)
 fs.mkdirSync('imports',{recursive:true});fs.mkdirSync('tmp',{recursive:true})
 const clean=s=>s.replace(/\s+/g,' ').trim(), norm=s=>s.toLowerCase().replace(/intel|amd|apple|core|\W/g,'')
@@ -220,7 +220,7 @@ function extraRows(){
  let rows=new Map(),parsed=[]
  try{parsed=JSON.parse(fs.readFileSync(path))}catch{continue}
  for(let p of parsed){
- if(!p.title||!p.url||/keyboard|teclado para|type cover|arc mouse|surface (slim )?pen|stylus|estilete|mala para|caneta para|protector|para (?:portátil|macbook)|^bolsa|smartphone|monitor portátil|docking station|adaptador usb|^tablet |^desktop|^mini pc|carregador para|^impressora/i.test(p.title))continue
+ if(!p.title||!p.url||/keyboard|teclado para|type cover|arc mouse|surface (slim )?pen|stylus|estilete|mala para|caneta para|protector|para (?:portátil|macbook)|^bolsa|smartphone|monitor portátil|docking station|adaptador usb|^tablet |^desktop|^mini pc|carregador para|^impressora|apple\s*care|protection plan|care\s*pack|contrato (?:estendido|extendido)|extended (?:service|warranty)|extens[ãa]o de garantia|danos acidentais|garantia (?:estendida|extendida|adicional)|hp care|lenovo premier|dell prosupport|asus perfect warranty/i.test(p.title))continue
  if(!/\b(?:4|8|12|16|18|24|32|36|48|64|96|128|256|512)\s*gb|ssd|macbook|thinkpad|vivobook|ideapad|elitebook/i.test(p.title+' '+p.desc))continue
  addRow(rows,p.shop,p.title,p.desc,p.url,p.img,p.price,'',p.condition)
  let x=rows.get(p.url)

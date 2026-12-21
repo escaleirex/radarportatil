@@ -41,11 +41,9 @@ html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column;ma
 <details open id=hzRange><summary><i data-lucide="activity"></i>Taxa de atualização (Hz)</summary>
 <div class=limits><label>Mínimo<input id=minHz type=number step=1></label><label>Máximo<input id=maxHz type=number step=1></label></div>
 <div class=slider><div class=track id=hzTrack></div><input id=hzLo aria-label="Frequência mínima" type=range step=1><input id=hzHi aria-label="Frequência máxima" type=range step=1></div></details>
-<details open><summary>Disponibilidade</summary><select id=stock aria-label=Disponibilidade><option>Stock verificado</option><option selected>Todos os estados</option><option>Em stock</option><option>Stock limitado</option><option>Stock em loja física</option><option>Sem stock</option><option>Por confirmar</option></select></details>
+<details open id=stockBox><summary>Disponibilidade</summary><div class=opts id=stockOpts></div></details>
 <details open><summary>Requisitos</summary>
 <div class="limits">
-<label>RAM mín. (GB)<input id=minRam type=number min=0></label><label>Disco mín. (GB)<input id=minDisk type=number min=0></label>
-<label>Largura mín. (px)<input id=minPx type=number min=0></label><label>Largura máx. (px)<input id=maxPx type=number min=0></label>
 <label>Peso máx. (kg)<input id=maxKg type=number step=.01 min=0></label>
 <label>Horas acima de<input id=minHours type=number min=0 step=.1></label><label>Bateria mín. (Wh)<input id=minWh type=number min=0></label>
 </div>
@@ -179,13 +177,25 @@ function renderFilters(){
  }).join('')
  window.lucide?.createIcons()
 }
+const STOCK_OPTS=['Em stock','Stock limitado','Stock em loja física','Por confirmar','Sem stock']
+let stockSel=new Set()
+function stockMatch(x,v){return v==='Stock em loja física'?Boolean(x.locations?.length):x.stock===v}
+function renderStock(){
+ if(!$('stockOpts'))return
+ $('stockOpts').innerHTML=STOCK_OPTS.map(v=>{
+  let n=rows.filter(x=>stockMatch(x,v)).length
+  return '<label><input type=checkbox data-stock="'+esc(v)+'" '+(stockSel.has(v)?'checked':'')+'>'+esc(v)+'<small>'+n+'</small></label>'
+ }).join('')
+}
+function setStock(arr){stockSel=new Set(arr.filter(v=>STOCK_OPTS.includes(v)));renderStock()}
+$('stockOpts').onchange=e=>{let v=e.target.dataset.stock;if(!v)return;if(e.target.checked)stockSel.add(v);else stockSel.delete(v);filter()}
 function change(k,v,on){
- if(k==='locations'&&on)stock.selectedIndex=4
+ if(k==='locations'&&on){stockSel.add('Stock em loja física');renderStock()}
  let a=active[k]??=new Set();if(on)a.add(v);else a.delete(v);if(!a.size)delete active[k];filter()}
 facets.onchange=e=>change(e.target.dataset.key,e.target.value,e.target.checked)
 function tag(k,v){return '<button data-key="'+k+'" value="'+esc(v)+'">'+esc(fields[k][0]+' · '+label(k,v))+' ×</button>'}
-chips.onclick=e=>{if(e.target.dataset.key){change(e.target.dataset.key,e.target.value,false);renderFilters();filter()}}
-const limits={minRam:x=>x.ram,minDisk:x=>/emmc|ufs|hdd/i.test(x.title+' '+x.desc)&&!/ssd/i.test(x.title+' '+x.desc)?0:x.disk,minSize:x=>parseFloat(x.size),maxSize:x=>parseFloat(x.size),minPx:x=>x.px,maxPx:x=>x.px,minHz:x=>+x.hz,maxHz:x=>+x.hz,maxKg:x=>x.kg,minHours:x=>x.hours,minWh:x=>x.wh,minOne:x=>x.single,minMany:x=>x.multi}
+chips.onclick=e=>{if(e.target.dataset.stock){stockSel.delete(e.target.dataset.stock);if(!stockSel.has('Por confirmar'))onlySellers.checked=false;renderStock();filter();return}if(e.target.dataset.key){change(e.target.dataset.key,e.target.value,false);renderFilters();filter()}}
+const limits={minSize:x=>parseFloat(x.size),maxSize:x=>parseFloat(x.size),minHz:x=>+x.hz,maxHz:x=>+x.hz,maxKg:x=>x.kg,minHours:x=>x.hours,minWh:x=>x.wh,minOne:x=>x.single,minMany:x=>x.multi}
 const STOP_WORDS=new Set(['de','da','do','das','dos','com','para','em','um','uma','portatil','portateis','computador','laptop','notebook','pc'])
 function nearWord(w,t){
  if(t.includes(w))return true
@@ -219,8 +229,7 @@ function meets(x,ref,checks){
  for(let k of checks){
  let n=limits[k](x),v=+$(k).value
  if(!n){miss($(k).parentNode.textContent);continue}
- let effV=k==='minDisk'?v*0.95:v
- if(k.startsWith('max')?n>effV:k==='minHours'?n<=effV:n<effV)return false
+ if(k.startsWith('max')?n>v:k==='minHours'?n<=v:n<v)return false
  }
  let mode=beat.selectedIndex
  if(mode){
@@ -242,7 +251,7 @@ function meets(x,ref,checks){
 }
 let filterTimer=null
 function lazyFilter(ms=170){clearTimeout(filterTimer);filterTimer=setTimeout(filter,ms)}
-side.addEventListener('input',e=>{if(e.target===onlySellers&&onlySellers.checked)stock.selectedIndex=6;if(e.target.closest('#facets,#prices,#prices + .slider')||e.target===stock)return;if(e.target.type==='number'&&e.isTrusted)lazyFilter(160);else filter()})
+side.addEventListener('input',e=>{if(e.target===onlySellers&&onlySellers.checked)setStock(['Por confirmar']);if(e.target.closest('#facets,#stockOpts,#prices,#prices + .slider'))return;if(e.target.type==='number'&&e.isTrusted)lazyFilter(160);else filter()})
 function bestRow(k,f,a){
  let nums={'Média geral':x=>x.total,'Memória RAM':x=>x.ram,'SSD':x=>x.disk,'Peso':x=>-x.kg,'Preço':x=>-x.price,'Peso (kg)':x=>-x.kg,'Disco (GB)':x=>x.disk,'RAM (GB)':x=>x.ram,'Índice geral':x=>x.total,'Pontos/100 €':x=>x.value,'Single-core':x=>x.one,'Multi-core':x=>x.many,'Geekbench 6.7 · single':x=>x.single,'Geekbench 6.7 · multi':x=>x.multi,'Atualização (Hz)':x=>+x.hz,'Autonomia anunciada (h)':x=>x.hours,'Capacidade (Wh)':x=>x.wh}
  let scores=nums[k]?a.map(nums[k]):[],best=Math.max(...scores)
@@ -254,13 +263,13 @@ let found=[],byProduct=new Map()
 function filter(){
  results.scrollTop=0
  motion(list);limit=30
- chips.innerHTML=(stock.selectedIndex!==1?'<button onclick="stock.selectedIndex=1;onlySellers.checked=false;filter()">Disponibilidade · '+esc(stock.value)+' ×</button>':'')+(onlySellers.checked?'<button onclick="onlySellers.checked=false;filter()">Preços por vendedor ×</button>':'')+Object.entries(active).map(([k,a])=>[...a].map(v=>tag(k,v)).join('')).join('')
- let query=fold(q.value.trim()),tokens=query?queryTokens(q.value):[],si=stock.selectedIndex
+ chips.innerHTML=[...stockSel].map(v=>'<button data-stock="'+esc(v)+'">Disponibilidade · '+esc(v)+' ×</button>').join('')+(onlySellers.checked?'<button onclick="onlySellers.checked=false;filter()">Preços por vendedor ×</button>':'')+Object.entries(active).map(([k,a])=>[...a].map(v=>tag(k,v)).join('')).join('')
+ let query=fold(q.value.trim()),tokens=query?queryTokens(q.value):[]
  let ref=rows.find(x=>x.name===baseline.value),checks=Object.keys(limits).filter(k=>$(k).value!=='')
  benchRef.textContent=ref?'Single '+(ref.single||'—')+' · Multi '+(ref.multi||'—'):beat.selectedIndex?'Escolhe uma CPU da lista.':''
  let available=x=>['Em stock','Stock limitado'].includes(x.stock)
  const indirectShop=v=>!rows.some(r=>r.shop===v&&!r.source)
- const stockOK=x=>si===1||si===0&&(available(x)||x.observed&&x.stock==='Por confirmar'&&active.shop?.has(x.shop)&&indirectShop(x.shop))||si===4&&x.locations?.length||x.stock===stock.value
+ const stockOK=x=>!stockSel.size||[...stockSel].some(v=>stockMatch(x,v))||stockSel.has('Em stock')&&x.observed&&x.stock==='Por confirmar'&&active.shop?.has(x.shop)&&indirectShop(x.shop)
  let relaxedSearch=false,relaxedMissing=false
  let base=rows.filter(x=>{
   if(onlySellers.checked&&!x.observed)return false
@@ -305,11 +314,11 @@ function filter(){
  for(let x of incomplete)for(let k of x.missing)missing.set(k,(missing.get(k)||0)+1)
  const nr=eligible.filter(matches).length
  const unverified=candidates.filter(x=>matches(x)&&x.stock==='Por confirmar'&&!stockOK(x)).length
- coverage.insertAdjacentHTML('beforeend','<details id=diagnosis '+(!found.length?'open':'')+'><summary>Como chegámos a '+found.length+' modelos</summary><p>'+a+' registos após pesquisa, lojas e disponibilidade · '+b+' dentro do preço · '+(b-c.length)+' incompatíveis com as especificações · '+incomplete.length+' com dados incompletos '+(unknown.checked?'incluídos':'excluídos')+' · '+nr+' registos antes de agrupar.</p>'+(incomplete.length?'<p>Dados em falta por campo (um portátil pode ter várias lacunas) · '+[...missing].map(([k,n])=>esc(k)+' ('+n+')').join(' · ')+'</p><button class=quiet onclick="unknown.checked=!unknown.checked;filter()">'+(unknown.checked?'Excluir':'Incluir')+' fichas incompletas</button>':'')+(si===0&&unverified?'<p>'+unverified+' registos adicionais com stock por confirmar. <button class=quiet onclick="stock.selectedIndex=6;filter()">Consultar separadamente</button></p>':'')+'</details>')
+ coverage.insertAdjacentHTML('beforeend','<details id=diagnosis '+(!found.length?'open':'')+'><summary>Como chegámos a '+found.length+' modelos</summary><p>'+a+' registos após pesquisa, lojas e disponibilidade · '+b+' dentro do preço · '+(b-c.length)+' incompatíveis com as especificações · '+incomplete.length+' com dados incompletos '+(unknown.checked?'incluídos':'excluídos')+' · '+nr+' registos antes de agrupar.</p>'+(incomplete.length?'<p>Dados em falta por campo (um portátil pode ter várias lacunas) · '+[...missing].map(([k,n])=>esc(k)+' ('+n+')').join(' · ')+'</p><button class=quiet onclick="unknown.checked=!unknown.checked;filter()">'+(unknown.checked?'Excluir':'Incluir')+' fichas incompletas</button>':'')+(stockSel.size&&!stockSel.has('Por confirmar')&&unverified?'<p>'+unverified+' registos adicionais com stock por confirmar. <button class=quiet onclick="stockSel.add(\'Por confirmar\');renderStock();filter()">Incluir</button></p>':'')+'</details>')
  }
  let rank=[x=>(x.qScore||0)*8+x.pref*20-x.missing.length*10+(query&&fold(x.title).includes(query)?14:0)+(available(x)?4:0)+(x.locations?.length?2:0)+(x.total?1:0),x=>-x.price,x=>x.price,x=>x.value,x=>x.many,x=>x.one,x=>x.ram,x=>x.total,x=>x.locations?.length||0,x=>x.offers||0,x=>x.disk][sorter.selectedIndex]
  found.sort((a,b)=>rank(b)-rank(a)||a.price-b.price)
- count.textContent=found.length+(si===0?(eligible.some(x=>x.stock==='Por confirmar')?' (inclui stock por confirmar)':' com stock verificado'):si===6?' por confirmar':' resultados')
+ count.textContent=found.length+(stockSel.size===1&&stockSel.has('Por confirmar')?' por confirmar':' resultados')
  list.innerHTML=found.length||coverage.innerHTML?'':'<p>Sem resultados para estes filtros.</p>'
  appendRows()
 }
@@ -492,13 +501,18 @@ function setDealsTab(t){
  let dir=DEALS_ORDER.indexOf(t)>DEALS_ORDER.indexOf(dealsTab)?10:-10
  dealsTab=t;renderDeals();dealsBody.scrollTop=0;motion(dealsBody,dir)
 }
-function openFromDeal(id){openProduct(id,true)}
-function pickFromDeal(id,btn){togglePick(id);if(btn){let on=picked.has(rows[id]?.url);btn.classList.toggle('picked',on);btn.textContent=on?'Na comparação':'Comparar'}}
+function dealRowIndex(id){
+ let item=dealsCache?.[dealsTab]?.find(d=>d.id===id)
+ if(item){let j=rows.findIndex(r=>r.url===item.url);if(j>=0)return j}
+ return id
+}
+function openFromDeal(id){let i=dealRowIndex(id);if(rows[i])openProduct(i,true)}
+function pickFromDeal(id,btn){let i=dealRowIndex(id);if(!rows[i])return;togglePick(i);if(btn){let on=picked.has(rows[i].url);btn.classList.toggle('picked',on);btn.textContent=on?'Na comparação':'Comparar'}}
 function compareTopDeals(){
  let items=(dealsCache?.[dealsTab]||[]).slice(0,4)
  if(!items.length)return
  picked=new Set(items.map(x=>x.url))
- stock.selectedIndex=1;filter()
+ setStock([]);filter()
  closeDeals(()=>{expandPane(true);compare()})
 }
 dealsModal.onclick=e=>{if(e.target===dealsModal){let r=dealsModal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDeals()}}
@@ -642,7 +656,7 @@ async function restoreSharedComparison(d){
    }
   }
   if(!nextPicked.size)return false
-  picked=nextPicked;stock.selectedIndex=1;restored=true
+  picked=nextPicked;setStock([]);restored=true
   return true
  }catch(e){console.error(e);return false}
 }
@@ -793,21 +807,24 @@ function prices(from,lazy){
 }
 for(let el of [lo,hi,lower,upper])el.oninput=e=>prices(el,e.isTrusted&&el.type==='number')
 q.oninput=e=>{if(e.isTrusted&&q.value.trim())lazyFilter(180);else filter()}
-stock.onchange=sorter.onchange=filter
-function resetAll(){onlySellers.checked=false;for(let k of Object.keys(limits))$(k).value='';baseline.value='';beat.selectedIndex=0;for(let e of [unknown,preferTouch,preferLight,preferMetal,preferConvertible])e.checked=false;active={};q.value='';stock.selectedIndex=1;sorter.selectedIndex=0;lo.value=0;hi.value=maxPrice;sizeBounds();renderFilters();prices()}
+sorter.onchange=filter
+function resetAll(){onlySellers.checked=false;for(let k of Object.keys(limits))$(k).value='';baseline.value='';beat.selectedIndex=0;for(let e of [unknown,preferTouch,preferLight,preferMetal,preferConvertible])e.checked=false;active={};q.value='';setStock([]);sorter.selectedIndex=0;lo.value=0;hi.value=maxPrice;sizeBounds();renderFilters();prices()}
 // guarda filtros, pesquisa, ordenação e comparação neste navegador
 const SAVE='radar-state-v1',BOXES=['unknown','preferTouch','preferLight','preferMetal','preferConvertible','onlyDiff']
 let restored=false
 function saveState(){
  if(!restored)return
- try{localStorage.setItem(SAVE,JSON.stringify({q:q.value,stock:stock.selectedIndex,sorter:sorter.selectedIndex,beat:beat.selectedIndex,baseline:baseline.value,lo:lo.value,hi:hi.value,
+ try{localStorage.setItem(SAVE,JSON.stringify({q:q.value,stock:[...stockSel],sorter:sorter.selectedIndex,beat:beat.selectedIndex,baseline:baseline.value,lo:lo.value,hi:hi.value,
   vals:Object.fromEntries(Object.keys(limits).map(k=>[k,$(k).value])),checks:Object.fromEntries(BOXES.map(k=>[k,$(k).checked])),
   active:Object.fromEntries(Object.entries(active).map(([k,v])=>[k,[...v]])),picked:[...picked]}))}catch{}
 }
 function restoreState(){
  restored=true
  try{let s=JSON.parse(localStorage.getItem(SAVE)||'null');if(!s)return false
-  q.value=s.q||'';stock.selectedIndex=s.stock??1;sorter.selectedIndex=s.sorter||0;beat.selectedIndex=s.beat||0;baseline.value=s.baseline||''
+  q.value=s.q||''
+  if(Array.isArray(s.stock))setStock(s.stock)
+  else if(typeof s.stock==='number')setStock({0:['Em stock','Stock limitado'],2:['Em stock'],3:['Stock limitado'],4:['Stock em loja física'],5:['Sem stock'],6:['Por confirmar']}[s.stock]||[])
+  sorter.selectedIndex=s.sorter||0;beat.selectedIndex=s.beat||0;baseline.value=s.baseline||''
   for(let [k,v] of Object.entries(s.vals||{}))if($(k))$(k).value=v
   for(let [k,v] of Object.entries(s.checks||{}))if($(k))$(k).checked=v
   if(s.lo!=null)lo.value=s.lo;if(s.hi!=null&&s.hi!=='')hi.value=Math.min(+s.hi,maxPrice)
@@ -820,7 +837,7 @@ async function sync(){
  try{
  let d=await(await fetch('/api')).json()
  if(Date.now()-d.time>3600000){statusText.textContent='Dados desatualizados';list.innerHTML='';found=[];return}
- if(rows.length&&(results.scrollTop>300||product.open)){
+ if(rows.length&&(results.scrollTop>300||product.open||dealsModal.open)){
  let fresh=new Map(d.rows.map(x=>[x.url,x]))
  for(let x of rows){let newer=fresh.get(x.url);if(!newer||newer.stock!==x.stock||!newer.checked||Date.now()-newer.checked>2100000){if(x.stock!=='Sem stock'){x.stock=newer?.stock==='Sem stock'?'Sem stock':'Por confirmar';x.locations=[]}}}
  for(let el of list.querySelectorAll('article')){let x=rows[el.querySelector('input').dataset.i];if(x.stock==='Por confirmar'||x.stock==='Sem stock'){el.querySelector('small b').textContent=x.stock;el.querySelector('h3')?.parentNode.querySelector(':scope > b')?.remove()}}
@@ -837,9 +854,9 @@ async function sync(){
  let reopen=sharedOpen||(!restored&&restoreState())
  picked=new Set([...picked].filter(u=>rows.some(x=>x.url===u)))
  statusText.textContent='Atualizado às '+new Date(d.time).toLocaleTimeString('pt-PT')+' · aprox. 30 min'+(d.errors.length?' · '+d.errors.length+(d.errors.length===1?' falha':' falhas'):'')
- sizeBounds();renderFilters();prices();if(sharedOpen)expandPane(true);if(!panel.hidden||reopen)compare()
+ sizeBounds();renderStock();renderFilters();prices();if(sharedOpen)expandPane(true);if(!panel.hidden||reopen)compare()
  }catch(e){statusText.textContent='Não foi possível atualizar';console.error(e)}
 }
 sync();setInterval(sync,60000)
-window.addEventListener('focus',()=>{if(!product.open&&results.scrollTop<300)sync()})
+window.addEventListener('focus',()=>{if(!product.open&&!dealsModal.open&&results.scrollTop<300)sync()})
 </script></html>
