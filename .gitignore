@@ -1,0 +1,16 @@
+node_modules/
+tmp/
+imports/
+offers.json
+sellers.json
+specs.json
+shares.json
+*.tmp
+*.bak
+*.log
+*.lock
+.DS_Store
+index.stage
+www.pcdiga.com
+extra
+fnac_import.py

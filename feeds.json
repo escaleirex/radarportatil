@@ -1,0 +1,23 @@
+[
+  {
+    "shop": "Fnac Portugal",
+    "network": "Awin",
+    "enabled": false,
+    "url": "",
+    "nota": "Cola aqui o URL do Data Feed CSV/CSV.gz da Fnac Portugal gerado no painel Awin (Tools -> Product Feeds) e muda enabled para true."
+  },
+  {
+    "shop": "Worten",
+    "network": "Awin",
+    "enabled": false,
+    "url": "",
+    "nota": "Opcional: feed oficial da Worten PT na Awin (complementa o Poupando.pt com stock oficial e catálogo total)."
+  },
+  {
+    "shop": "Pc Componentes",
+    "network": "Awin",
+    "enabled": false,
+    "url": "",
+    "nota": "Opcional: feed oficial da PcComponentes PT na Awin (complementa os ~642 portáteis do KuantoKusta)."
+  }
+]
