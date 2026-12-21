@@ -41,6 +41,12 @@ html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column;ma
 <details open id=hzRange><summary><i data-lucide="activity"></i>Taxa de atualização (Hz)</summary>
 <div class=limits><label>Mínimo<input id=minHz type=number step=1></label><label>Máximo<input id=maxHz type=number step=1></label></div>
 <div class=slider><div class=track id=hzTrack></div><input id=hzLo aria-label="Frequência mínima" type=range step=1><input id=hzHi aria-label="Frequência máxima" type=range step=1></div></details>
+<details open id=ramRange><summary><i data-lucide="memory-stick"></i>RAM</summary>
+<div class="bar" style="padding:4px 0 2px;font-size:13px"><span id=ramMinLbl></span><span id=ramMaxLbl></span></div>
+<div class=slider><div class=track id=ramTrack></div><input id=ramLo aria-label="RAM mínima" type=range min=0 step=1><input id=ramHi aria-label="RAM máxima" type=range min=0 step=1></div></details>
+<details open id=diskRange><summary><i data-lucide="hard-drive"></i>Armazenamento</summary>
+<div class="bar" style="padding:4px 0 2px;font-size:13px"><span id=diskMinLbl></span><span id=diskMaxLbl></span></div>
+<div class=slider><div class=track id=diskTrack></div><input id=diskLo aria-label="Armazenamento mínimo" type=range min=0 step=1><input id=diskHi aria-label="Armazenamento máximo" type=range min=0 step=1></div></details>
 <details open id=stockBox><summary>Disponibilidade</summary><div class=opts id=stockOpts></div></details>
 <details open><summary>Requisitos</summary>
 <div class="limits">
@@ -91,7 +97,7 @@ html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column;ma
 <script>
 let rows=[],picked=new Set(),active={},limit=36,maxPrice=0
 const $=id=>document.getElementById(id),esc=x=>String(x??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),euro=n=>n.toLocaleString('pt-PT',{style:'currency',currency:'EUR'}),fold=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),mean=(...a)=>{a=a.filter(v=>v>0);return a.length?a.reduce((s,v)=>s+v,0)/a.length:0}
-const fields={shop:['Lojas','store'],locations:['Loja física','map-pin'],brand:['Marca','tag'],condition:['Estado do produto','package'],os:['Sistema operativo','monitor'],chip:['Fabricante da CPU','cpu'],family:['Família da CPU','cpu'],ram:['RAM','memory-stick'],solder:['RAM soldada','circuit-board'],disk:['Armazenamento','hard-drive'],resolution:['Resolução','scan'],touch:['Ecrã tátil','hand'],convertible:['Conversível','rotate-cw'],color:['Cor','palette'],panel:['Painel','layers'],dedicated:['Gráfica dedicada','gpu'],integrated:['Gráfica integrada','gpu'],gpu:['Modelo gráfico','gpu'],material:['Material de construção','hammer'],cert:['Resistência testada','shield-check'],test:['Benchmarks','chart-column']}
+const fields={shop:['Lojas','store'],locations:['Loja física','map-pin'],brand:['Marca','tag'],condition:['Estado do produto','package'],os:['Sistema operativo','monitor'],chip:['Fabricante da CPU','cpu'],family:['Família da CPU','cpu'],solder:['RAM soldada','circuit-board'],resolution:['Resolução','scan'],touch:['Ecrã tátil','hand'],convertible:['Conversível','rotate-cw'],color:['Cor','palette'],panel:['Painel','layers'],dedicated:['Gráfica dedicada','gpu'],gpu:['Modelo gráfico','gpu'],material:['Material de construção','hammer']}
 const snap={"X2E-96-100":{"name":"Qualcomm Snapdragon X2 Elite Extreme X2E-96-100","single":4061.5,"multi":23166,"cs":0,"cm":0},"X2E-94-100":{"name":"Qualcomm Snapdragon X2 Elite Extreme X2E-94-100","single":3826,"multi":23204,"cs":1622,"cm":19037},"X2E-90-100":{"name":"Qualcomm Snapdragon X2 Elite X2E-90-100","single":4038,"multi":20546,"cs":0,"cm":0},"X2E-88-100":{"name":"Qualcomm Snapdragon X2 Elite X2E-88-100","single":3807.5,"multi":18907,"cs":1598.5,"cm":16382.5},"X2E-84-100":{"name":"Qualcomm Snapdragon X2 Elite X2E-84-100","single":3836,"multi":16117,"cs":0,"cm":0},"X2E-80-100":{"name":"Qualcomm Snapdragon X2 Elite X2E-80-100","single":3787,"multi":16111,"cs":0,"cm":0},"X2E-78-100":{"name":"Qualcomm Snapdragon X2 Elite X2E-78-100","single":3287,"multi":15102,"cs":1393,"cm":11590},"X1E-00-1":{"name":"Qualcomm Snapdragon X Elite X1E-00-1DE","single":3020,"multi":15969,"cs":0,"cm":0},"X1E-84-100":{"name":"Qualcomm Snapdragon X Elite X1E-84-100","single":2892,"multi":15412,"cs":1350,"cm":9471},"X1E-80-100":{"name":"Qualcomm Snapdragon X Elite X1E-80-100","single":2808.5,"multi":14312,"cs":1297,"cm":9927},"X1E-78-100":{"name":"Qualcomm Snapdragon X Elite X1E-78-100","single":2455,"multi":14256,"cs":1127,"cm":10115},"X1P-64-100":{"name":"Qualcomm Snapdragon X Plus X1P-64-100","single":2445,"multi":13278,"cs":1129,"cm":8644},"X2P-64-100":{"name":"Qualcomm Snapdragon X2 Plus X2P-64-100","single":3071.5,"multi":13600,"cs":1390,"cm":9777},"X2P-42-100":{"name":"Qualcomm Snapdragon X2 Plus X2P-42-100","single":3231,"multi":12011,"cs":1395.5,"cm":5874.5},"X1P-42-100":{"name":"Qualcomm Snapdragon X Plus X1P-42-100","single":2404,"multi":11392,"cs":1116,"cm":7779}}
 function screenInches(x){
  const clean=t=>String(t||'').replace(/&(?:quot|#34|#8243);|[″“”„\x94]|['’′]{2}|\\"/gi,'"').replace(/(\d),(\d)/g,'$1.$2')
@@ -142,8 +148,17 @@ function enrich(x,d){
  if(/Iris Xe|Intel UHD|Radeon \d{3,4}M|Intel Graphics|Arc \d{3}V|Macbook/i.test(s))x.integrated='Sim'
  if(/macbook/i.test(s)){x.dedicated='Não';x.build='alumínio'}
  if(/soldada|soldered|onboard ram/i.test(s))x.solder='Sim'
- if(x.disk===1024)x.disk=1000;if(x.disk===2048)x.disk=2000
- x.material=x.build?.match(/alumínio|magnésio|plástico|policarbonato|carbono|metal|abs/ig)?.map(a=>a.toLowerCase())
+ if(x.disk===1024)x.disk=1000;if(x.disk===2048)x.disk=2000;if(x.disk>8000)x.disk=0
+ const matSrc=(x.build||'')+' '+s
+ x.material=[...new Set([
+  /\b(alum[ií]n(?:io|ium|um)|unibody|anodiz(?:ed|ado)|ceraluminum)\b/i.test(matSrc)&&'alumínio',
+  /\b(magn[eé]s(?:io|ium))\b/i.test(matSrc)&&'magnésio',
+  /\b(fibra de carbono|carbon\s*fib(?:er|re)|carbono)\b/i.test(matSrc)&&'carbono',
+  /\b(policarbonato|polycarbonate)\b/i.test(matSrc)&&'policarbonato',
+  /\b(pl[aá]stic[oa]?)\b/i.test(matSrc)&&'plástico',
+  /\b(pc[/-]?abs|\babs\b)\b/i.test(matSrc)&&'abs',
+  /\b(met[aá]l(?:ic[oa]?|ico)?|liga de metal|alloy chassis|chassis de metal)\b/i.test(matSrc)&&'metal'
+ ].filter(Boolean))]
  x.test=[x.multi&&'Geekbench 6.7',x.cm&&'Cinebench R23',x.gs&&'Geekbench 6.4',x.pass&&'PassMark'].filter(Boolean)
  x.one=Math.round(100*mean(mean(x.single/2754,x.gs/2759),x.cs/1872))
  x.many=Math.round(100*mean(mean(x.multi/10965.5,x.gm/11008),x.cm/10301))
@@ -193,8 +208,8 @@ function change(k,v,on){
  if(k==='locations'&&on){stockSel.add('Stock em loja física');renderStock()}
  let a=active[k]??=new Set();if(on)a.add(v);else a.delete(v);if(!a.size)delete active[k];filter()}
 facets.onchange=e=>change(e.target.dataset.key,e.target.value,e.target.checked)
-function tag(k,v){return '<button data-key="'+k+'" value="'+esc(v)+'">'+esc(fields[k][0]+' · '+label(k,v))+' ×</button>'}
-chips.onclick=e=>{if(e.target.dataset.stock){stockSel.delete(e.target.dataset.stock);if(!stockSel.has('Por confirmar'))onlySellers.checked=false;renderStock();filter();return}if(e.target.dataset.key){change(e.target.dataset.key,e.target.value,false);renderFilters();filter()}}
+function tag(k,v){if(!fields[k])return '';return '<button data-key="'+k+'" value="'+esc(v)+'">'+esc(fields[k][0]+' · '+label(k,v))+' ×</button>'}
+chips.onclick=e=>{if(e.target.dataset.range){let r=e.target.dataset.range;if(r==='ram')ramSlider.reset();if(r==='disk')diskSlider.reset();filter();return}if(e.target.dataset.stock){stockSel.delete(e.target.dataset.stock);if(!stockSel.has('Por confirmar'))onlySellers.checked=false;renderStock();filter();return}if(e.target.dataset.key){change(e.target.dataset.key,e.target.value,false);renderFilters();filter()}}
 const limits={minSize:x=>parseFloat(x.size),maxSize:x=>parseFloat(x.size),minHz:x=>+x.hz,maxHz:x=>+x.hz,maxKg:x=>x.kg,minHours:x=>x.hours,minWh:x=>x.wh,minOne:x=>x.single,minMany:x=>x.multi}
 const STOP_WORDS=new Set(['de','da','do','das','dos','com','para','em','um','uma','portatil','portateis','computador','laptop','notebook','pc'])
 function nearWord(w,t){
@@ -231,6 +246,13 @@ function meets(x,ref,checks){
  if(!n){miss($(k).parentNode.textContent);continue}
  if(k.startsWith('max')?n>v:k==='minHours'?n<=v:n<v)return false
  }
+ for(let [sr,read,lbl] of [[ramSlider,x=>x.ram,'RAM'],[diskSlider,x=>x.disk,'Armazenamento']]){
+  let [lo,hi]=sr.get()
+  if(lo==null&&hi==null)continue
+  let n=read(x)
+  if(!n){miss(lbl);continue}
+  if(lo!=null&&n<lo||hi!=null&&n>hi)return false
+ }
  let mode=beat.selectedIndex
  if(mode){
  if(!ref)return false
@@ -240,7 +262,7 @@ function meets(x,ref,checks){
  else if(x[k]<=ref[k])return false
  }}
  for(let [k,set] of Object.entries(active)){
- if(k==='shop')continue
+ if(k==='shop'||!fields[k])continue
  let values=vals(x,k)
  if(values.some(v=>set.has(v)))continue
  if(['locations','test','condition'].includes(k)||values.some(v=>v!=='Por confirmar'))return false
@@ -263,7 +285,8 @@ let found=[],byProduct=new Map()
 function filter(){
  results.scrollTop=0
  motion(list);limit=30
- chips.innerHTML=[...stockSel].map(v=>'<button data-stock="'+esc(v)+'">Disponibilidade · '+esc(v)+' ×</button>').join('')+(onlySellers.checked?'<button onclick="onlySellers.checked=false;filter()">Preços por vendedor ×</button>':'')+Object.entries(active).map(([k,a])=>[...a].map(v=>tag(k,v)).join('')).join('')
+ const rangeChip=(k,name,sr)=>{let [a,b]=sr.get();if(a==null&&b==null)return '';let txt=a!=null&&b!=null?(a===b?label(k,a):label(k,a)+' – '+label(k,b)):a!=null?'≥ '+label(k,a):'≤ '+label(k,b);return '<button data-range="'+k+'">'+name+' · '+esc(txt)+' ×</button>'}
+ chips.innerHTML=rangeChip('ram','RAM',ramSlider)+rangeChip('disk','Armazenamento',diskSlider)+[...stockSel].map(v=>'<button data-stock="'+esc(v)+'">Disponibilidade · '+esc(v)+' ×</button>').join('')+(onlySellers.checked?'<button onclick="onlySellers.checked=false;filter()">Preços por vendedor ×</button>':'')+Object.entries(active).map(([k,a])=>[...a].map(v=>tag(k,v)).join('')).join('')
  let query=fold(q.value.trim()),tokens=query?queryTokens(q.value):[]
  let ref=rows.find(x=>x.name===baseline.value),checks=Object.keys(limits).filter(k=>$(k).value!=='')
  benchRef.textContent=ref?'Single '+(ref.single||'—')+' · Multi '+(ref.multi||'—'):beat.selectedIndex?'Escolhe uma CPU da lista.':''
@@ -793,9 +816,42 @@ for(let e of [sizeLo,sizeHi,minSize,maxSize]){
 
 return bounds
 }
+function steppedRange(loEl,hiEl,trackEl,minLbl,maxLbl,read,fmt,fallback){
+ let vals=fallback.slice(),sel=[null,null]
+ function paint(from){
+  let last=vals.length-1
+  if(from===loEl&&+loEl.value>+hiEl.value)loEl.value=hiEl.value
+  if(from===hiEl&&+hiEl.value<+loEl.value)hiEl.value=loEl.value
+  if(from){sel=[+loEl.value===0?null:vals[+loEl.value],+hiEl.value===last?null:vals[+hiEl.value]]}
+  else{
+   let li=sel[0]==null?0:Math.max(0,vals.findIndex(v=>v>=sel[0]))
+   let hi=sel[1]==null?last:vals.reduce((acc,v,i)=>v<=sel[1]?i:acc,0)
+   if(hi<li)hi=li
+   loEl.value=li;hiEl.value=hi
+  }
+  loEl.style.zIndex=+loEl.value>=last?2:0
+  let a=100*(+loEl.value)/(last||1),b=100*(+hiEl.value)/(last||1)
+  trackEl.style.background='linear-gradient(to right,#dae5e5 '+a+'%,#00765c '+a+'% '+b+'%,#dae5e5 '+b+'%)'
+  minLbl.textContent=fmt(vals[+loEl.value]);maxLbl.textContent=fmt(vals[+hiEl.value])
+ }
+ for(let e of [loEl,hiEl]){e.oninput=()=>paint(e);e.onchange=()=>{paint(e);filter()}}
+ return {
+  bounds(){
+   let u=[...new Set(rows.map(read).filter(n=>Number.isFinite(n)&&n>0))].sort((a,b)=>a-b)
+   vals=u.length>=2?u:fallback.slice()
+   loEl.min=hiEl.min=0;loEl.max=hiEl.max=vals.length-1
+   paint()
+  },
+  get(){return sel},
+  set(v){if(Array.isArray(v)&&v.length===2)sel=[v[0]==null?null:+v[0],v[1]==null?null:+v[1]];paint()},
+  reset(){sel=[null,null];paint()}
+ }
+}
 const screenBounds=dualRange(minSize,maxSize,sizeLo,sizeHi,sizeTrack,x=>parseFloat(x.size),[10,18])
 const frequencyBounds=dualRange(minHz,maxHz,hzLo,hzHi,hzTrack,x=>+x.hz,[60,240])
-function sizeBounds(){screenBounds();frequencyBounds()}
+const ramSlider=steppedRange(ramLo,ramHi,ramTrack,ramMinLbl,ramMaxLbl,x=>x.ram,v=>label('ram',v),[4,8,16,32,64,128])
+const diskSlider=steppedRange(diskLo,diskHi,diskTrack,diskMinLbl,diskMaxLbl,x=>x.disk,v=>label('disk',v),[128,256,512,1000,2000,4000])
+function sizeBounds(){screenBounds();frequencyBounds();ramSlider.bounds();diskSlider.bounds()}
 function prices(from,lazy){
  if(from===lower)lo.value=Math.min(+lower.value,+upper.value)
  if(from===upper)hi.value=Math.max(+upper.value,+lower.value)
@@ -808,13 +864,13 @@ function prices(from,lazy){
 for(let el of [lo,hi,lower,upper])el.oninput=e=>prices(el,e.isTrusted&&el.type==='number')
 q.oninput=e=>{if(e.isTrusted&&q.value.trim())lazyFilter(180);else filter()}
 sorter.onchange=filter
-function resetAll(){onlySellers.checked=false;for(let k of Object.keys(limits))$(k).value='';baseline.value='';beat.selectedIndex=0;for(let e of [unknown,preferTouch,preferLight,preferMetal,preferConvertible])e.checked=false;active={};q.value='';setStock([]);sorter.selectedIndex=0;lo.value=0;hi.value=maxPrice;sizeBounds();renderFilters();prices()}
+function resetAll(){onlySellers.checked=false;for(let k of Object.keys(limits))$(k).value='';baseline.value='';beat.selectedIndex=0;for(let e of [unknown,preferTouch,preferLight,preferMetal,preferConvertible])e.checked=false;active={};q.value='';setStock([]);ramSlider.reset();diskSlider.reset();sorter.selectedIndex=0;lo.value=0;hi.value=maxPrice;sizeBounds();renderFilters();prices()}
 // guarda filtros, pesquisa, ordenação e comparação neste navegador
 const SAVE='radar-state-v1',BOXES=['unknown','preferTouch','preferLight','preferMetal','preferConvertible','onlyDiff']
 let restored=false
 function saveState(){
  if(!restored)return
- try{localStorage.setItem(SAVE,JSON.stringify({q:q.value,stock:[...stockSel],sorter:sorter.selectedIndex,beat:beat.selectedIndex,baseline:baseline.value,lo:lo.value,hi:hi.value,
+ try{localStorage.setItem(SAVE,JSON.stringify({q:q.value,stock:[...stockSel],ram:ramSlider.get(),disk:diskSlider.get(),sorter:sorter.selectedIndex,beat:beat.selectedIndex,baseline:baseline.value,lo:lo.value,hi:hi.value,
   vals:Object.fromEntries(Object.keys(limits).map(k=>[k,$(k).value])),checks:Object.fromEntries(BOXES.map(k=>[k,$(k).checked])),
   active:Object.fromEntries(Object.entries(active).map(([k,v])=>[k,[...v]])),picked:[...picked]}))}catch{}
 }
@@ -824,11 +880,13 @@ function restoreState(){
   q.value=s.q||''
   if(Array.isArray(s.stock))setStock(s.stock)
   else if(typeof s.stock==='number')setStock({0:['Em stock','Stock limitado'],2:['Em stock'],3:['Stock limitado'],4:['Stock em loja física'],5:['Sem stock'],6:['Por confirmar']}[s.stock]||[])
+  if(s.ram)ramSlider.set(s.ram)
+  if(s.disk)diskSlider.set(s.disk)
   sorter.selectedIndex=s.sorter||0;beat.selectedIndex=s.beat||0;baseline.value=s.baseline||''
   for(let [k,v] of Object.entries(s.vals||{}))if($(k))$(k).value=v
   for(let [k,v] of Object.entries(s.checks||{}))if($(k))$(k).checked=v
   if(s.lo!=null)lo.value=s.lo;if(s.hi!=null&&s.hi!=='')hi.value=Math.min(+s.hi,maxPrice)
-  active=Object.fromEntries(Object.entries(s.active||{}).map(([k,v])=>[k,new Set(v)]))
+  active=Object.fromEntries(Object.entries(s.active||{}).filter(([k])=>fields[k]).map(([k,v])=>[k,new Set(v)]))
   picked=new Set(s.picked||[]);return picked.size>0
  }catch{return false}
 }
