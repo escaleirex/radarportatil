@@ -5,6 +5,7 @@ offers.json
 sellers.json
 specs.json
 shares.json
+.deploy-secret
 *.tmp
 *.bak
 *.log

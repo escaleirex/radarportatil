@@ -26,7 +26,7 @@ Cruza preços e ofertas de recolha direta e agregadores abertos, extrai especifi
 | | |
 | --- | --- |
 | **Catálogo unificado, pesquisa tolerante e filtros flexíveis**: pesquisa instantânea com *debounce*, tolerância a gralhas e normalização de termos (`rtx4060`, `1tb`↔`1000gb`), mais filtros técnicos reais (preço, diagonal `13″`–`18″`, `60`–`240 Hz`, `OLED`/`IPS`, resolução, RAM, SSD, peso, `Wh`, alumínio, tátil, conversível e loja física) com relaxamento automático quando faltam campos técnicos nas fichas. | <img src="docs/screenshots/hero.png" alt="Pesquisa e filtros técnicos"> |
-| **Melhores deals do dia**: botão direto no cabeçalho que analisa milhares de modelos e destaca os maiores descontos reais face à mediana entre lojas, o melhor preço/desempenho (pontos Geekbench por 100 €), destaques **OLED e Gaming** e opções **até 700 €**, com comparação dos 4 melhores num clique. | <img src="docs/screenshots/deals.png" alt="Modal Melhores deals do dia"> |
+| **Melhores deals do dia**: botão direto no cabeçalho que analisa milhares de modelos e destaca os maiores descontos reais face à mediana entre lojas, o melhor preço/desempenho (pontos Geekbench por 100 €), destaques **OLED**, **Gaming** e opções **até 700 €**, com comparação dos 4 melhores num clique. | <img src="docs/screenshots/deals.png" alt="Modal Melhores deals do dia"> |
 | **Comparação lado a lado com partilha via link e PDF**: seleciona até 12 portáteis, abre cada loja diretamente a partir do nome do modelo, compara especificações em 25 grupos (com opção **Só diferenças** e destaque automático dos melhores valores), exporta em **PDF** ou gera um **link permanente** (`/?c=<id>`). | <img src="docs/screenshots/compare.png" alt="Comparação lado a lado expandida"> |
 | **Ficha completa e agrupamento por modelo**: agrupa ofertas da mesma referência (por EAN ou part-number), mostra galeria de fotos, todas as lojas ordenadas por prioridade de stock e preço, e link direto para cada loja. | <img src="docs/screenshots/product.png" alt="Ficha detalhada do portátil"> |
 
@@ -172,4 +172,4 @@ npx esbuild export.mjs --bundle --format=iife --global-name=RadarPDF --outfile=e
 
 ## Produção
 
-A instância pública em **[radarportatil.escaleira.dev](https://radarportatil.escaleira.dev)** corre em Debian (`systemd --user`) atrás de um **Cloudflare Tunnel**, servida diretamente por `server.js` sem proxy intermédio.
+A instância pública em **[radarportatil.escaleira.dev](https://radarportatil.escaleira.dev)** corre em Debian (`systemd --user`) atrás de um **Cloudflare Tunnel**, servida diretamente por `server.js` sem proxy intermédio, com atualização automática a cada *push* em `main` (webhook GitHub assinado em `/hooks/deploy` + fallback `systemd` timer).

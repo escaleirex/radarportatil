@@ -89,9 +89,14 @@ async function branches(rows){
 }
 async function refresh(){
  let seenBit=new Set,rows=new Map,errors=[],prior=new Map(state.rows.map(x=>[x.url,x]))
+ async function fetchRaw(url){
+  const args=['-fsSL','--retry','2','--retry-delay','2','--retry-all-errors','--max-time','28','-A','Mozilla/5.0 (compatible; RadarPortatil/1.0)',url]
+  try{return (await get('curl',args,{maxBuffer:12e6})).stdout}
+  catch{await new Promise(r=>setTimeout(r,2500));return (await get('curl',args,{maxBuffer:12e6})).stdout}
+ }
  async function page(url,shop){
  try{
- let raw=(await get('curl',['-fsSL','--retry','1','--retry-delay','1','--max-time','24',url],{maxBuffer:12e6})).stdout,$=load(raw)
+ let raw=await fetchRaw(url),$=load(raw)
  const add=(...args)=>addRow(rows,shop,...args)
   if(shop==='Bitcc'){
  if(url.includes('/509-portateis')){
@@ -180,14 +185,14 @@ async function refresh(){
  for(let i=2;i<=Math.min(200,n);i++){await new Promise(r=>setTimeout(r,300));if(!await page(u+i,'KuantoKusta'))break}}})(),
  (async()=>{
  let b='https://bitcc.pt/509-portateis',n=await page(b,'Bitcc')
- for(let i=2;i<=Math.min(15,n);i++){await new Promise(r=>setTimeout(r,550));await page(b+'?page='+i,'Bitcc')}
+ for(let i=2;i<=Math.min(15,n);i++){await new Promise(r=>setTimeout(r,1100));await page(b+'?page='+i,'Bitcc')}
  let links=[...seenBit],start=Math.floor(Date.now()/1600000)*12%Math.max(1,links.length)
  let selected=new Set([...Object.values(sellers()).flat().filter(q=>q.direct).map(q=>q.direct),...links.slice(start).concat(links.slice(0,start)).slice(0,12)])
- for(let link of selected){await page(link,'Bitcc');await new Promise(r=>setTimeout(r,1350))}
+ for(let link of selected){await page(link,'Bitcc');await new Promise(r=>setTimeout(r,1700))}
  })(),
  page('https://imperiomultimedia.pt/wp-json/wc/store/v1/products?category=13594&per_page=100','Império Multimédia'),
- (async()=>{let t='https://www.tek4life.pt/collections/portateis',n=await page(t,'Tek4life');for(let i=2;i<=Math.min(15,n);i++)await page(t+'?page='+i,'Tek4life')})(),
- (async()=>{for(let p of ['','page/2/'])await page('https://loja.misterpc.pt/portateis/'+p,'MisterPC')})(),(async()=>{let n=await page(g,'Globaldata');for(let i=2;i<=Math.min(n,30);i++)await page(g+'?page='+i,'Globaldata')})(),(async()=>{for(let c of ['computadores-portateis','portateis-tradicionais-1','portateis-hibridos','portateis-gaming-3'])await page('https://www.radiopopular.pt/categoria/'+c,'Rádio Popular')})()])
+ (async()=>{let t='https://www.tek4life.pt/collections/portateis',n=await page(t,'Tek4life');for(let i=2;i<=Math.min(15,n);i++){await new Promise(r=>setTimeout(r,950));await page(t+'?page='+i,'Tek4life')}})(),
+ (async()=>{for(let p of ['','page/2/']){await page('https://loja.misterpc.pt/portateis/'+p,'MisterPC');await new Promise(r=>setTimeout(r,500))}})(),(async()=>{let n=await page(g,'Globaldata');for(let i=2;i<=Math.min(n,30);i++){await new Promise(r=>setTimeout(r,350));await page(g+'?page='+i,'Globaldata')}})(),(async()=>{for(let c of ['computadores-portateis','portateis-tradicionais-1','portateis-hibridos','portateis-gaming-3']){await page('https://www.radiopopular.pt/categoria/'+c,'Rádio Popular');await new Promise(r=>setTimeout(r,450))}})()])
  for(let [url,x] of rows){let old=prior.get(url)
  if(old?.detail&&!x.name)Object.assign(x,identify(x.title+' '+old.detail))
  if(old?.checked&&Date.now()-old.checked<1800000&&x.stock!=='Sem stock'&&old.stock===x.stock&&!x.checked){
@@ -307,6 +312,34 @@ require('http').createServer((req,res)=>{
  res.setHeader('Cache-Control','no-store')
  const pathname=(req.url||'/').split('?')[0]
  const PUBLIC_ORIGIN=(process.env.PUBLIC_ORIGIN||'https://radarportatil.escaleira.dev').replace(/\/$/,'')
+ if(req.method==='POST'&&pathname==='/hooks/deploy'){
+  const secret=(process.env.DEPLOY_SECRET||(fs.existsSync('.deploy-secret')?fs.readFileSync('.deploy-secret','utf8').trim():''))
+  if(!secret){res.statusCode=404;return res.end('Not configured')}
+  const chunks=[];let len=0,tooBig=false
+  req.on('data',c=>{len+=c.length;if(len>524288){tooBig=true;req.destroy();return}chunks.push(c)})
+  req.on('end',()=>{
+   if(tooBig){res.statusCode=413;return res.end('Payload too large')}
+   const raw=Buffer.concat(chunks),sig=String(req.headers['x-hub-signature-256']||'')
+   const expected='sha256='+crypto.createHmac('sha256',secret).update(raw).digest('hex')
+   const ok=sig.length===expected.length&&crypto.timingSafeEqual(Buffer.from(sig),Buffer.from(expected))
+   if(!ok){res.statusCode=401;return res.end('Invalid signature')}
+   const ev=String(req.headers['x-github-event']||'')
+   if(ev==='ping'){res.setHeader('Content-Type','application/json');return res.end('{"ok":true,"event":"ping"}')}
+   if(ev!=='push'){res.setHeader('Content-Type','application/json');return res.end('{"ok":true,"ignored":true}')}
+   try{
+    const payload=JSON.parse(raw.toString('utf8'))
+    if(payload.ref!=='refs/heads/main'){res.setHeader('Content-Type','application/json');return res.end('{"ok":true,"ignored":true}')}
+   }catch{res.statusCode=400;return res.end('Invalid JSON')}
+   const {spawn}=require('child_process'),script=require('path').join(__dirname,'deploy.sh')
+   const unit='radarportatil-deploy-'+Date.now()
+   const child=spawn('systemd-run',['--user','--no-block','--collect','--unit='+unit,'/bin/bash',script],{detached:true,stdio:'ignore'})
+   child.on('error',()=>spawn('/bin/bash',[script],{detached:true,stdio:'ignore'}).unref())
+   child.unref()
+   res.statusCode=202;res.setHeader('Content-Type','application/json')
+   return res.end('{"ok":true,"queued":true}')
+  })
+  return
+ }
  if(req.method==='POST'&&pathname==='/share'){
   let body='',tooBig=false
   req.on('data',c=>{body+=c;if(body.length>150000){tooBig=true;req.destroy()}})
