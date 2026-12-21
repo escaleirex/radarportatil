@@ -213,10 +213,13 @@ const extraCache=new Map()
 function extraRows(){
  let all=[]
  for(let file of fs.readdirSync('imports').filter(f=>f.endsWith('.json'))){
- let path='imports/'+file,mtime=fs.statSync(path).mtimeMs,entry=extraCache.get(file)
+ let path='imports/'+file,mtime
+ try{mtime=fs.statSync(path).mtimeMs}catch{continue}
+ let entry=extraCache.get(file)
  if(entry?.mtime!==mtime){
- let rows=new Map()
- for(let p of JSON.parse(fs.readFileSync(path))){
+ let rows=new Map(),parsed=[]
+ try{parsed=JSON.parse(fs.readFileSync(path))}catch{continue}
+ for(let p of parsed){
  if(!p.title||!p.url||/keyboard|teclado para|type cover|arc mouse|surface (slim )?pen|stylus|estilete|mala para|caneta para|protector|para (?:portátil|macbook)|^bolsa|smartphone|monitor portátil|docking station|adaptador usb|^tablet |^desktop|^mini pc|carregador para|^impressora/i.test(p.title))continue
  if(!/\b(?:4|8|12|16|18|24|32|36|48|64|96|128|256|512)\s*gb|ssd|macbook|thinkpad|vivobook|ideapad|elitebook/i.test(p.title+' '+p.desc))continue
  addRow(rows,p.shop,p.title,p.desc,p.url,p.img,p.price,'',p.condition)
@@ -294,7 +297,7 @@ function catalogue(){
 }
 let apiCache={key:'',raw:null,gz:null}
 function apiPayload(){
- const mtimes=[state.time||0,fs.existsSync('sellers.json')?fs.statSync('sellers.json').mtimeMs:0,fs.existsSync('specs.json')?fs.statSync('specs.json').mtimeMs:0,...fs.readdirSync('imports').filter(f=>f.endsWith('.json')).map(f=>f+':'+fs.statSync('imports/'+f).mtimeMs)].join('|')
+ const mtimes=[state.time||0,fs.existsSync('sellers.json')?fs.statSync('sellers.json').mtimeMs:0,fs.existsSync('specs.json')?fs.statSync('specs.json').mtimeMs:0,...fs.readdirSync('imports').filter(f=>f.endsWith('.json')).map(f=>{try{return f+':'+fs.statSync('imports/'+f).mtimeMs}catch{return ''}})].join('|')
  if(apiCache.key!==mtimes){
   const raw=Buffer.from(JSON.stringify({...state,rows:catalogue(),scores:JSON.parse(fs.readFileSync('scores.json'))}))
   apiCache={key:mtimes,raw,gz:zlib.gzipSync(raw,{level:6})}
