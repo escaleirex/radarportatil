@@ -1,5 +1,7 @@
 # Radar Portátil
 
+**Produção:** https://radarportatil.escaleira.dev
+
 Comparador universal de portáteis em Portugal, com filtros técnicos avançados, benchmarks Geekbench/Cinebench, comparação lado a lado com partilha via link e exportação em PDF.
 
 ## Arranque local
