@@ -288,9 +288,63 @@ async function poupando(minutes=10){
  console.log('Poupando ('+n+' pedidos):',writeCats('poupando',poupandoRows(Object.values(st.products))))
 }
 
-module.exports={IDS,plausible,UA,fold,sleep,classify,writeCats,readCats,refurb,keep,poupandoRows,poupandoShop}
+// Fnac: a loja recusa o browser do servidor, por isso o preço vem das fichas públicas da Forretas, com link direto para a Fnac.
+// Alterna listagens com fichas, um pedido de cada vez, e retoma onde ficou. shortcut: 12 páginas por listagem, subir se faltarem produtos.
+const FR=('informatica-e-gaming/ computadores mini-pc-e-barebone monitores tablets-e-acessorios armazenamento consolas playstation xbox nintendo cabos-e-adaptadores placas-graficas processadores motherboards fontes-de-alimentacao componentes webcams teclados ratos-e-tapetes|telemoveis/ iphone telemoveis-samsung telemoveis-xiaomi outros-telemoveis smartphones-recondicionados powerbank acessorios-para-telemoveis|imagem-e-som/ televisoes auscultadores colunas-de-som som gira-discos musica microfones guitarras pianos-e-teclados instrumentos-musicais acessorios-musica|brinquedos-e-puericultura/ lego|'
+ +'eletrodomesticos/ aspiradores aspiradores-robot maquinas-de-cafe fritadeiras robots-de-cozinha varinhas-magicas torradeiras-e-tostadeiras chaleiras microondas ferros-de-engomar frigorificos-e-refrigeracao maquinas-de-lavar-roupa maquinas-de-lavar-loica maquinas-de-barbear-e-aparadores secadores-de-cabelo alisadores-e-modeladores-de-cabelo aquecedores ar-condicionado-e-climatizacao').split('|').flatMap(g=>{const [base,...subs]=g.split(' ');return subs.map(x=>base+x)})
+// produtos de uma listagem cuja imagem vem da Fnac
+const forretasList=html=>html.split('class="card product-card"').slice(1).filter(c=>/data-remote="[^"]*fnac-static/.test(c)).map(c=>c.match(/href="(\/p\/\d+\/[^"?]+)"/)?.[1]).filter(Boolean)
+function forretasFnac(html){
+ const $=require('cheerio').load(html),title=$('h1').first().text().replace(/\s+/g,' ').trim(),c=classify(title)
+ if(!c)return null
+ let ld={};try{ld=JSON.parse($('script[type="application/ld+json"]').first().text())}catch{}
+ for(const a of $('a[onclick*="stampGoogleTags(\'FNAC\'"]').get()){
+  const url=String($(a).attr('href')).trim().split(/[?#]/)[0],text=$(a).closest('.grid-x, .row').text().replace(/\s+/g,' ')
+  const m=text.slice(text.lastIndexOf('FNAC')).match(/(\d{1,3}(?:[ .]\d{3})+|\d+)[.,](\d{2})\s*€/),price=m&&+(m[1].replace(/\D/g,'')+'.'+m[2])
+  if(!/^https:\/\/www\.fnac\.pt\/./.test(url)||!price||!plausible(c,price))continue
+  const img=/brevemente/i.test(ld.image||'')?'':ld.image||''
+  return {...c,shop:'Fnac Portugal',title,price,brand:ld.brand?.name,ean:String(ld.gtin13||'').match(/^\d{12,13}$/)?.[0],url,img,photos:img?[img]:[],desc:'Preço listado via Forretas.com. Confirma disponibilidade e variante na loja.',stock:'Por confirmar',condition:refurb(title),source:'Forretas',observed:new Date().toISOString().slice(0,10),checked:Date.now(),evidence:'Preço listado via Forretas.com · confirmar stock na loja'}
+ }
+ return null
+}
+async function forretas(minutes=10){
+ fs.mkdirSync('tmp',{recursive:true})
+ const STATE='tmp/forretas-cat.json',end=Date.now()+minutes*60000
+ let st={i:0,page:1,products:{}},n=0,fails=0
+ try{st=JSON.parse(fs.readFileSync(STATE,'utf8'))}catch{}
+ // null em erro, undefined quando a loja pede para parar
+ async function page(path){
+  n++;await sleep(1200)
+  try{
+   const r=await fetch('https://forretas.com'+path,{headers:{'User-Agent':UA,'Accept-Language':'pt-PT,pt;q=0.9'},signal:AbortSignal.timeout(20000)})
+   if(r.status===403||r.status===429)return undefined
+   if(!r.ok)throw Error(r.status)
+   const t=await r.text();fails=0;return t
+  }catch{return ++fails>=5?undefined:null}
+ }
+ const todo=Object.keys(st.products).filter(k=>!(Date.now()-st.products[k].at<DAY)).sort((a,b)=>(st.products[a].at||0)-(st.products[b].at||0))
+ for(let turn=0;Date.now()<end;turn++){
+  if(turn%4&&todo.length){
+   const k=todo.shift(),t=await page(k)
+   if(t===undefined)break
+   if(t)Object.assign(st.products[k],{at:Date.now(),row:forretasFnac(t)})
+   continue
+  }
+  const t=await page('/'+FR[st.i%FR.length]+'?pagina='+st.page)
+  if(t===undefined)break
+  for(const k of forretasList(t||'')){if(!st.products[k])todo.push(k);st.products[k]={...st.products[k],seen:Date.now()}}
+  if(st.page<Math.min(12,Math.max(1,...[...(t||'').matchAll(/paginate_onClick\((\d+)\)/g)].map(m=>+m[1]))))st.page++
+  else{st.i=(st.i+1)%FR.length;st.page=1}
+ }
+ for(const k in st.products)if(Date.now()-st.products[k].seen>=2*DAY)delete st.products[k]
+ writeJson(STATE,st)
+ const rows=[...new Map(Object.values(st.products).filter(p=>p.row).map(p=>[p.row.url,p.row])).values()]
+ console.log('Forretas/Fnac ('+n+' pedidos, '+Object.keys(st.products).length+' fichas):',writeCats('forretas-fnac',rows))
+}
+
+module.exports={IDS,plausible,UA,fold,sleep,classify,writeCats,readCats,refurb,keep,poupandoRows,poupandoShop,forretasList,forretasFnac}
 if(require.main===module){
- const job={darty,poupando}[process.argv[2]]
- if(!job){console.error('Uso: node categorias.cjs darty|poupando [minutos]');process.exit(1)}
+ const job={darty,poupando,forretas}[process.argv[2]]
+ if(!job){console.error('Uso: node categorias.cjs darty|poupando|forretas [minutos]');process.exit(1)}
  job(+process.argv[3]||undefined).catch(e=>{console.error('categorias '+process.argv[2]+':',e.message);process.exit(1)})
 }

@@ -1,4 +1,4 @@
-const assert=require('node:assert/strict'),fs=require('fs'),{classify,IDS,poupandoRows,poupandoShop}=require('./categorias.cjs')
+const assert=require('node:assert/strict'),fs=require('fs'),{classify,IDS,poupandoRows,poupandoShop,forretasList,forretasFnac}=require('./categorias.cjs')
 const cases=[
  ['Capa para Samsung Galaxy Tab A11',null],['Suporte de Mesa para 1 Monitor 12-27',null],['Comando DualSense PS5',null],['Portátil Gigabyte Gaming A16',null],
  ['Pokémon Legends: Z-A - Nintendo Switch',undefined],["Let's Sing 2025 + 2 Microfones - PS5",null],['Smart Clock Xiaomi',undefined],
@@ -97,4 +97,14 @@ console.log('lojas ok')
  assert.equal(keep('toyplanet.pt','grandes-eletrodomesticos',{title:'Frigorífico Mini',price:24}),false);assert.equal(keep('toyplanet.pt','lego',{title:'LEGO City',price:24}),true)
  assert.equal(keep('x','instrumentos',{title:'DEBUSSY - PIANO',type:'Piano digital',price:10}),false);assert.equal(keep('x','desktops',{title:'Página Inicial',price:900}),false)
  console.log('classificação ok')
+}
+
+{ // Forretas: só a oferta da Fnac, com link direto
+ const offer=(shop,url,price)=>`<div class="grid-x"><h3>Coluna Bluetooth JBL 9.99€</h3>${shop} Disponível ${price} Portes <a onclick="stampGoogleTags('${shop}','x')" href="${url}">Ir</a></div>`
+ const page=x=>'<h1>Coluna Bluetooth JBL Flip</h1><script type="application/ld+json">{"gtin13":"4548736146129","image":"https://i/a.jpg"}</script>'+x
+ const r=forretasFnac(page(offer('Worten','https://www.worten.pt/a','20.00€')+offer('FNAC','https://www.fnac.pt/Coluna/a1?utm=1','1 039.90€')))
+ assert.deepEqual([r.cat,r.shop,r.price,r.url,r.stock],['colunas','Fnac Portugal',1039.9,'https://www.fnac.pt/Coluna/a1','Por confirmar'])
+ assert.equal(forretasFnac(page(offer('Worten','https://www.worten.pt/a','20.00€'))),null)
+ assert.deepEqual(forretasList('<div class="card product-card"><a href="/p/1/a"><img data-remote="https://static.fnac-static.com/1.jpg"><div class="card product-card"><a href="/p/2/b"><img data-remote="https://worten.pt/1.jpg">'),['/p/1/a'])
+ console.log('forretas ok')
 }

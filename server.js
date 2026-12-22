@@ -252,6 +252,7 @@ scheduleImport('awin.cjs',1800000)
 // restantes categorias (imports/cat/), desfasadas dos coletores de portáteis que usam as mesmas lojas
 scheduleImport('categorias.cjs darty',1800000,fs.existsSync('imports/cat')?900000:5000)
 scheduleImport('categorias.cjs poupando',1200000,fs.existsSync('imports/cat')?900000:5000)
+scheduleImport('categorias.cjs forretas',1200000,fs.existsSync('imports/cat/_subs.forretas-fnac.json')?600000:30000)
 // lojas especializadas, de 3 em 3 horas, com arranques espaçados
 for(const [i,job] of ['musifex','discos','lego'].entries())scheduleImport('lojas.cjs '+job,10800000,fs.existsSync('imports/cat/_subs.'+job+'.json')?3600000+i*900000:20000+i*300000)
 // lojas com API aberta de 3 em 3 horas; fichas por sitemap em contínuo, com o ritmo limitado dentro do próprio script
