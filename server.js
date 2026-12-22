@@ -262,12 +262,13 @@ scheduleImport('navegador.cjs',21600000,240000) // só onde houver Ardia aberto
 // desativado a pedido: scheduleImport('fnac.cjs',1800000)
 // unificado em kkoffers.cjs (evita ligações paralelas ao Ardia e duplica menos pedidos): scheduleImport('kkspecs.cjs',1800000)
 scheduleImport('kkoffers.cjs',1800000)
-let specCache={mtime:0,data:{},ean:new Map()}
+const {facts}=require('./ficha-filtros.cjs')
+let specCache={mtime:0,data:{},ean:new Map(),facts:{}}
 function specs(){
  try{let m=fs.statSync('specs.json').mtimeMs
  if(m!==specCache.mtime){let data=JSON.parse(fs.readFileSync('specs.json')),ean=new Map()
  for(let [id,v] of Object.entries(data))for(let e of v.e||[])ean.set(e.replace(/^0+/,''),id)
- specCache={mtime:m,data,ean}}}catch{}
+ specCache={mtime:m,data,ean,facts:Object.fromEntries(Object.entries(data).map(([id,v])=>[id,facts(v,identify)]))}}}catch{}
  return specCache
 }
 const sellers=()=>fs.existsSync('sellers.json')?JSON.parse(fs.readFileSync('sellers.json')):{}
@@ -309,7 +310,8 @@ let apiCache={key:'',raw:null,gz:null}
 function apiPayload(){
  const mtimes=[state.time||0,fs.existsSync('sellers.json')?fs.statSync('sellers.json').mtimeMs:0,fs.existsSync('specs.json')?fs.statSync('specs.json').mtimeMs:0,...fs.readdirSync('imports').filter(f=>f.endsWith('.json')).map(f=>{try{return f+':'+fs.statSync('imports/'+f).mtimeMs}catch{return ''}})].join('|')
  if(apiCache.key!==mtimes){
-  const raw=Buffer.from(JSON.stringify({...state,rows:catalogue(),scores:JSON.parse(fs.readFileSync('scores.json'))}))
+  const rows=catalogue(),known=specs().facts
+  const raw=Buffer.from(JSON.stringify({...state,rows,facts:Object.fromEntries(rows.filter(x=>x.spec).map(x=>[x.spec,known[x.spec]])),scores:JSON.parse(fs.readFileSync('scores.json'))}))
   apiCache={key:mtimes,raw,gz:zlib.gzipSync(raw,{level:6})}
  }
  return apiCache

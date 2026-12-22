@@ -178,6 +178,7 @@ npm test
 
 Corre:
 - `categorias.test.cjs` — classificação de produtos por categoria (não precisa do servidor)
+- `ficha-filtros.test.cjs` — leitura da ficha técnica para os filtros (não precisa do servidor)
 - `stock.test.cjs` — regras de validação de stock (`Em stock`, `Sem stock`, `Por confirmar`)
 - `seller.test.cjs` — integridade das cotações por vendedor e ausência de stock inventado
 - `size.test.cjs` — extração de diagonais de ecrã (polegadas e cm)
