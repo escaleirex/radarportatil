@@ -29,6 +29,11 @@ function facts(sheet,identify=()=>({})){
  for(const k in o)if(!o[k])delete o[k]
  return o
 }
+// títulos que não são portáteis (o KuantoKusta mistura desktops e workstations na categoria)
+const NOT_LAPTOP=/\b(tower|workstation|thinkstation|mini[ -]?pc|mac ?mini|mac ?studio|imac|all[- ]in[- ]one|aio|barebone|nuc|chromebox|thinkcentre|optiplex|prodesk|elitedesk|ideacentre|z[12] (?:mini|tower|sff)|(?:replacement|lcd) (?:lcd )?screen|lid assembly|desktop(?! replacement)|monitor|computador de secret[aá]ria|apple\s*care|protection plan|care\s*pack|contrato (?:estendido|extendido)|extended (?:service|warranty)|extens[ãa]o de garantia|danos acidentais|garantia (?:estendida|extendida|adicional)|hp care|lenovo premier|dell prosupport|asus perfect warranty)\b/i
+const {classify}=require('./categorias.cjs')
+// discos "portáteis", consolas, memórias, tablets e leitores de música também dizem "portátil" e "GB"
+const notLaptop=t=>NOT_LAPTOP.test(t)||['discos','consolas'].includes(classify(t)?.cat)||/^\W*(?:[\w-]+ [–-] )?(?:ssd|mem[oó]ria|disco)\b|\bssd extern|galaxy tab\b|hi-?res port[aá]til|reprodutor|reproductor/i.test(t)
 const gtin=e=>/^\d{12,14}$/.test(e||'')?String(e).replace(/^0+/,''):null
 // referência do fabricante (a que o Icecat conhece)
 const PART={LENOVO:/\b(?:2[01]|8[0-3])[A-Z0-9]{6}[A-Z]{2}\b/,HP:/\b(?=[A-Z]*\d)(?=\d*[A-Z])[0-9A-Z]{5}(?:EA|ET|AA|PA|UA|AT)\b/,ACER:/\bNX\.[A-Z0-9]{5}\.[A-Z0-9]{3}\b/,ASUS:/\b90N[A-Z][A-Z0-9]{4}-?M[A-Z0-9]{5}\b/,MSI:/\b9S7-[A-Z0-9]{6}-[A-Z0-9]{3,4}\b/,MICROSOFT:/\b[A-Z0-9]{3}-\d{5}\b/}
@@ -56,4 +61,4 @@ function agree(list){
  }
  return o
 }
-module.exports={facts,gtin,partCode,modelCode,macKey,MACS,agree}
+module.exports={notLaptop,facts,gtin,partCode,modelCode,macKey,MACS,agree}

@@ -1,6 +1,5 @@
-// títulos que não são portáteis (o KuantoKusta mistura desktops e workstations na categoria)
-const NOT_LAPTOP=/\b(tower|workstation|thinkstation|mini[ -]?pc|mac ?mini|mac ?studio|imac|all[- ]in[- ]one|aio|barebone|nuc|chromebox|thinkcentre|optiplex|prodesk|elitedesk|ideacentre|z[12] (?:mini|tower|sff)|(?:replacement|lcd) (?:lcd )?screen|lid assembly|desktop(?! replacement)|monitor|computador de secret[aá]ria|apple\s*care|protection plan|care\s*pack|contrato (?:estendido|extendido)|extended (?:service|warranty)|extens[ãa]o de garantia|danos acidentais|garantia (?:estendida|extendida|adicional)|hp care|lenovo premier|dell prosupport|asus perfect warranty)\b/i
 const fs=require('fs'),crypto=require('crypto'),zlib=require('zlib'),{load}=require('cheerio'),get=require('util').promisify(require('child_process').execFile)
+const {notLaptop,facts,gtin,partCode,modelCode,macKey,MACS,agree}=require('./ficha-filtros.cjs')
 fs.mkdirSync('imports',{recursive:true});fs.mkdirSync('tmp',{recursive:true})
 const clean=s=>s.replace(/\s+/g,' ').trim(), norm=s=>s.toLowerCase().replace(/intel|amd|apple|core|\W/g,'')
 let $=load(fs.readFileSync('nb')),cpus=[]
@@ -29,7 +28,7 @@ function identify(s){
  return matches.length===1?matches[0]:{}
 }
  function addRow(rows,shop,title,desc,url,img,price,status,condition){
- if(!(price>0)||!url||!/^https:\/\//.test(url)||NOT_LAPTOP.test(title))return
+ if(!(price>0)||!url||!/^https:\/\//.test(url)||notLaptop(title))return
  let stock=({'InStock':'Em stock',LimitedAvailability:'Stock limitado',OutOfStock:'Sem stock',SoldOut:'Sem stock'})[status?.split('/').pop()]||'Por confirmar'
  let s=(title+' '+desc).replace(/(\d)\s*Go\b/gi,'$1GB').replace(/(\d)\s*To\b/gi,'$1TB').replace(/((?:RTX|GTX)\s*\d{4}(?:\s*Ti)?)\s+\d+\s*GB/gi,'$1 ').replace(/(\d)\s*GB\s*GDDR\d/gi,' GPU ').replace(/(\d)G(B)?(?=\d)/gi,'$1GB '),ram=+s.match(/\b(4|8|12|16|24|32|36|48|64|96|128)\s*GB\b/i)?.[1]||0,m=s.match(/\b(120|128|240|256|480|512|1000|1024|2000|2048|1(?=\s*TB)|2(?=\s*TB)|4(?=\s*TB))\s*(TB|GB)\b/i)
  let explicitRam=s.match(/\b(4|8|12|16|24|32|36|48|64|96|128)\s*GB\s*(?:de mem.ria|RAM|LPDDR|DDR)/i)
@@ -263,7 +262,6 @@ scheduleImport('navegador.cjs',21600000,240000) // só onde houver Ardia aberto
 // unificado em kkoffers.cjs (evita ligações paralelas ao Ardia e duplica menos pedidos): scheduleImport('kkspecs.cjs',1800000)
 scheduleImport('kkoffers.cjs',1800000)
 scheduleImport('icecat.cjs',1800000,60000)
-const {facts,gtin,partCode,modelCode,macKey,MACS,agree}=require('./ficha-filtros.cjs')
 let specCache={mtime:0,data:{},ean:new Map(),facts:{}}
 function specs(){
  try{let m=['specs.json','icecat.json'].map(f=>fs.existsSync(f)?fs.statSync(f).mtimeMs:0).join()
@@ -312,7 +310,7 @@ function catalogue(){
  data.push(...seenAgg.values())
  const fnacDirect=data.some(x=>x.shop==='Fnac Portugal'&&!x.source)
  for(let row of state.rows){
- if(NOT_LAPTOP.test(row.title))continue
+ if(notLaptop(row.title))continue
  if(row.shop!=='KuantoKusta'){data.push(row);continue}
  const base={...row,source:'KuantoKusta',shop:null}
  const quotes=quotesById[row.url.split('/')[4]]||[]
