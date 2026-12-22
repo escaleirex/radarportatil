@@ -5,7 +5,7 @@ const cases=[
  ['iMac | 24" | 2026 | M6 | 512GB SSD','desktops/All-in-one'],['Mini PC APPLE Mac mini M6','desktops/Mini PC'],['HP Omen 35L GT16 | 2 TB SSD','desktops/Torre'],
  ['Smartphone XIAOMI Redmi 17 4G (6.99\'\')','telemoveis/Smartphone'],['Apple iPhone 13 - 128GB','telemoveis/Smartphone'],['Telemóvel Nokia 3210','telemoveis/Telemóvel'],
  ['Tablet Lenovo Tab One 8.7"','tablets/'],['Smart TV Philips 65\'\' OLED','televisoes/'],['Box Android Xiaomi TV Box S',null],['AOC MONITOR IPS 24"','monitores/'],
- ['Auriculares True Wireless Apple AirPods','fones/In-ear'],['AURICULAR OPPO ENCO CLIP2','fones/In-ear'],['Auscultadores Gaming Razer Kraken','fones/Headset'],['Auscultadores Sony WH-1000XM4','fones/Auscultadores'],
+ ['Clear Tune Monitors CE220 Clear In-Ear Monitor','fones/In-ear'],['Audibax AHP-100P Monitor Personal in-ear Pasivo','fones/In-ear'],['Auriculares True Wireless Apple AirPods','fones/In-ear'],['AURICULAR OPPO ENCO CLIP2','fones/In-ear'],['Auscultadores Gaming Razer Kraken','fones/Headset'],['Auscultadores Sony WH-1000XM4','fones/Auscultadores'],
  ['Coluna Bluetooth JBL Flip','colunas/Coluna'],['Soundbar LG S20','colunas/Soundbar'],['Gira-Discos Sony PS-LX310BT','gira-discos/'],
  ['Consola Nintendo Switch 2 + Mario Kart World','consolas/Nintendo'],['Consola Portátil Asus ROG Ally X | 1TB SSD','consolas/PC portátil'],['Consola Portátil Retro My Arcade','consolas/Retro e outras'],
  ['Caixa Corsair 3000D Airflow Branca (ATX) (Vidro Temperado)','componentes/Caixa'],['SSD KINGSTON KC600 (512 GB)','componentes/Disco interno'],['Bateria Green Cell para Portátil HP','componentes/Peça de portátil'],

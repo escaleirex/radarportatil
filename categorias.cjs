@@ -92,7 +92,7 @@ const NOUNS=[
  ['webcams',/\bweb ?cams?\b|\bcamaras? web\b/],
  ['gira-discos',/\bgira[- ]?discos\b/],
  ['fones',/\bheadsets?\b|\bausc\w+ (?:\w+ )?gaming/,'Headset'],
- ['fones',/\b(?:auricular(?:es)?|auriculuar|earphones?|earbuds?|earpods|airpods(?! max)|(?:galaxy|redmi|pixel) buds|true wireless)\b/,'In-ear'],
+ ['fones',/\b(?:auricular(?:es)?|auriculuar|earphones?|earbuds?|earpods|airpods(?! max)|(?:galaxy|redmi|pixel) buds|true wireless|in[- ]?ear monitors?|monitor(?:es)?(?=\b.*\bin[- ]?ear))\b/,'In-ear'],
  ['fones',/\b(?:auscultador(?:es)?|headphones?|airpods max)\b/,'Auscultadores'],
  ['microfones',/\b(?:micro(?:fone|phone)s?|sistema de microfone)\b/],
  ['colunas',/\bsound ?bars?\b|\bbarras? de som\b/,'Soundbar'],

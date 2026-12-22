@@ -1,5 +1,5 @@
 // Lojas que só abrem num browser normal: lê as listagens públicas em um separador de fundo do Ardia, uma loja de cada vez.
-// Uso: node navegador.cjs [host,...]. Só corre no Mac com o Ardia aberto; se aparecer uma verificação anti-robô, larga essa loja.
+// Uso: node navegador.cjs [host,...]. Precisa do Ardia aberto (no servidor, sem ecrã: serviço ardia-headless); se aparecer uma verificação anti-robô, larga essa loja.
 const fs=require('fs'),{execFile}=require('child_process'),{classify,plausible,writeCats,readCats,refurb}=require('./categorias.cjs'),{format,instrument}=require('./lojas.cjs')
 const ARDIA=process.env.ARDIA_BIN||require('os').homedir()+'/.local/bin/ardia',TTL=8*3600000
 const q=(sep='?page=')=>(u,n)=>n>1?u+(u.includes('?')?'&'+sep.slice(1):sep)+n:u
@@ -30,11 +30,12 @@ const CARDS=`item=>{const R=new RegExp(item),NOISE=${NOISE},priced=e=>/\\d\\s?�
  }
  const cards=Object.values(seen).filter(s=>s.t)
  return {cards,stop:/just a moment|captcha|access denied|attention required/i.test(document.title)||!cards.length&&!!document.querySelector('iframe[src*="captcha"]')}}`
+// scrollBy entre chavetas: em versões recentes devolve uma promessa que num separador escondido pode nunca acabar
 const script=s=>`const s=${JSON.stringify({...s,lists:s.lists.map(([u,k])=>({k,urls:Array.from({length:s.pages},(_,i)=>'https://'+s.host+s.page(u,i+1))}))})},cards=${CARDS},all={};let note=''
 return await withTab('about:blank',async p=>{
  out:for(const l of s.lists)for(const u of l.urls){
   await p.goto(u,{waitUntil:'domcontentloaded',timeout:25000}).catch(()=>{})
-  for(let i=0;i<6;i++){await p.evaluate(()=>scrollBy(0,innerHeight*2.5)).catch(()=>{});await new Promise(r=>setTimeout(r,350))}
+  for(let i=0;i<6;i++){await p.evaluate(()=>{scrollBy(0,innerHeight*2.5)}).catch(()=>{});await new Promise(r=>setTimeout(r,350))}
   const r=await p.evaluate(cards,s.item).catch(()=>null)
   if(r?.stop){note='verificação anti-robô, larguei a loja';break out}
   let fresh=0;for(const c of r?.cards||[])if(!all[c.u]){all[c.u]={...c,k:l.k,l:l.urls[0]};fresh++}
@@ -66,7 +67,7 @@ const ardia=(s,n)=>new Promise((ok,fail)=>{
   try{ok(JSON.parse(fs.readFileSync(f+'.out','utf8')))}catch(x){fail(x)}
  })
 })
-// o servidor público não tem o Ardia: o Mac manda-lhe os ficheiros de cada loja. .sync-target (fora do git): 1.ª linha "máquina:/pasta/do/radar", 2.ª opcional com o comando ssh
+// o Mac manda ao servidor os ficheiros de cada loja. .sync-target (fora do git): 1.ª linha "máquina:/pasta/do/radar", 2.ª opcional com o comando ssh
 const send=s=>new Promise(done=>{
  const [target,ssh='ssh']=fs.existsSync('.sync-target')?fs.readFileSync('.sync-target','utf8').trim().split('\n'):[]
  const files=target?fs.readdirSync('imports/cat').filter(f=>f.endsWith('.'+s.host+'.json')).map(f=>'imports/cat/'+f):[]

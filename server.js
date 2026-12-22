@@ -257,7 +257,7 @@ for(const [i,job] of ['musifex','discos','lego'].entries())scheduleImport('lojas
 // lojas com API aberta de 3 em 3 horas; fichas por sitemap em contínuo, com o ritmo limitado dentro do próprio script
 scheduleImport('lojas.cjs apis',10800000,60000)
 scheduleImport('fichas.cjs 25',300000,120000)
-scheduleImport('navegador.cjs',21600000,240000) // só no Mac com o Ardia aberto
+scheduleImport('navegador.cjs',21600000,240000) // só onde houver Ardia aberto
 // desativado a pedido: scheduleImport('fnac.cjs',1800000)
 // unificado em kkoffers.cjs (evita ligações paralelas ao Ardia e duplica menos pedidos): scheduleImport('kkspecs.cjs',1800000)
 scheduleImport('kkoffers.cjs',1800000)
