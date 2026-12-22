@@ -105,6 +105,7 @@ O servidor agenda todas as atualizações de forma automática e não bloqueante
 | `forretas.cjs` | Páginas públicas + JSON-LD | Fnac Portugal, Pc Componentes, Worten, Rádio Popular, Globaldata, Hipermercado, Digibest, etc. | Por confirmar | 30 min |
 | `sapocheck.cjs` | Páginas públicas + JSON-LD | NovoAtalho, MHR, PCDIGA, CHIP7, Rádio Popular, Globaldata, Worten, Auchan, Fnac, Castro Electrónica, El Corte Inglés | Por confirmar | 30 min |
 | `woo.cjs` / `crawl.cjs` | WooCommerce Store API / sitemaps | Clever, 112 Computador, Megaonline, PCBEM, Shopinpex, Oportunidade 24, You Get, MEO, Funky Smart, etc. | Verificado | 8–20 min |
+| `icecat.cjs` | API aberta Open Icecat, por EAN ou referência do fabricante | Fichas técnicas oficiais dos portáteis que não as têm (`icecat.json`) | — | 30 min |
 | `kkoffers.cjs` | Passagem única via Ardia CLI (opcional em macOS) | 70+ vendedores KuantoKusta + fichas técnicas em 25 grupos (`specs.json`) | Por confirmar | 30 min |
 | `awin.cjs` | Feeds CSV / CSV.gz oficiais (`feeds.json`) | Fnac Portugal, Worten, Pc Componentes (quando configurados) | Conforme feed | 30 min |
 

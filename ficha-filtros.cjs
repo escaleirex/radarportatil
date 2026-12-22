@@ -29,4 +29,31 @@ function facts(sheet,identify=()=>({})){
  for(const k in o)if(!o[k])delete o[k]
  return o
 }
-module.exports={facts}
+const gtin=e=>/^\d{12,14}$/.test(e||'')?String(e).replace(/^0+/,''):null
+// referência do fabricante (a que o Icecat conhece)
+const PART={LENOVO:/\b(?:2[01]|8[0-3])[A-Z0-9]{6}[A-Z]{2}\b/,HP:/\b(?=[A-Z]*\d)(?=\d*[A-Z])[0-9A-Z]{5}(?:EA|ET|AA|PA|UA|AT)\b/,ACER:/\bNX\.[A-Z0-9]{5}\.[A-Z0-9]{3}\b/,ASUS:/\b90N[A-Z][A-Z0-9]{4}-?M[A-Z0-9]{5}\b/,MSI:/\b9S7-[A-Z0-9]{6}-[A-Z0-9]{3,4}\b/,MICROSOFT:/\b[A-Z0-9]{3}-\d{5}\b/}
+function partCode(x){const c=PART[x.brand]&&(x.title+' '+(x.mpn||'')+' '+x.url.split('#')[0].split('/').pop().replace(/-/g,' ')).toUpperCase().match(PART[x.brand])?.[0];return c?x.brand+':'+c:null}
+// nome completo da configuração no título (15-FC0118NP, 14AGP11-934, F1504VA-54CHDAB1, AL15-32P-C802)
+function modelCode(t){return t.toUpperCase().match(/\b(?:1\d[A-Z]?-[A-Z]{2}\d{4}N[A-Z]|\d{2}[A-Z]{3}\d{1,2}[A-Z]?-\d{2,3}|[A-Z]{1,3}\d{3,4}[A-Z]{1,3}-[A-Z0-9]{5,}|[A-Z]{1,4}\d{2}-\d{2}[A-Z]?-[A-Z0-9]{4})\b/)?.[0]||null}
+// o mesmo MacBook só muda em memória e disco: chip e tamanho chegam para o resto
+function macKey(x){
+ if(!/macbook/i.test(x.title))return null
+ const chip=x.title.match(/\bM\d(?: (?:Pro|Max))?\b|\bA18\b/i)?.[0].toUpperCase(),inch=x.title.match(/\b1[3-6](?:[.,]\d)?(?=\s*(?:["″”'’|(]|pol|inch|-inch|$))/i)?.[0].slice(0,2)
+ const line=/\bneo\b/i.test(x.title)?'neo':/\bair\b/i.test(x.title)?'air':/macbook pro/i.test(x.title)?'pro':null
+ return chip&&line&&(line==='neo'||inch)?['mac',line,chip,line==='neo'?'':inch].join(' ').trim():null
+}
+// características publicadas pela Apple nos modelos que já não têm ficha nas fontes
+const air=(inch,res,kg,wh)=>({inch,res,hz:60,panel:'IPS',touch:'Não',kg,wh}),pro=(inch,res,kg)=>({inch,res,hz:120,panel:'MINI-LED',touch:'Não',...(kg&&{kg})})
+const MACS={'mac air M1 13':air(13.3,'2560 × 1600',1.29,49.9),'mac pro M1 13':air(13.3,'2560 × 1600',1.4,58.2),'mac pro M2 13':air(13.3,'2560 × 1600',1.38,58.2)}
+for(const m of [2,3,4]){MACS['mac air M'+m+' 13']=air(13.6,'2560 × 1664',1.24,m===4?53.8:52.6);MACS['mac air M'+m+' 15']=air(15.3,'2880 × 1864',1.51,66.5)}
+for(const m of [1,2,3,4])for(const v of ['',' PRO',' MAX'])if(v||m>2){MACS['mac pro M'+m+v+' 14']=pro(14.2,'3024 × 1964',v?0:1.55);if(v)MACS['mac pro M'+m+v+' 16']=pro(16.2,'3456 × 2234')}
+// fichas de um mesmo MacBook → valor que pelo menos 60% delas confirmam
+function agree(list){
+ const o={}
+ for(const k of ['inch','res','hz','panel','touch','kg','wh','dedicated','integrated','gpu']){
+  const m=new Map(),v=list.map(f=>f[k]).filter(Boolean);for(const x of v)m.set(x,(m.get(x)||0)+1)
+  const best=[...m].sort((a,b)=>b[1]-a[1])[0];if(best&&best[1]>=v.length*.6)o[k]=best[0]
+ }
+ return o
+}
+module.exports={facts,gtin,partCode,modelCode,macKey,MACS,agree}

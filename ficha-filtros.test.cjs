@@ -6,3 +6,16 @@ assert.equal(facts({g:[['Gráficos',[['Modelo da placa gráfica discreto','NVIDI
 // ficha só com texto
 assert.deepEqual(facts({d:'ecrã IPS WUXGA (1920 x 1200) de 14 polegadas a 144 Hz, pesa 1,38 kg'}),{hz:144,res:'1920 × 1200',panel:'IPS',kg:1.38})
 assert.deepEqual(facts({}),{})
+const {partCode,modelCode,macKey,MACS,agree}=require('./ficha-filtros.cjs'),u='https://x.pt/p'
+assert.equal(partCode({brand:'LENOVO',title:'Portátil Lenovo LOQ 83HQ001APG 16GB',url:u}),'LENOVO:83HQ001APG')
+assert.equal(partCode({brand:'HP',title:'HP EliteBook 645 G11 9Y7R1ET Ryzen 7',url:u}),'HP:9Y7R1ET')
+assert.equal(partCode({brand:'HP',title:'HP Laptop 15 i5-1335U 16GB 512GB',url:u}),null)
+assert.equal(modelCode('Portátil HP 15-fc0091np 15.6'),'15-FC0091NP')
+assert.equal(modelCode('Lenovo IdeaPad Slim 3 15IWC11 Intel Core 5'),null)
+assert.equal(macKey({title:"MacBook Air 13'' | 2025 | M4 10-core | 16GB"}),'mac air M4 13')
+assert.equal(macKey({title:'Apple MacBook Pro 16GB 512GB M5'}),null)
+assert(Object.keys(MACS).includes('mac air M4 13'))
+assert.deepEqual(agree([{hz:120,kg:1.6},{hz:120,kg:1.55},{hz:120}]),{hz:120})
+const {sheet}=require('./icecat.cjs'),F=(n,v)=>({Feature:{Name:{Value:n}},PresentationValue:v}),G=(n,...f)=>({FeatureGroup:{Name:{Value:n}},Features:f})
+const ice=facts(sheet({FeaturesGroups:[G('Monitores',F('Tamanho do ecrã na diagonal','39,6 cm (15.6")'),F('Resolução','1920 x 1080 pixels'),F('Taxa de atualização máxima','144 Hz')),G('Armazenamento',F('Capacidade total de SSDs','512 GB')),G('Memória',F('Capacidade da memória incorporada','16 GB'))]}))
+assert.deepEqual(ice,{inch:15.6,hz:144,res:'1920 × 1080',ram:16,disk:512})

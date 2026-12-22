@@ -262,14 +262,34 @@ scheduleImport('navegador.cjs',21600000,240000) // só onde houver Ardia aberto
 // desativado a pedido: scheduleImport('fnac.cjs',1800000)
 // unificado em kkoffers.cjs (evita ligações paralelas ao Ardia e duplica menos pedidos): scheduleImport('kkspecs.cjs',1800000)
 scheduleImport('kkoffers.cjs',1800000)
-const {facts}=require('./ficha-filtros.cjs')
+scheduleImport('icecat.cjs',1800000,60000)
+const {facts,gtin,partCode,modelCode,macKey,MACS,agree}=require('./ficha-filtros.cjs')
 let specCache={mtime:0,data:{},ean:new Map(),facts:{}}
 function specs(){
- try{let m=fs.statSync('specs.json').mtimeMs
- if(m!==specCache.mtime){let data=JSON.parse(fs.readFileSync('specs.json')),ean=new Map()
- for(let [id,v] of Object.entries(data))for(let e of v.e||[])ean.set(e.replace(/^0+/,''),id)
- specCache={mtime:m,data,ean,facts:Object.fromEntries(Object.entries(data).map(([id,v])=>[id,facts(v,identify)]))}}}catch{}
+ try{let m=['specs.json','icecat.json'].map(f=>fs.existsSync(f)?fs.statSync(f).mtimeMs:0).join()
+ if(m!==specCache.mtime){let data=fs.existsSync('specs.json')?JSON.parse(fs.readFileSync('specs.json')):{},ean=new Map()
+ for(let [k,v] of Object.entries(fs.existsSync('icecat.json')?JSON.parse(fs.readFileSync('icecat.json')):{}))if(v.g){data['ic'+k]=v;ean.set(k,'ic'+k)}
+ for(let [id,v] of Object.entries(data))for(let e of v.e||[]){let k=gtin(e);if(k&&(v.g?.length||!ean.has(k)))ean.set(k,id)}
+ specCache={mtime:m,data,ean,facts:Object.fromEntries(Object.entries(data).map(([id,v])=>[id,facts(v,identify)]))}}}catch(e){console.error('Fichas:',e.message)}
  return specCache
+}
+// liga cada oferta à melhor ficha: a do próprio produto, a do mesmo EAN ou referência, e por fim a da mesma configuração noutra loja
+function linkSpecs(data,sp){
+ const full=id=>sp.data[id]?.g?.length,models=new Map(),macs={}
+ const same=(a,b)=>['inch','res','hz','cpu','ram','disk'].every(k=>sp.facts[a][k]===sp.facts[b][k])
+ const model=(t,id)=>{const c=modelCode(t),old=models.get(c);if(c&&old===undefined)models.set(c,id);else if(c&&old&&old!==id&&!same(old,id))models.set(c,null)}
+ for(const x of data){
+  const own=x.url.match(/kuantokusta\.pt\/p\/(\d+)/)?.[1],part=partCode(x)
+  const ids=[own,...[x.ean,...(sp.data[own]?.e||[])].map(e=>sp.ean.get(gtin(e))),part&&'ic'+part].filter(id=>sp.data[id])
+  x.spec=ids.find(full)||ids[0]
+ }
+ for(const x of data)if(full(x.spec)){model(x.title,x.spec);const k=macKey(x);if(k)(macs[k]??=new Set()).add(x.spec)}
+ for(const [id,v] of Object.entries(sp.data))if(v.t&&v.g?.length&&!models.has(modelCode(v.t)))model(v.t,id)
+ for(const x of data){
+  if(!full(x.spec)){const id=models.get(modelCode(x.title));if(id)x.spec=id}
+  const k=macKey(x);if(k&&(macs[k]||MACS[k]))x.base=k
+ }
+ return Object.fromEntries([...new Set(data.map(x=>x.base).filter(Boolean))].map(k=>[k,{...MACS[k],...agree([...macs[k]||[]].map(id=>sp.facts[id]))}]))
 }
 const sellers=()=>fs.existsSync('sellers.json')?JSON.parse(fs.readFileSync('sellers.json')):{}
 const SHARES_FILE='shares.json'
@@ -302,16 +322,14 @@ function catalogue(){
  data.push({...base,shop:q.shop,price:q.price,observed:q.date,go:q.sid?'https://www.kuantokusta.pt/follow/products/'+row.url.split('/')[4]+'/offers/'+q.sid:undefined,offers:undefined,desc:'Preço publicado pelo vendedor no KuantoKusta. Confirma a variante na loja.',url:row.url+'#vendedor-'+encodeURIComponent(q.shop)})
  }
  }
- for(let x of data){let id=x.url.match(/kuantokusta\.pt\/p\/(\d+)/)?.[1]||(x.ean&&sp.ean.get(String(x.ean).replace(/^0+/,'')))
- if(id&&sp.data[id])x.spec=id}
  return data
 }
 let apiCache={key:'',raw:null,gz:null}
 function apiPayload(){
- const mtimes=[state.time||0,fs.existsSync('sellers.json')?fs.statSync('sellers.json').mtimeMs:0,fs.existsSync('specs.json')?fs.statSync('specs.json').mtimeMs:0,...fs.readdirSync('imports').filter(f=>f.endsWith('.json')).map(f=>{try{return f+':'+fs.statSync('imports/'+f).mtimeMs}catch{return ''}})].join('|')
+ const mtimes=[state.time||0,fs.existsSync('sellers.json')?fs.statSync('sellers.json').mtimeMs:0,...['specs.json','icecat.json'].map(f=>fs.existsSync(f)?fs.statSync(f).mtimeMs:0),...fs.readdirSync('imports').filter(f=>f.endsWith('.json')).map(f=>{try{return f+':'+fs.statSync('imports/'+f).mtimeMs}catch{return ''}})].join('|')
  if(apiCache.key!==mtimes){
-  const rows=catalogue(),known=specs().facts
-  const raw=Buffer.from(JSON.stringify({...state,rows,facts:Object.fromEntries(rows.filter(x=>x.spec).map(x=>[x.spec,known[x.spec]])),scores:JSON.parse(fs.readFileSync('scores.json'))}))
+  const rows=catalogue(),known=specs().facts,bases=linkSpecs(rows,specs())
+  const raw=Buffer.from(JSON.stringify({...state,rows,facts:{...bases,...Object.fromEntries(rows.filter(x=>x.spec).map(x=>[x.spec,known[x.spec]]))},scores:JSON.parse(fs.readFileSync('scores.json'))}))
   apiCache={key:mtimes,raw,gz:zlib.gzipSync(raw,{level:6})}
  }
  return apiCache

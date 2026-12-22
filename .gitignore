@@ -4,6 +4,7 @@ imports/
 offers.json
 sellers.json
 specs.json
+icecat.json
 shares.json
 .deploy-secret
 *.tmp
