@@ -232,13 +232,13 @@ function extraRows(){
  }
  return all
 }
-function scheduleImport(script,delay){
- const run=()=>require('child_process').execFile(process.execPath,[script],(e,so,se)=>{
+function scheduleImport(script,delay,first=delay){
+ const run=()=>require('child_process').execFile(process.execPath,script.split(' '),(e,so,se)=>{
   if(so&&so.trim())console.log('['+script+']',so.trim())
   if(e)console.error('['+script+']',(se||e.message).trim().slice(0,300))
   setTimeout(run,delay)
  })
- setTimeout(run,delay)
+ setTimeout(run,first)
 }
 scheduleImport('woo.cjs',1200000)
 scheduleImport('crawl.cjs',480000)
@@ -249,6 +249,15 @@ scheduleImport('poupando.cjs',1800000)
 scheduleImport('forretas.cjs',1800000)
 scheduleImport('sapocheck.cjs',1800000)
 scheduleImport('awin.cjs',1800000)
+// restantes categorias (imports/cat/), desfasadas dos coletores de portáteis que usam as mesmas lojas
+scheduleImport('categorias.cjs darty',1800000,fs.existsSync('imports/cat')?900000:5000)
+scheduleImport('categorias.cjs poupando',1200000,fs.existsSync('imports/cat')?900000:5000)
+// lojas especializadas, de 3 em 3 horas, com arranques espaçados
+for(const [i,job] of ['musifex','discos','lego'].entries())scheduleImport('lojas.cjs '+job,10800000,fs.existsSync('imports/cat/_subs.'+job+'.json')?3600000+i*900000:20000+i*300000)
+// lojas com API aberta de 3 em 3 horas; fichas por sitemap em contínuo, com o ritmo limitado dentro do próprio script
+scheduleImport('lojas.cjs apis',10800000,60000)
+scheduleImport('fichas.cjs 25',300000,120000)
+scheduleImport('navegador.cjs',21600000,240000) // só no Mac com o Ardia aberto
 // desativado a pedido: scheduleImport('fnac.cjs',1800000)
 // unificado em kkoffers.cjs (evita ligações paralelas ao Ardia e duplica menos pedidos): scheduleImport('kkspecs.cjs',1800000)
 scheduleImport('kkoffers.cjs',1800000)
@@ -304,6 +313,27 @@ function apiPayload(){
  }
  return apiCache
 }
+// outras categorias: ficheiros próprios em imports/cat/, sem tocar no catálogo de portáteis
+const {IDS:CATS,UA,poupandoShop}=require('./categorias.cjs'),catCache={},shopLinks=new Map()
+// subcategorias de cada categoria, somadas dos resumos que os coletores escrevem
+function catSubs(){
+ const sum={}
+ for(const f of fs.existsSync('imports/cat')?fs.readdirSync('imports/cat'):[])if(f.startsWith('_subs.')&&f.endsWith('.json'))try{for(const [id,m] of Object.entries(JSON.parse(fs.readFileSync('imports/cat/'+f))))for(const [k,n] of Object.entries(m))(sum[id]??={})[k]=(sum[id][k]||0)+n}catch(e){console.error(f,e.message)}
+ return sum
+}
+function catPayload(cat){
+ const files=(fs.existsSync('imports/cat')?fs.readdirSync('imports/cat'):[]).filter(f=>f.startsWith(cat+'.')&&f.endsWith('.json')).map(f=>'imports/cat/'+f)
+ const key=files.map(f=>{try{return f+fs.statSync(f).mtimeMs}catch{return ''}}).join('|')
+ if(catCache[cat]?.key!==key){
+  const rows=[]
+  for(const f of files)try{rows.push(...JSON.parse(fs.readFileSync(f)).filter(x=>x.price>0&&/^https:\/\//.test(x.url||'')&&Date.now()-x.checked<172800000))}catch(e){console.error(f,e.message)}
+  // a oferta direta da loja prevalece sobre a mesma oferta vista num agregador
+  const direct=new Set(rows.filter(x=>!x.source).map(x=>x.url))
+  const raw=Buffer.from(JSON.stringify({rows:rows.filter(x=>!x.source||!direct.has(x.url)),errors:[],scores:{},time:rows.reduce((m,x)=>Math.max(m,x.checked),0)}))
+  catCache[cat]={key,gz:zlib.gzipSync(raw,{level:6})}
+ }
+ return catCache[cat].gz
+}
 function sendBody(req,res,ct,buf){
  res.setHeader('Content-Type',ct)
  if(/\bgzip\b/i.test(req.headers['accept-encoding']||'')&&buf.length>1024){
@@ -353,6 +383,7 @@ require('http').createServer((req,res)=>{
     const p=JSON.parse(body||'{}')
     const urls=[...new Set((Array.isArray(p.urls)?p.urls:[]).filter(u=>typeof u==='string'&&/^https?:\/\//.test(u)))].slice(0,12)
     if(!urls.length){res.statusCode=400;return res.end('No URLs')}
+    const shareUrl=id=>PUBLIC_ORIGIN+'/?'+(CATS.includes(p.cat)?'cat='+p.cat+'&':'')+'c='+encodeURIComponent(id)
     const host=String(req.headers.host||'').split(':')[0]
     const isLocal=host==='127.0.0.1'||host==='localhost'
     if(isLocal&&!req.headers['x-radar-local-only']){
@@ -362,7 +393,7 @@ require('http').createServer((req,res)=>{
        const j=await r.json()
        if(j.id){
         res.setHeader('Content-Type','application/json')
-        return res.end(JSON.stringify({id:j.id,url:PUBLIC_ORIGIN+'/?c='+encodeURIComponent(j.id)}))
+        return res.end(JSON.stringify({id:j.id,url:shareUrl(j.id)}))
        }
       }
      }catch{}
@@ -377,7 +408,7 @@ require('http').createServer((req,res)=>{
       shop:x.shop?String(x.shop).slice(0,80):null,price:Number(x.price)||0,img:x.img?String(x.img).slice(0,400):'',
       ean:x.ean?String(x.ean).slice(0,20):undefined,spec:x.spec?String(x.spec).slice(0,20):undefined,
       ram:Number(x.ram)||0,disk:Number(x.disk)||0,os:x.os?String(x.os).slice(0,40):undefined,
-      brand:x.brand?String(x.brand).slice(0,40):undefined,name:x.name?String(x.name).slice(0,80):undefined,
+      type:x.type?String(x.type).slice(0,40):undefined,brand:x.brand?String(x.brand).slice(0,40):undefined,name:x.name?String(x.name).slice(0,80):undefined,
       single:Number(x.single)||0,multi:Number(x.multi)||0,condition:x.condition?String(x.condition).slice(0,40):'Por confirmar',
       source:x.source?String(x.source).slice(0,40):undefined,desc:String(x.desc||'').slice(0,300)
      }))
@@ -385,7 +416,7 @@ require('http').createServer((req,res)=>{
      saveShares()
     }
     res.setHeader('Content-Type','application/json')
-    return res.end(JSON.stringify({id,url:PUBLIC_ORIGIN+'/?c='+encodeURIComponent(id)}))
+    return res.end(JSON.stringify({id,url:shareUrl(id)}))
    }catch{res.statusCode=400;return res.end('Invalid JSON')}
   })
   return
@@ -402,7 +433,27 @@ require('http').createServer((req,res)=>{
  if(req.url.startsWith('/img?')){let u=new URLSearchParams(req.url.slice(5)).get('u')||'';if(!/^https:\/\/[^/]+\//.test(u)||/^https:\/\/(localhost|127\.|10\.|192\.168\.)/.test(u)){res.statusCode=400;return res.end()}
  fetch(u,{signal:AbortSignal.timeout(8000)}).then(async r=>{let b=Buffer.from(await r.arrayBuffer());if(!r.ok||b.length>4e6||!/^image\//.test(r.headers.get('content-type')||'')){res.statusCode=404;return res.end()}res.setHeader('Content-Type',r.headers.get('content-type'));res.end(b)}).catch(()=>{res.statusCode=504;res.end()});return}
  if(req.url.startsWith('/specs?')){let ids=new URLSearchParams(req.url.slice(7)).get('ids')?.split(',').slice(0,40)||[],d=specs().data,o={};for(let id of ids)if(d[id])o[id]=d[id].g.concat([['_desc',[['d',d[id].d||'']]]]);return sendBody(req,res,'application/json',Buffer.from(JSON.stringify(o)))}
+ if(/^\/ir\/[\w%.-]+\/[\w%.-]+$/.test(pathname)){
+  const page='https://poupando.pt/p/'+pathname.slice(4),hit=shopLinks.get(page),go=u=>{res.statusCode=302;res.setHeader('Location',u);res.end()}
+  if(hit&&Date.now()-hit.at<3600000)return go(hit.url)
+  fetch(page,{headers:{'User-Agent':UA},signal:AbortSignal.timeout(6000)}).then(async r=>{
+   const url=r.ok&&poupandoShop(await r.text())
+   if(url){if(shopLinks.size>5000)shopLinks.clear();shopLinks.set(page,{url,at:Date.now()})}
+   go(url||page)
+  }).catch(()=>go(page))
+  return
+ }
+ if(pathname==='/cats')return sendBody(req,res,'application/json',Buffer.from(JSON.stringify(catSubs())))
+ if(pathname==='/manifest.webmanifest')return sendBody(req,res,'application/manifest+json',Buffer.from(JSON.stringify({name:'Radar',short_name:'Radar',lang:'pt-PT',start_url:'/',scope:'/',display:'standalone',background_color:'#ffffff',theme_color:'#00765c',icons:[192,512].map(n=>({src:'/app-icon-'+n+'.png',sizes:n+'x'+n,type:'image/png',purpose:'any maskable'}))})))
+ if(/^\/app-icon-(180|192|512)\.png$/.test(pathname)){res.setHeader('Content-Type','image/png');res.setHeader('Cache-Control','public, max-age=86400');return res.end(fs.readFileSync('docs'+pathname))}
  if(pathname==='/api'){
+  const cat=new URLSearchParams(req.url.split('?')[1]).get('cat')
+  if(cat&&cat!=='portateis'){
+   if(!CATS.includes(cat)){res.statusCode=404;return res.end('Unknown category')}
+   const gz=catPayload(cat);res.setHeader('Content-Type','application/json');res.setHeader('Vary','Accept-Encoding')
+   if(!/\bgzip\b/i.test(req.headers['accept-encoding']||''))return res.end(zlib.gunzipSync(gz))
+   res.setHeader('Content-Encoding','gzip');return res.end(gz)
+  }
   const p=apiPayload();res.setHeader('Content-Type','application/json')
   if(/\bgzip\b/i.test(req.headers['accept-encoding']||'')){res.setHeader('Content-Encoding','gzip');res.setHeader('Vary','Accept-Encoding');return res.end(p.gz)}
   return res.end(p.raw)

@@ -4,7 +4,7 @@
 
 # Radar Portátil
 
-**Todos os portáteis à venda em Portugal, num só lugar: filtros técnicos reais, benchmarks Geekbench e Cinebench, stock verificado e comparações partilháveis por link.**
+**Portáteis e outra tecnologia à venda em Portugal, num só lugar: filtros técnicos reais, benchmarks Geekbench e Cinebench, stock verificado e comparações partilháveis por link.**
 
 [![Online](https://img.shields.io/badge/online-radarportatil.escaleira.dev-00765c?style=flat-square)](https://radarportatil.escaleira.dev)
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)](package.json)
@@ -20,6 +20,16 @@
 O **Radar Portátil** é uma aplicação web leve em Node.js e HTML/JS puro (sem frameworks pesados) que agrega, normaliza e compara milhares de portáteis de mais de **80 lojas portuguesas e ibéricas**.
 
 Cruza preços e ofertas de recolha direta e agregadores abertos, extrai especificações completas (RAM, SSD, ecrã, painel, Hz, peso, bateria, material do chassis, CPU/GPU) e associa cada processador às pontuações reais de **Geekbench 6.7**, **Geekbench 6.4** e **Cinebench R23** — atualizando-se sozinho de 30 em 30 minutos.
+
+## Categorias
+
+O separador **Portáteis** é a página inicial e tem os filtros técnicos e benchmarks descritos abaixo. Os restantes abrem em `/?cat=<id>`, cada um com os seus filtros, comparação, partilha e melhores descontos:
+
+`desktops` · `telemoveis` · `tablets` · `televisoes` · `monitores` · `fones` · `colunas` · `gira-discos` · `consolas` · `componentes` · `carregadores` · `cabos` · `docks` · `discos` · `webcams` · `microfones` · `perifericos` · `lego` · `vinis` · `cds` · `instrumentos` · `grandes-eletrodomesticos` · `pequenos-eletrodomesticos`
+
+`categorias.cjs` classifica cada produto pelo primeiro substantivo do título e grava em `imports/cat/<categoria>.<fonte>.json`, sem tocar nos dados de portáteis. As fontes são DARTY e MEO (stock verificado) e Poupando.pt (Worten, PCDIGA, Rádio Popular, CHIP7, NovoAtalho, Globaldata, Euronics, Chipman…, stock por confirmar). O Poupando limita os pedidos por minuto, por isso o catálogo completo é percorrido de forma rotativa ao longo de cerca de um dia.
+
+As categorias estão em grupos (`GROUPS` no `index.html`) e cada uma abre em subcategorias pelo endereço `/?cat=componentes&tipo=Placa gráfica`.
 
 ## O que faz
 
@@ -83,11 +93,21 @@ O servidor agenda todas as atualizações de forma automática e não bloqueante
 | `pcdiga.cjs` | Sitemap oficial + JSON-LD | PCDIGA | Verificado (`InStock` / `OutOfStock`) | 30 min |
 | `meo.cjs` | Sitemap oficial (`loja.meo.pt/sitemap.xml`) + JSON-LD | MEO Loja Online | Verificado (`InStock` / `OutOfStock`) | 30 min |
 | `poupando.cjs` | JSON Next.js público | Worten, PCDIGA, Rádio Popular, CHIP7, Chipman, Clickfiel, Globaldata, Euronics | Por confirmar | 30 min |
+| `categorias.cjs darty` | API JSON pública Shopify | DARTY, restantes categorias | Verificado | 30 min |
+| `categorias.cjs poupando` | JSON Next.js público, 40 pedidos/min | Lojas do Poupando, restantes categorias | Por confirmar | rotativo, ~1 dia |
+| `lojas.cjs discos` | API JSON pública Shopify | Flur, Groovie Records (vinis e CDs) | Só artigos disponíveis | 3 h |
+| `lojas.cjs lego` | API JSON pública Shopify | Brincatoys (LEGO) | Só artigos disponíveis | 3 h |
+| `lojas.cjs musifex` | Listagens públicas | Musifex (instrumentos) | `Em stock` se estiver em loja, senão por confirmar | 3 h |
+| `lojas.cjs apis` | Shopify `/products.json` e WooCommerce Store API | 44 lojas (lista `APIS`): Tek4life, iStore, GMS Store, 112 Computador, PC Central, Império Multimédia, Megaonline, Brickstore, Porto Calling, Discos do Baú, Woodbrass, Keychron, UGREEN… | Só artigos disponíveis | 3 h |
+| `fichas.cjs` | Sitemap oficial + dados estruturados da ficha (JSON-LD, microdados, OpenGraph), respeitando o `robots.txt` | Lista `SHOPS`: Worten, CHIP7, Globaldata, PCDIGA, Auchan, Rádio Popular, Euronics, Expert, NovoAtalho, Clickfiel, Mauser, Conforama, Egitana, Salão Musical… | O que a ficha anuncia | contínuo, cada ficha ~18 h |
+| `navegador.cjs` | Listagens públicas em separadores de fundo do Ardia (só no Mac, com a app aberta); pára se surgir uma verificação anti-robô | Fnac, El Corte Inglés, Muziker, CDGO, Toys"R"Us, LEGO, Madrid Hifi | O que a listagem anuncia | 6 h |
 | `forretas.cjs` | Páginas públicas + JSON-LD | Fnac Portugal, Pc Componentes, Worten, Rádio Popular, Globaldata, Hipermercado, Digibest, etc. | Por confirmar | 30 min |
 | `sapocheck.cjs` | Páginas públicas + JSON-LD | NovoAtalho, MHR, PCDIGA, CHIP7, Rádio Popular, Globaldata, Worten, Auchan, Fnac, Castro Electrónica, El Corte Inglés | Por confirmar | 30 min |
 | `woo.cjs` / `crawl.cjs` | WooCommerce Store API / sitemaps | Clever, 112 Computador, Megaonline, PCBEM, Shopinpex, Oportunidade 24, You Get, MEO, Funky Smart, etc. | Verificado | 8–20 min |
 | `kkoffers.cjs` | Passagem única via Ardia CLI (opcional em macOS) | 70+ vendedores KuantoKusta + fichas técnicas em 25 grupos (`specs.json`) | Por confirmar | 30 min |
 | `awin.cjs` | Feeds CSV / CSV.gz oficiais (`feeds.json`) | Fnac Portugal, Worten, Pc Componentes (quando configurados) | Conforme feed | 30 min |
+
+O `navegador.cjs` só corre no Mac. Para as lojas dele chegarem também ao servidor, cria `.sync-target` (ignorado pelo git) com o destino `rsync` na linha 1 (`maquina:/caminho/radarportatil`) e, opcionalmente, o comando `ssh` na linha 2. Sem esse ficheiro nada é enviado.
 
 ## Arranque local
 
@@ -137,6 +157,8 @@ Para importar o catálogo integral oficial de lojas com proteção anti-bot (com
 | --- | --- |
 | `GET /` | Interface web (`index.html`, gzip) |
 | `GET /api` | Catálogo completo enriquecido + pontuações CPU (`gzip` + cache) |
+| `GET /api?cat=<id>` | Catálogo de outra categoria |
+| `GET /cats` | Subcategorias e contagens, para o menu de categorias |
 | `GET /specs?ids=a,b` | Fichas técnicas detalhadas em 25 grupos para até 40 IDs |
 | `POST /share` | Guarda uma comparação e devolve `{ id, url }` |
 | `GET /share/:id` | Devolve uma comparação partilhada (`urls` + snapshots) |
@@ -154,6 +176,7 @@ npm test
 ```
 
 Corre:
+- `categorias.test.cjs` — classificação de produtos por categoria (não precisa do servidor)
 - `stock.test.cjs` — regras de validação de stock (`Em stock`, `Sem stock`, `Por confirmar`)
 - `seller.test.cjs` — integridade das cotações por vendedor e ausência de stock inventado
 - `size.test.cjs` — extração de diagonais de ecrã (polegadas e cm)

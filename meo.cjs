@@ -1,4 +1,5 @@
-const fs=require('fs'),{load}=require('cheerio')
+// Loja Online MEO: portáteis em imports/meo.json; as restantes categorias em imports/cat/.
+const fs=require('fs'),{load}=require('cheerio'),{classify,writeCats}=require('./categorias.cjs')
 const FILE='imports/meo.json',UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
 const NOT_LAPTOP=/\b(capa|mala|bolsa|mochila|adaptador|carregador|monitor|impressora|suporte|kit|coluna|projetor|bateria|base |teclado|rato|mouse|tablet|ipad|desktop|all[- ]in[- ]one|mini pc|secret[aá]ria|cadeira|auscultadores|headset|disco externo)\b/i
 const sleep=n=>new Promise(r=>setTimeout(r,n))
@@ -17,8 +18,8 @@ function cleanTitle(t){
  fs.mkdirSync('imports',{recursive:true})
  const sm=await getText('https://loja.meo.pt/sitemap.xml')
  if(sm._blocked||sm.status!==200)throw Error('MEO sitemap HTTP '+sm.status)
- const urls=[...new Set([...sm.text.matchAll(/<loc>(https:\/\/loja\.meo\.pt\/comprar\/pcs\/[^<]+)<\/loc>/gi)].map(m=>m[1]))]
- const out=[]
+ const urls=[...new Set([...sm.text.matchAll(/<loc>(https:\/\/loja\.meo\.pt\/comprar\/(?:pcs|telemoveis|tablets|smart-tv|monitores|auriculares|auriculares-bluetooth|headphones|headsets|colunas|soundbars|consolas-de-jogos|carregadores|powerbanks-e-baterias|cabos-usb|cabos-hdmi|cabos-de-rede|acessorios-pcs|grandes-eletrodomesticos|pequenos-eletrodomesticos)\/[^<]+)<\/loc>/gi)].map(m=>m[1]))].sort((a,b)=>b.includes('/pcs/')-a.includes('/pcs/'))
+ const out=[],others=[]
  let blocked=0
  for(let i=0;i<urls.length;i+=3){
   if(blocked>=3){console.log('MEO: rate-limit detetado, a parar.');break}
@@ -39,7 +40,10 @@ function cleanTitle(t){
     const price=Number(o?.price)||0
     const h1=$('h1').first().text().replace(/\s+/g,' ').trim()
     const title=cleanTitle(h1||p.name)
-    if(!title||price<150||NOT_LAPTOP.test(title))return null
+    const laptop=url.includes('/comprar/pcs/')&&price>=150&&!NOT_LAPTOP.test(title)
+    let other=laptop?null:classify(title)
+    if(other===undefined)other=classify(url.split('/')[4].replaceAll('-',' '))
+    if(!title||!(price>0)||!laptop&&!other)return null
     const avail=String(o?.availability||'')
     const disabled=/OutOfStock|SoldOut|BackOrder/i.test(avail)
     const inStock=/InStock/i.test(avail)
@@ -50,6 +54,7 @@ function cleanTitle(t){
     const desc=load(String(p.description||'')).text().replace(/\s+/g,' ').trim().slice(0,400)
     const cond=/recondicionado|semi.?novo|usado/i.test(title+' '+desc)?'Recondicionado':'Por confirmar'
     return {
+     ...other,
      shop:'MEO Loja Online',
      title,
      price,
@@ -65,12 +70,13 @@ function cleanTitle(t){
     }
    }catch{return null}
   }))
-  for(const x of batch)if(x)out.push(x)
+  for(const x of batch)if(x)(x.cat?others:out).push(x)
   await sleep(450)
  }
  if(out.length>=5){
   fs.writeFileSync(FILE+'.tmp',JSON.stringify(out))
   fs.renameSync(FILE+'.tmp',FILE)
  }
+ if(others.length>=20)console.log('MEO, outras categorias:',writeCats('meo',others))
  console.log('MEO Loja Online:',out.length,'em stock:',out.filter(x=>x.stock==='Em stock').length)
 })().catch(e=>{console.error('meo.cjs:',e.message);process.exit(1)})

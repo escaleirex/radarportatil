@@ -3,10 +3,12 @@ import {autoTable} from 'jspdf-autotable'
 const clean=s=>String(s||'—').replace(/[″“”]/g,'"').replace(/[′’]/g,"'").replace(/[\u00a0\u202f]/g,' ').replace(/[^\x20-\xff€–—]/g,' ')
 // Uma só tabela: a página alarga com o número de modelos em vez de partir em blocos.
 // images: dataURL (jpeg) por modelo, ou null.
+// nome do separador aberto; nos testes não há página
+const nome=()=>globalThis.brandCat?.textContent||'Portáteis'
 export function comparison(table,models,images=[]){
  const n=models.length,W=Math.max(842,170+n*140),H=595,colW=(W-56-142)/n
  const pdf=new jsPDF({orientation:'landscape',unit:'pt',format:[W,H],compress:true})
- pdf.setProperties({title:'Radar Portátil · Comparação'})
+ pdf.setProperties({title:'Radar '+nome()+' · Comparação'})
  const lines=[...table.rows].slice(1,-1).filter(row=>!row.classList.contains('note'))
  const stamp=new Date().toLocaleString('pt-PT')
  const heading=['Característica',...models.map((x,i)=>(i+1)+'. '+clean(lines[0].cells[i+1].textContent))]
@@ -25,7 +27,7 @@ export function comparison(table,models,images=[]){
    else if(/^https:\/\//.test(x.go||x.url))pdf.link(cell.x,cell.y,cell.width,cell.height,{url:x.go||x.url})
   },
   willDrawPage(){pdf.setFillColor(255,255,255).rect(0,0,W,H,'F')
-   pdf.setTextColor(17,52,48).setFont('helvetica','bold').setFontSize(16).text('Radar Portátil   /   Comparação',28,30)
+   pdf.setTextColor(17,52,48).setFont('helvetica','bold').setFontSize(16).text('Radar '+nome()+'   /   Comparação',28,30)
    pdf.setFontSize(9).setFont('helvetica','normal').text(stamp+'   ·   '+n+' modelos',W-28,30,{align:'right'})
   }})
  for(let i=1;i<=pdf.getNumberOfPages();i++){

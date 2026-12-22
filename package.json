@@ -11,6 +11,6 @@
   },
   "scripts": {
     "start": "node server.js",
-    "test": "node stock.test.cjs && node seller.test.cjs && node size.test.cjs && node verify.cjs"
+    "test": "node categorias.test.cjs && node stock.test.cjs && node seller.test.cjs && node size.test.cjs && node verify.cjs"
   }
 }

@@ -1,41 +1,96 @@
-<!doctype html><html lang="pt"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Portátil · Radar</title>
+<!doctype html><html lang="pt"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name=theme-color id=themeColor content="#00765c"><meta name=apple-mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-title content=Radar><link rel=manifest href=/manifest.webmanifest><link rel=apple-touch-icon href=/app-icon-180.png><title>Portáteis · Radar</title>
+<link rel=icon type="image/svg+xml" id=favicon href="data:,">
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:1220px;padding:24px;background:#f4f7f8;color:#182a36;font:15px/1.5 system-ui}header,section,article,.bar{display:flex;align-items:center;gap:16px}header,.bar{justify-content:space-between;flex-wrap:wrap}header{border-bottom:1px solid #dae2e6;padding-bottom:18px}strong{font-size:21px;letter-spacing:-.7px}b,a{color:#00765c}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1.6px;margin:32px 0 0}p,small,summary{color:#536773}section{align-items:flex-start;margin-top:22px}aside,article,dialog{background:white;border:1px solid #dde5e8;border-radius:14px;padding:18px}aside{width:229px;flex:none}main{flex:1;min-width:0}input,button,select{font:inherit;background:white;border:1px solid #cedadc;padding:10px;border-radius:8px;color:inherit;max-width:100%}button,select,summary{cursor:pointer}button,.go{background:#00765c;color:white;border:0;text-decoration:none;padding:10px 14px;border-radius:8px;display:inline-block}button:disabled{background:#849398}aside input,aside select{width:100%;margin:4px 0 14px}article{margin-top:12px}article>div:nth-child(2){flex:1}article>div:last-child{text-align:right;min-width:122px}img{width:110px;height:96px;object-fit:contain}h3{margin:5px 0;font-size:16px}article p{font-size:13px;margin:6px 0}label{font-size:14px}dialog{max-width:94vw;color:inherit}td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left;min-width:132px;max-width:300px}dialog::backdrop{background:#13293280}#q{flex:1;min-width:180px} @media(max-width:750px){section{display:block}aside{width:auto;margin-bottom:16px;display:grid;grid-template-columns:1fr 1fr;gap:6px}article{flex-wrap:wrap}img{width:72px}article>div:last-child{width:100%;display:flex;align-items:center;justify-content:space-between}}
-svg,.logo{width:18px;height:18px;vertical-align:middle;object-fit:contain;flex:none}button svg,summary svg{margin-right:6px}aside{width:274px;padding:0 16px;display:block}aside details{padding:14px 0;border-top:1px solid #e6eaec}summary{font-weight:600;cursor:pointer;color:#263941;list-style:none}summary:after{content:'+';float:right}details[open]>summary:after{content:'−'}aside label{display:flex;align-items:center;gap:8px;margin:9px 0}aside input{margin:0;width:auto;min-width:0;accent-color:#00765c}aside input[type=checkbox]{width:16px;height:16px}aside select{margin:10px 0 0;width:100%}aside small{margin-left:auto}.opts{max-height:228px;overflow:auto}#prices{display:flex;gap:8px}#prices label{display:block;width:50%}#prices input{width:100%;margin-top:5px}.slider{position:relative;height:32px}.slider input{position:absolute;width:100%;height:28px;appearance:none;background:none;border:0;padding:0;pointer-events:none}.slider input::-webkit-slider-thumb{pointer-events:auto;appearance:none;background:white;border:2px solid #00765c;width:19px;height:19px;border-radius:50%}.slider input::-moz-range-thumb{pointer-events:auto}.track{position:absolute;top:12px;width:100%;height:4px;background:#dce7e7}#searchbox{display:flex;align-items:center;gap:8px;flex:1;background:white;border:1px solid #cedadc;padding:0 10px;border-radius:9px}#q{border:none;min-width:100px}.quiet{background:none;color:#00765c;padding:8px 0}.neutral{color:#785117}.stats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.stats span{background:#edf6f3;padding:4px 8px;font-size:13px;border-radius:6px}.go{margin-top:8px}article>div:last-child{min-width:135px}article>div:nth-child(2){min-width:150px;overflow-wrap:anywhere}article>img{max-width:16%}h1{margin-top:20px}#intro{margin-top:4px}#sorter{max-width:100%}#more{margin:18px auto}#matrix{overflow:auto;max-height:74vh}th{position:sticky;left:0;background:#f5f8f9}td{min-width:180px}#foot{margin:24px 0}#foot summary{display:inline-block}article summary{font-size:13px}article summary:after{float:none;margin-left:6px}article input{accent-color:#00765c}.bar{gap:10px}#chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}#chips button{font-size:12px;background:#e1eeea;color:#075e50;padding:5px 9px}#mobile{display:none}#stock{width:100%}#side>.bar{padding:8px 0}.unit{white-space:nowrap}article>div:last-child>a{white-space:nowrap}#summaryLine{display:flex;gap:8px;align-items:center}#summaryLine span{font-size:13px}#results{scroll-margin:20px}
+:root{--c:#00765c}
+*{box-sizing:border-box}body{margin:auto;max-width:1220px;padding:24px;background:#f4f7f8;color:#182a36;font:15px/1.5 system-ui}header,section,article,.bar{display:flex;align-items:center;gap:16px}header,.bar{justify-content:space-between;flex-wrap:wrap}header{border-bottom:1px solid #dae2e6;padding-bottom:18px}strong{font-size:21px;letter-spacing:-.7px}b,a{color:var(--c)}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1.6px;margin:32px 0 0}p,small,summary{color:#536773}section{align-items:flex-start;margin-top:22px}aside,article,dialog{background:white;border:1px solid #dde5e8;border-radius:14px;padding:18px}aside{width:229px;flex:none}main{flex:1;min-width:0}input,button,select{font:inherit;background:white;border:1px solid #cedadc;padding:10px;border-radius:8px;color:inherit;max-width:100%}button,select,summary{cursor:pointer}button,.go{background:var(--c);color:white;border:0;text-decoration:none;padding:10px 14px;border-radius:8px;display:inline-block}button:disabled{background:#849398}aside input,aside select{width:100%;margin:4px 0 14px}article{margin-top:12px}article>div:nth-child(2){flex:1}article>div:last-child{text-align:right;min-width:122px}img{width:110px;height:96px;object-fit:contain}h3{margin:5px 0;font-size:16px}article p{font-size:13px;margin:6px 0}label{font-size:14px}dialog{max-width:94vw;color:inherit}td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left;min-width:132px;max-width:300px}dialog::backdrop{background:#13293280}#q{flex:1;min-width:180px} @media(max-width:750px){section{display:block}aside{width:auto;margin-bottom:16px;display:grid;grid-template-columns:1fr 1fr;gap:6px}article{flex-wrap:wrap}img{width:72px}article>div:last-child{width:100%;display:flex;align-items:center;justify-content:space-between}}
+svg,.logo{width:18px;height:18px;vertical-align:middle;object-fit:contain;flex:none}button svg,summary svg{margin-right:6px}aside{width:274px;padding:0 16px;display:block}aside details{padding:14px 0;border-top:1px solid #e6eaec}summary{font-weight:600;cursor:pointer;color:#263941;list-style:none}summary:after{content:'+';float:right}details[open]>summary:after{content:'−'}aside label{display:flex;align-items:center;gap:8px;margin:9px 0}aside input{margin:0;width:auto;min-width:0;accent-color:var(--c)}aside input[type=checkbox]{width:16px;height:16px}aside select{margin:10px 0 0;width:100%}aside small{margin-left:auto}.opts{max-height:228px;overflow:auto}#prices{display:flex;gap:8px}#prices label{display:block;width:50%}#prices input{width:100%;margin-top:5px}.slider{position:relative;height:32px}.slider input{position:absolute;width:100%;height:28px;appearance:none;background:none;border:0;padding:0;pointer-events:none}.slider input::-webkit-slider-thumb{pointer-events:auto;appearance:none;background:white;border:2px solid var(--c);width:19px;height:19px;border-radius:50%}.slider input::-moz-range-thumb{pointer-events:auto}.track{position:absolute;top:12px;width:100%;height:4px;background:#dce7e7}#searchbox{display:flex;align-items:center;gap:8px;flex:1;background:white;border:1px solid #cedadc;padding:0 10px;border-radius:9px}#q{border:none;min-width:100px}.quiet{background:none;color:var(--c);padding:8px 0}.neutral{color:#785117}.stats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.stats span{background:color-mix(in srgb,var(--c) 7%,#fff);padding:4px 8px;font-size:13px;border-radius:6px}.go{margin-top:8px}article>div:last-child{min-width:135px}article>div:nth-child(2){min-width:150px;overflow-wrap:anywhere}article>img{max-width:16%}h1{margin-top:20px}#intro{margin-top:4px}#sorter{max-width:100%}#more{margin:18px auto}#matrix{overflow:auto;max-height:74vh}th{position:sticky;left:0;background:#f5f8f9}td{min-width:180px}#foot{margin:24px 0}#foot summary{display:inline-block}article summary{font-size:13px}article summary:after{float:none;margin-left:6px}article input{accent-color:var(--c)}.bar{gap:10px}#chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}#chips button{font-size:12px;background:color-mix(in srgb,var(--c) 12%,#fff);color:color-mix(in srgb,var(--c) 75%,#000);padding:5px 9px}#mobile{display:none}#stock{width:100%}#side>.bar{padding:8px 0}.unit{white-space:nowrap}article>div:last-child>a{white-space:nowrap}#summaryLine{display:flex;gap:8px;align-items:center}#summaryLine span{font-size:13px}#results{scroll-margin:20px}
 @media(max-width:800px){section{display:block}aside{width:100%;margin-bottom:14px}#mobile{display:block}aside:not(.show){display:none}header{font-size:13px}body{padding:15px}article{padding:12px;flex-wrap:wrap}article>div:last-child{width:100%;display:flex;align-items:center;justify-content:space-between}#searchbox{min-width:100%}th{position:static}}
 .floating{position:fixed;bottom:22px;right:24px;z-index:5;box-shadow:0 3px 14px #143d342b}
 .winner{font-weight:750;background:#e4f6ed;color:#00674b}.limits{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.limits label{display:block;font-size:12px;margin:0}.limits input,#baseline{width:100%;margin-top:4px;padding:7px}#baseline{display:block}#matrix td{font-variant-numeric:tabular-nums}#matrix table{border-collapse:collapse}#matrix th{min-width:152px}.warn{color:#8f5700}#benchRef{display:block}#modal{width:min(1160px,96vw)}#side details>small{display:block;margin:6px 0}
-html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column;max-width:1900px;padding:0 20px 14px}header{padding:10px 0;border:none}header strong{font-size:19px}#chips{max-height:70px;overflow:auto}section{display:flex;flex:1;align-items:stretch;min-height:0;margin-top:8px;gap:12px}#side,#results,#matrix{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;min-height:0}#side{width:246px;margin:0}#results{container-type:inline-size;padding-right:4px}#results>.bar,#side>.bar{position:sticky;top:0;background:#f4f7f8;z-index:3;padding:6px 0}#side>.bar{background:white}#count{font-size:17px}#sorter{padding:7px;max-width:235px}#views{display:flex;gap:2px;background:#e4ebed;border-radius:9px;padding:3px}#views button,.tool{display:flex;align-items:center;padding:7px;color:#425560;background:none}#views button[aria-pressed=true]{color:#006d55;background:white;box-shadow:0 1px 3px #162c3820}#views svg,.tool svg{margin:0}#list article{margin:0;gap:14px;padding:14px;min-width:0}#list{display:grid;gap:10px;margin-top:6px;grid-template-columns:minmax(0,1fr)}#list.grid{grid-template-columns:repeat(auto-fill,minmax(min(265px,100%),1fr))}
-#list h3,#list article>img{cursor:pointer}#list h3:hover{color:#00765c}#list article>div:nth-child(2){min-width:0;overflow:hidden}#list h3{line-height:1.35;font-size:15px}#list article>img{width:110px;max-width:20%;height:90px}#list article>div:last-child{min-width:120px}#list .go{font-size:14px;padding:8px 11px}#list .stats{margin:8px 0}#list .stats span{font-size:12px}#list .spec{display:flex;align-items:center;gap:8px;min-width:0;margin-top:8px}#list .spec label{white-space:nowrap;font-size:13px;margin-left:auto}#list .brief{background:transparent;color:#48616b;display:flex;align-items:center;gap:6px;padding:2px 0;min-width:0;font-size:13px}#list .brief span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#list .brief:before{content:'+';font-size:19px;color:#00765c;line-height:1}#list .brief[aria-expanded=true]:before{content:'−'}#list .extra{border-top:1px solid #e3eaec;margin-top:8px;padding-top:5px}
+html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column;max-width:1900px;padding:0 20px 14px}header{padding:10px 0;border:none}header strong{font-size:19px}#chips{max-height:70px;overflow:auto}section{display:flex;flex:1;align-items:stretch;min-height:0;margin-top:8px;gap:12px}#side,#results,#matrix{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;min-height:0}#side{width:246px;margin:0}#results{container-type:inline-size;padding-right:4px}#results>.bar,#side>.bar{position:sticky;top:0;background:#f4f7f8;z-index:3;padding:6px 0}#side>.bar{background:white}#count{font-size:17px}#sorter{padding:7px;max-width:235px}#views{display:flex;gap:2px;background:#e4ebed;border-radius:9px;padding:3px}#views button,.tool{display:flex;align-items:center;padding:7px;color:#425560;background:none}#views button[aria-pressed=true]{color:var(--c);background:white;box-shadow:0 1px 3px #162c3820}#views svg,.tool svg{margin:0}#list article{margin:0;gap:14px;padding:14px;min-width:0}#list{display:grid;gap:10px;margin-top:6px;grid-template-columns:minmax(0,1fr)}#list.grid{grid-template-columns:repeat(auto-fill,minmax(min(265px,100%),1fr))}
+#list h3,#list article>img{cursor:pointer}#list h3:hover{color:var(--c)}#list article>div:nth-child(2){min-width:0;overflow:hidden}#list h3{line-height:1.35;font-size:15px}#list article>img{width:110px;max-width:20%;height:90px}#list article>div:last-child{min-width:120px}#list .go{font-size:14px;padding:8px 11px}#list .stats{margin:8px 0}#list .stats span{font-size:12px}#list .spec{display:flex;align-items:center;gap:8px;min-width:0;margin-top:8px}#list .spec label{white-space:nowrap;font-size:13px;margin-left:auto}#list .brief{background:transparent;color:#48616b;display:flex;align-items:center;gap:6px;padding:2px 0;min-width:0;font-size:13px}#list .brief span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#list .brief:before{content:'+';font-size:19px;color:var(--c);line-height:1}#list .brief[aria-expanded=true]:before{content:'−'}#list .extra{border-top:1px solid #e3eaec;margin-top:8px;padding-top:5px}
 #list.grid article{display:flex;flex-direction:column;align-items:stretch;gap:10px}#list.grid article>img{width:100%;max-width:none;height:145px}#list.grid article>div:last-child{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;text-align:left;width:100%}#list.grid article>div:last-child br{display:none}#list.grid .go{margin:0}#list.grid article>div:nth-child(2){width:100%;flex:auto}#list.grid article>div:last-child small{width:100%}
 #panel{display:flex;flex-direction:column;min-width:0;flex:0 0 min(41%,690px);background:white;border:1px solid #dae4e6;border-radius:14px;overflow:hidden}#panel[hidden],#cmp[hidden]{display:none}#panel>.bar{padding:10px 14px;border-bottom:1px solid #e3eaec}#panel strong{margin-right:auto;font-size:18px}#matrix{max-height:none;flex:1}#matrix table{width:100%}#matrix th{min-width:104px;width:104px;font-size:13px}#matrix td{min-width:154px;font-size:14px;overflow-wrap:anywhere}#matrix td,#matrix th{padding:10px}#matrix p{margin:8px 12px;font-size:13px}#matrix img{display:block;width:100%;height:78px;cursor:pointer}section.wide #panel{flex:1}section.wide #results,section.wide #side{display:none}#product{width:min(720px,94vw);max-height:88dvh;padding:0 22px 18px}#product>.bar{position:sticky;top:0;background:white;padding:12px 0}#product img{width:100%;max-width:100%;height:210px}#product h2{font-size:20px}#product p{overflow-wrap:anywhere}#product table{width:100%;border-collapse:collapse;font-size:14px}#product th,#product td{min-width:0;max-width:none;position:static}#product th{width:35%}#product .go{margin:0}#foot{font-size:13px}#foot summary{display:block}#cmp{white-space:nowrap}
 @container(max-width:620px){#list:not(.grid) article{flex-wrap:wrap}#list:not(.grid) article>div:last-child{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px}#list article>div:last-child br{display:none}#list .go{margin:0}#list:not(.grid) article>img{width:66px}#sorter{max-width:100%;flex:1}}
 @media(max-width:1080px){#mobile{display:block}#side{display:none}#side.show{display:block}section:has(#side.show) #panel{display:none}#panel{flex-basis:48%}}
 @media(max-width:760px){body{padding:0 9px 8px}header{gap:4px}header small{font-size:11px}header strong{font-size:16px}#searchbox{min-width:120px}#views button,.tool,#mobile{padding:7px}#mobile{font-size:0}#mobile svg{margin:0}section{flex-direction:column}#side.show{width:100%;flex:1}section:has(#side.show) #results{display:none}#results{flex:1}#panel{flex-basis:44%}#matrix th{min-width:86px}#matrix td{min-width:128px}#list.grid{grid-template-columns:repeat(2,minmax(0,1fr))}#list.grid article{padding:9px}#list.grid article>img{height:100px}#list.grid .spec{flex-wrap:wrap}#list.grid h3{font-size:13px}#list.grid article>div:last-child{min-width:0}#list.grid strong{font-size:17px}#cmp{font-size:12px;padding:7px}#statusText{max-width:48%}}
-#list .extra[hidden]{display:none}#list article:has(input:checked){border-color:#16866c}#list article{cursor:pointer}#list article label,#list article input{cursor:pointer}#list .extra{cursor:auto}#matrix td:first-child{width:auto}#side>.bar{z-index:4}#list:not(.grid) .brief{flex:1}#results>.bar{flex-shrink:0}#list .spec .brief span{min-width:0}#panel .bar{flex-shrink:0}#side .opts{max-height:none;overflow:visible}#side #fshop .opts{max-height:300px;overflow:auto}#side #foot{overflow-wrap:anywhere}#list .extra>details summary:after{float:none}#list.grid article>div:nth-child(2){overflow:visible}#list .extra p{overflow-wrap:anywhere}
+#list .extra[hidden]{display:none}#list article:has(input:checked){border-color:var(--c)}#list article{cursor:pointer}#list article label,#list article input{cursor:pointer}#list .extra{cursor:auto}#matrix td:first-child{width:auto}#side>.bar{z-index:4}#list:not(.grid) .brief{flex:1}#results>.bar{flex-shrink:0}#list .spec .brief span{min-width:0}#panel .bar{flex-shrink:0}#side .opts{max-height:none;overflow:visible}#side #fshop .opts{max-height:300px;overflow:auto}#side #foot{overflow-wrap:anywhere}#list .extra>details summary:after{float:none}#list.grid article>div:nth-child(2){overflow:visible}#list .extra p{overflow-wrap:anywhere}
 #list .gallery,.gallery{position:relative;flex:none;width:155px;height:135px;display:grid;place-items:center;overflow:hidden;background:white;border-radius:9px}
 .gallery img,#list .gallery img,#product .gallery img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;max-width:none;padding:20px 4px 12px}
 #list.grid .gallery{width:100%;height:clamp(210px,19vw,285px)}#list.grid .gallery img{padding:20px 0 8px}#product .gallery{width:100%;height:clamp(240px,36vh,420px)}
 .gallery .pick,.gallery button,.gallery small{position:absolute;background:#fffffff5;border:1px solid #dce5e8;border-radius:8px;display:flex;align-items:center;color:#234039}
-.gallery .pick{top:0;right:0;font-size:12px;padding:3px 6px;gap:4px}.pick input{margin:0}.pick:has(:checked){background:#e2f5ee}
-.gallery button{padding:0;justify-content:center;top:calc(50% - 15px);width:29px;height:31px;font-size:22px;line-height:1}.gallery button:hover{background:#e1f4ec}.prev{left:0}.next{right:0}.gallery small{bottom:0;right:0;padding:1px 5px;font-size:11px}
-#list .brief{width:100%}#list .stores{margin-top:7px}.stores summary{color:#00765c}.stores a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;padding:7px 0;border-top:1px solid #e1ece8;font-size:13px}.stores small{display:block}.stores b{white-space:nowrap}#list h3{font-size:16px;overflow-wrap:anywhere}
+.gallery .pick{top:0;right:0;font-size:12px;padding:3px 6px;gap:4px}.pick input{margin:0}.pick:has(:checked){background:color-mix(in srgb,var(--c) 11%,#fff)}
+.gallery button{padding:0;justify-content:center;top:calc(50% - 15px);width:29px;height:31px;font-size:22px;line-height:1}.gallery button:hover{background:color-mix(in srgb,var(--c) 12%,#fff)}.prev{left:0}.next{right:0}.gallery small{bottom:0;right:0;padding:1px 5px;font-size:11px}
+#list .brief{width:100%}#list .stores{margin-top:7px}.stores summary{color:var(--c)}.stores a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;padding:7px 0;border-top:1px solid #e1ece8;font-size:13px}.stores small{display:block}.stores b{white-space:nowrap}#list h3{font-size:16px;overflow-wrap:anywhere}
 #panel{position:relative;padding-left:9px;flex-basis:clamp(280px,var(--pw,41%),calc(100% - 540px))}
-#grip{position:absolute;left:0;top:0;bottom:0;width:10px;display:grid;place-items:center;cursor:col-resize;touch-action:none;z-index:6}#grip:before{content:'';width:4px;height:44px;background:#b1c6c2;border-radius:5px}#grip:hover:before,#grip:focus:before{background:#00765c}.wide #grip{display:none}.resizing{user-select:none}#list article{transition:border-color .16s}button,.go{transition:background-color .15s}
+#grip{position:absolute;left:0;top:0;bottom:0;width:10px;display:grid;place-items:center;cursor:col-resize;touch-action:none;z-index:6}#grip:before{content:'';width:4px;height:44px;background:#b1c6c2;border-radius:5px}#grip:hover:before,#grip:focus:before{background:var(--c)}.wide #grip{display:none}.resizing{user-select:none}#list article{transition:border-color .16s}button,.go{transition:background-color .15s}
 @media(max-width:1080px){#panel{flex-basis:clamp(270px,var(--pw,46%),calc(100% - 280px))}}
 @media(max-width:760px){#panel{padding:10px 0 0;flex-basis:min(var(--ph,44%),68%)}#grip{width:100%;height:11px;cursor:row-resize}#grip:before{width:44px;height:4px}#list.grid .gallery{height:150px}#list .gallery{width:112px;height:122px}}
 @container(max-width:520px){#list:not(.grid) .gallery{width:108px}#list .gallery .pick{font-size:11px}#list.grid h3{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @supports (interpolate-size:allow-keywords){@media(prefers-reduced-motion:no-preference){details::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;opacity:0;transition:block-size .19s ease,opacity .16s ease,content-visibility .19s allow-discrete}details[open]::details-content{block-size:auto;opacity:1}}}
 #product>.bar{z-index:2}#list .stores small{overflow-wrap:anywhere}#list .stores a{gap:10px}
-#diagnosis{padding:9px 0;font-size:13px}#downloadPDF{padding:7px 10px;display:flex;align-items:center}#matrix td{min-width:172px}#matrix tr:first-child td{vertical-align:bottom}.ph{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#a9bbc0;background:#f1f5f6}.ph svg{width:min(44%,64px);height:auto;max-height:60%}.gallery.nophoto .ph,td .ph{display:flex}.gallery.nophoto>img{display:none}td .ph{position:static;height:78px;border-radius:8px}#matrix td .ph{cursor:pointer}#diffLabel{font-size:13px;display:flex;align-items:center;gap:5px;white-space:nowrap;color:#48616b}#matrix tr.grp th{position:sticky;left:0;background:#e8f1ef;color:#0b584a;font-size:12px;letter-spacing:.2px;padding:7px 10px;border-bottom:1px solid #cfe0dc}#matrix tr.diff>th{box-shadow:inset 3px 0 #00765c}#matrix tr.spec td,#matrix tr.spec th{font-weight:400;font-size:13px;padding:7px 10px}#matrix tr.spec td:empty:after,#matrix td.none{color:#9aaab0}#matrix tr.note td{font-size:12px;color:#7a5a17;white-space:normal}.model-link{color:#00765c;font-weight:600;text-decoration:none;display:inline-block;line-height:1.3}.model-link:hover{text-decoration:underline}.model-shop{display:block;font-size:12px;color:#536773;margin-top:3px;font-weight:400}.head-brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.prod-head{display:flex;align-items:center;gap:10px;min-width:0}#productBack{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:7px;background:#edf6f3;font-size:13px;font-weight:600;white-space:nowrap}#productBack[hidden]{display:none}#productBack:hover{background:#dcf0e9}#productBack svg{margin:0;width:15px;height:15px}.deals-btn{display:inline-flex;align-items:center;gap:6px;background:#e8f5f0;color:#00765c;border:1px solid #b8ddd1;padding:7px 12px;border-radius:8px;font-size:13px;font-weight:600}.deals-btn:hover{background:#d7ede5}.deals-btn svg{margin:0;width:15px;height:15px}#dealsModal{width:min(980px,95vw);max-height:88vh;padding:0;overflow:hidden;border:1px solid #d5e0e4;border-radius:16px}#dealsModal[open]{display:flex;flex-direction:column}dialog::backdrop{background:#13293275;backdrop-filter:blur(2px);transition:opacity .18s ease}dialog[open]::backdrop{animation:fadeBackdrop .2s ease-out both}dialog.closing::backdrop{animation:fadeBackdropOut .15s ease-in both}@keyframes fadeBackdrop{from{opacity:0}to{opacity:1}}@keyframes fadeBackdropOut{from{opacity:1}to{opacity:0}}@keyframes chipIn{from{opacity:0;transform:translateY(3px) scale(.96)}to{opacity:1;transform:none}}#chips button,.relax-note{animation:chipIn .16s ease-out both}.deals-head{padding:18px 22px 0;background:white;border-bottom:1px solid #e4ecef}.deals-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.deals-top h2{margin:0;font-size:20px;letter-spacing:-.4px;display:flex;align-items:center;gap:8px}.deals-top p{margin:3px 0 0;font-size:13px}.deals-actions{display:flex;align-items:center;gap:8px}.deals-tabs{display:flex;gap:4px;margin-top:14px;overflow-x:auto}.deals-tabs button{background:none;color:#536773;border:0;border-bottom:2px solid transparent;border-radius:0;padding:9px 13px;font-size:13px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:color .15s,border-color .15s}.deals-tabs button:hover{color:#182a36}.deals-tabs button.active{color:#00765c;border-bottom-color:#00765c}.deals-tabs svg{margin:0;width:14px;height:14px}#dealsBody{padding:18px 22px 22px;overflow:auto;background:#f7fafb;flex:1}.deal-hero{background:white;border:1.5px solid #00765c;border-radius:14px;padding:18px;display:flex;gap:20px;align-items:center;margin-bottom:16px;transition:box-shadow .18s ease}.deal-hero:hover{box-shadow:0 6px 20px #0b3a3014}.deal-hero img,.deal-hero .deal-ph{width:148px;height:120px;object-fit:contain;flex:none;cursor:pointer;border-radius:10px}.deal-card img,.deal-card .deal-ph{width:76px;height:66px;object-fit:contain;flex:none;cursor:pointer;border-radius:8px}.deal-ph{display:flex;align-items:center;justify-content:center;color:#a9bbc0;background:#f1f5f6}.deal-ph svg{width:44%;height:auto;max-height:60%}.deals-more{text-align:center;padding:14px 0 4px;font-size:13px;color:#536773}.deal-hero-main{flex:1;min-width:0}.deal-kicker{display:inline-flex;align-items:center;gap:6px;background:#e6f4ef;color:#00765c;font-size:12px;font-weight:600;padding:3px 9px;border-radius:6px;margin-bottom:8px}.deal-hero h3{margin:0 0 6px;font-size:18px;line-height:1.3;cursor:pointer}.deal-hero h3:hover,.deal-card h4:hover{color:#00765c}.deal-meta{font-size:13px;color:#536773;margin:0 0 10px}.deal-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.deal-pills span{background:#edf6f3;color:#183a32;padding:3px 8px;border-radius:6px;font-size:12px;font-weight:500}.deal-pills span.save{background:#e3f5ec;color:#006952;font-weight:600}.deal-hero-side{text-align:right;flex:none;min-width:155px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}.deal-was{font-size:13px;color:#6c808b;text-decoration:line-through}.deal-price{font-size:24px;font-weight:700;letter-spacing:-.6px;color:#182a36;line-height:1.1}.deal-shop{font-size:12px;color:#536773}.deal-btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:4px}.deal-btns .go,.deal-btns button{padding:7px 11px;font-size:13px;margin:0}.deal-btns .ghost{background:white;color:#182a36;border:1px solid #cedadc}.deal-btns .ghost:hover{border-color:#00765c;color:#00765c}.deal-btns .ghost.picked{background:#e2f5ee;border-color:#00765c;color:#00765c}.deals-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:12px}.deal-card{background:white;border:1px solid #dde5e8;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;transition:border-color .16s ease,transform .16s ease,box-shadow .16s ease}.deal-card:hover{border-color:#98c7ba;transform:translateY(-2px);box-shadow:0 6px 16px #12362e10}.deal-card-top{display:flex;gap:12px;align-items:center}.deal-card h4{margin:0;font-size:14px;line-height:1.35;cursor:pointer}.deal-card-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px;border-top:1px solid #eef3f5}.deal-card .deal-price{font-size:18px}.inc-badge{display:inline-flex;align-items:center;gap:4px;background:#fdf4e3;color:#8f5700;border:1px solid #ead3a3;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:600;margin-left:6px;vertical-align:middle}.inc-badge svg{width:12px;height:12px;margin:0;flex:none}#unknownTop{background:white;color:#48616b;border:1px solid #cedadc;padding:7px 11px;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}#unknownTop svg{margin:0;width:15px;height:15px}#unknownTop:hover{border-color:#9fb6ba;color:#182a36}#unknownTop[aria-pressed=true]{background:#fdf4e3;color:#8f5700;border-color:#e0be7a}@media(max-width:760px){#unknownTop{font-size:0;padding:7px}#unknownTop svg{margin:0}}
-.relax-note{background:#edf6f3;border:1px solid #cde5dd;color:#14493c;padding:9px 12px;border-radius:10px;font-size:13px;margin-bottom:8px}@media(max-width:720px){.deal-hero{flex-direction:column;align-items:flex-start}.deal-hero-side{width:100%;align-items:flex-start;text-align:left}.deal-btns{justify-content:flex-start}}</style>
+#diagnosis{padding:9px 0;font-size:13px}#downloadPDF{padding:7px 10px;display:flex;align-items:center}#matrix td{min-width:172px}#matrix tr:first-child td{vertical-align:bottom}.ph{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#a9bbc0;background:#f1f5f6}.ph svg{width:min(44%,64px);height:auto;max-height:60%}.gallery.nophoto .ph,td .ph{display:flex}.gallery.nophoto>img{display:none}td .ph{position:static;height:78px;border-radius:8px}#matrix td .ph{cursor:pointer}#diffLabel{font-size:13px;display:flex;align-items:center;gap:5px;white-space:nowrap;color:#48616b}#matrix tr.grp th{position:sticky;left:0;background:color-mix(in srgb,var(--c) 9%,#fff);color:color-mix(in srgb,var(--c) 75%,#000);font-size:12px;letter-spacing:.2px;padding:7px 10px;border-bottom:1px solid color-mix(in srgb,var(--c) 20%,#fff)}#matrix tr.diff>th{box-shadow:inset 3px 0 var(--c)}#matrix tr.spec td,#matrix tr.spec th{font-weight:400;font-size:13px;padding:7px 10px}#matrix tr.spec td:empty:after,#matrix td.none{color:#9aaab0}#matrix tr.note td{font-size:12px;color:#7a5a17;white-space:normal}.model-link{color:var(--c);font-weight:600;text-decoration:none;display:inline-block;line-height:1.3}.model-link:hover{text-decoration:underline}.model-shop{display:block;font-size:12px;color:#536773;margin-top:3px;font-weight:400}.head-brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.prod-head{display:flex;align-items:center;gap:10px;min-width:0}#productBack{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:7px;background:color-mix(in srgb,var(--c) 7%,#fff);font-size:13px;font-weight:600;white-space:nowrap}#productBack[hidden]{display:none}#productBack:hover{background:color-mix(in srgb,var(--c) 14%,#fff)}#productBack svg{margin:0;width:15px;height:15px}.deals-btn{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--c) 9%,#fff);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 28%,#fff);padding:7px 12px;border-radius:8px;font-size:13px;font-weight:600}.deals-btn:hover{background:color-mix(in srgb,var(--c) 16%,#fff)}.deals-btn svg{margin:0;width:15px;height:15px}#dealsModal{width:min(980px,95vw);max-height:88vh;padding:0;overflow:hidden;border:1px solid #d5e0e4;border-radius:16px}#dealsModal[open]{display:flex;flex-direction:column}dialog::backdrop{background:#13293275;backdrop-filter:blur(2px);transition:opacity .18s ease}dialog[open]::backdrop{animation:fadeBackdrop .2s ease-out both}dialog.closing::backdrop{animation:fadeBackdropOut .15s ease-in both}@keyframes fadeBackdrop{from{opacity:0}to{opacity:1}}@keyframes fadeBackdropOut{from{opacity:1}to{opacity:0}}@keyframes chipIn{from{opacity:0;transform:translateY(3px) scale(.96)}to{opacity:1;transform:none}}#chips button,.relax-note{animation:chipIn .16s ease-out both}.deals-head{padding:18px 22px 0;background:white;border-bottom:1px solid #e4ecef}.deals-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.deals-top h2{margin:0;font-size:20px;letter-spacing:-.4px;display:flex;align-items:center;gap:8px}.deals-top p{margin:3px 0 0;font-size:13px}.deals-actions{display:flex;align-items:center;gap:8px}.deals-tabs{display:flex;gap:4px;margin-top:14px;overflow-x:auto}.deals-tabs button{background:none;color:#536773;border:0;border-bottom:2px solid transparent;border-radius:0;padding:9px 13px;font-size:13px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:color .15s,border-color .15s}.deals-tabs button:hover{color:#182a36}.deals-tabs button.active{color:var(--c);border-bottom-color:var(--c)}.deals-tabs svg{margin:0;width:14px;height:14px}#dealsBody{padding:18px 22px 22px;overflow:auto;background:#f7fafb;flex:1}.deal-hero{background:white;border:1.5px solid var(--c);border-radius:14px;padding:18px;display:flex;gap:20px;align-items:center;margin-bottom:16px;transition:box-shadow .18s ease}.deal-hero:hover{box-shadow:0 6px 20px #0b3a3014}.deal-hero img,.deal-hero .deal-ph{width:148px;height:120px;object-fit:contain;flex:none;cursor:pointer;border-radius:10px}.deal-card img,.deal-card .deal-ph{width:76px;height:66px;object-fit:contain;flex:none;cursor:pointer;border-radius:8px}.deal-ph{display:flex;align-items:center;justify-content:center;color:#a9bbc0;background:#f1f5f6}.deal-ph svg{width:44%;height:auto;max-height:60%}.deals-more{text-align:center;padding:14px 0 4px;font-size:13px;color:#536773}.deal-hero-main{flex:1;min-width:0}.deal-kicker{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--c) 10%,#fff);color:var(--c);font-size:12px;font-weight:600;padding:3px 9px;border-radius:6px;margin-bottom:8px}.deal-hero h3{margin:0 0 6px;font-size:18px;line-height:1.3;cursor:pointer}.deal-hero h3:hover,.deal-card h4:hover{color:var(--c)}.deal-meta{font-size:13px;color:#536773;margin:0 0 10px}.deal-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.deal-pills span{background:color-mix(in srgb,var(--c) 7%,#fff);color:#183a32;padding:3px 8px;border-radius:6px;font-size:12px;font-weight:500}.deal-pills span.save{background:#e3f5ec;color:#006952;font-weight:600}.deal-hero-side{text-align:right;flex:none;min-width:155px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}.deal-was{font-size:13px;color:#6c808b;text-decoration:line-through}.deal-price{font-size:24px;font-weight:700;letter-spacing:-.6px;color:#182a36;line-height:1.1}.deal-shop{font-size:12px;color:#536773}.deal-btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:4px}.deal-btns .go,.deal-btns button{padding:7px 11px;font-size:13px;margin:0}.deal-btns .ghost{background:white;color:#182a36;border:1px solid #cedadc}.deal-btns .ghost:hover{border-color:var(--c);color:var(--c)}.deal-btns .ghost.picked{background:color-mix(in srgb,var(--c) 11%,#fff);border-color:var(--c);color:var(--c)}.deals-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:12px}.deal-card{background:white;border:1px solid #dde5e8;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;transition:border-color .16s ease,transform .16s ease,box-shadow .16s ease}.deal-card:hover{border-color:color-mix(in srgb,var(--c) 40%,#fff);transform:translateY(-2px);box-shadow:0 6px 16px #12362e10}.deal-card-top{display:flex;gap:12px;align-items:center}.deal-card h4{margin:0;font-size:14px;line-height:1.35;cursor:pointer}.deal-card-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px;border-top:1px solid #eef3f5}.deal-card .deal-price{font-size:18px}.inc-badge{display:inline-flex;align-items:center;gap:4px;background:#fdf4e3;color:#8f5700;border:1px solid #ead3a3;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:600;margin-left:6px;vertical-align:middle}.inc-badge svg{width:12px;height:12px;margin:0;flex:none}#unknownTop{background:white;color:#48616b;border:1px solid #cedadc;padding:7px 11px;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}#unknownTop svg{margin:0;width:15px;height:15px}#unknownTop:hover{border-color:#9fb6ba;color:#182a36}#unknownTop[aria-pressed=true]{background:#fdf4e3;color:#8f5700;border-color:#e0be7a}@media(max-width:760px){#unknownTop{font-size:0;padding:7px}#unknownTop svg{margin:0}}
+.relax-note{background:color-mix(in srgb,var(--c) 7%,#fff);border:1px solid color-mix(in srgb,var(--c) 20%,#fff);color:color-mix(in srgb,var(--c) 75%,#000);padding:9px 12px;border-radius:10px;font-size:13px;margin-bottom:8px}@media(max-width:720px){.deal-hero{flex-direction:column;align-items:flex-start}.deal-hero-side{width:100%;align-items:flex-start;text-align:left}.deal-btns{justify-content:flex-start}}
+[hidden],body.other .lap,body.other #unknownTop,body:not(.other) .oth{display:none!important}
+#catbar{position:relative;flex:none;margin-bottom:12px;border-bottom:1px solid #dae2e6}
+#cats{--l:0px;--r:0px;display:flex;gap:2px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;mask-image:linear-gradient(to right,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent)}#cats::-webkit-scrollbar{display:none}.l>#cats{--l:72px}.r>#cats{--r:72px}
+#cats a{position:relative;display:flex;align-items:center;gap:7px;padding:10px 12px 12px;font-size:14px;font-weight:600;color:#536773;text-decoration:none;white-space:nowrap;user-select:none;-webkit-user-drag:none;transition:color .15s}#cats a:hover,#cats a[aria-current]{color:var(--t)}#cats a:active svg{transform:scale(.9)}#cats a[aria-current]:after{content:'';position:absolute;left:10px;right:10px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--t);view-transition-name:cat-line}#cats a:focus-visible{outline:2px solid var(--t);outline-offset:-3px;border-radius:8px}#cats svg{width:17px;height:17px;transition:transform .15s}#cats.drag{cursor:grabbing}#cats.drag a{pointer-events:none}
+.catnav{position:absolute;top:calc(50% - 16px);width:32px;height:32px;padding:0;display:grid;place-items:center;border-radius:50%;background:white;color:#263941;border:1px solid #cedadc;opacity:0;pointer-events:none;transition:opacity .15s,border-color .15s}.catnav svg{margin:0}.catnav[data-d="-1"]{left:0}.catnav[data-d="1"]{right:0}.l>.catnav[data-d="-1"],.r>.catnav[data-d="1"]{opacity:1;pointer-events:auto}.catnav:hover{border-color:var(--c);color:var(--c)}@media(pointer:coarse){.catnav{display:none}.l>#cats{--l:28px}.r>#cats{--r:28px}}
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-group(cat-line){animation-duration:.26s;animation-timing-function:cubic-bezier(.22,1,.36,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}}
+body>.bar{flex-wrap:nowrap;gap:8px}#searchbox{height:44px;min-width:0;padding:0 6px 0 13px;border-radius:10px;transition:border-color .15s}#searchbox>svg{color:#6c808b}#searchbox:focus-within{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 14%,transparent)}#q{height:100%;padding:0 4px;min-width:0;outline:none;background:none}
+#mobile,#unknownTop,#cmp{height:44px;border-radius:10px;padding:0 14px;font-size:14px;font-weight:600;flex:none}#mobile{align-items:center;gap:7px;background:white;color:#263941;border:1px solid #cedadc}#mobile svg{margin:0}#mobile:hover{border-color:var(--c)}#nFilters{min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--c);color:white;font-size:12px;line-height:20px;text-align:center}
+#results>.bar{flex-wrap:nowrap;gap:8px}#count{white-space:nowrap}#sorter{margin-left:auto;min-width:0;height:38px;flex:0 1 235px}#views{flex:none;height:38px}#views button{padding:0 8px}
+#side input[type=checkbox]{flex:none}#facets .find{width:100%;height:34px;padding:0 10px;margin:8px 0 2px;font-size:13px}#facets .more{font-size:13px;font-weight:600;padding:6px 0}#facets label:has(:checked){font-weight:600;color:var(--c)}
+@media(max-width:1080px){#mobile{display:flex}}@media(max-width:760px){#mobile{font-size:14px;padding:0 12px}#unknownTop{display:none}#catbar{margin:0 -9px 10px}#cats{padding:0 4px}#cats a{padding:11px 11px 13px}#cmp{padding:0 12px}}
+.deals-actions .quiet{padding:8px 10px}.ok{color:#00765c}
+#panel>.bar{flex-wrap:nowrap}#panel strong{white-space:nowrap}#panel #shareBtn{padding:8px}section:not(.wide) #shareBtn span{display:none}section:not(.wide) #shareBtn svg{margin:0}
+#panel #diffLabel{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:3px;border-radius:10px;background:#e8eef0;cursor:pointer;font-size:13px;line-height:20px;text-align:center}#diffLabel input{position:absolute;opacity:0;pointer-events:none}#diffLabel span{padding:5px 12px;border-radius:8px;color:#536773;font-weight:500;transition:background-color .15s,color .15s}#diffLabel input:not(:checked)+span,#diffLabel input:checked~span:last-child{background:#fff;color:var(--c);font-weight:600;box-shadow:0 1px 3px #162c3820}#diffLabel:has(:focus-visible){outline:2px solid var(--c);outline-offset:1px}
+#top{display:contents}#catTitle,.phone{display:none!important}
+@media(min-width:761px){header{flex-wrap:nowrap;gap:20px;min-height:60px;padding:0;background:var(--c);color:#fff;box-shadow:0 0 0 100vmax var(--c);clip-path:inset(0 -100vmax)}.head-brand{display:contents}header strong{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:20px;flex:none}header strong b{color:inherit;display:flex}header strong svg{width:22px;height:22px}#brandCat{font-weight:400;letter-spacing:-.3px;padding-left:10px;border-left:1px solid #ffffff59;line-height:20px}header small{order:3;margin-left:auto;color:#ffffffd9;white-space:nowrap;font-size:13px}.deals-btn{order:4;flex:none;background:#fff;border:0;height:38px;padding:0 14px;font-size:14px}.deals-btn:hover{background:#ffffffe6}#catbar{background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax -1px)}#cats a{padding-top:13px;padding-bottom:14px}#cats a:first-child{margin-left:-12px}}
+#groups{display:flex;align-items:center;align-self:stretch;gap:2px;margin-left:12px}#groups a,#groups button{display:flex;align-items:center;gap:7px;height:38px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:500;color:#fff;background:none;text-decoration:none;white-space:nowrap;transition:background-color .15s}#groups a:hover,#groups button:hover{background:#ffffff1f}#groups a[aria-current]{background:#00000033;font-weight:600}#groups button svg{margin:0}#groups :focus-visible,.deals-btn:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+#subs{display:flex;flex:none;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:10px 0 2px}#subs::-webkit-scrollbar{display:none}#subs button{flex:none;background:white;color:#263941;border:1px solid #cedadc;border-radius:18px;padding:6px 13px;font-size:13px;line-height:20px}#subs button:hover{border-color:var(--c)}#subs button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:white;font-weight:600}#subs small{margin-left:6px;color:#6c808b}#subs [aria-pressed=true] small{color:#ffffffd0}#subs:not([hidden])+#chips:has(button){margin-top:8px}
+#menu{width:min(1080px,95vw);max-height:86vh;padding:0;border-radius:16px;overflow:hidden}#menu[open]{display:flex;flex-direction:column}#menu>.bar{padding:14px 20px;border-bottom:1px solid #e3eaec;flex:none}#menuBody{overflow:auto;overscroll-behavior:contain;padding:8px 20px 20px;columns:3 260px;column-gap:28px}#menu section{display:block;margin:0;break-inside:avoid-column;padding-top:12px}#menu h2{font-size:14px;font-weight:600;color:#536773;margin:0 0 4px}.mi{display:flex;align-items:center}.mi a{flex:1;display:flex;align-items:center;gap:12px;padding:9px 0;color:#182a36;font-weight:500;text-decoration:none}.mi a svg{color:var(--t);width:20px;height:20px}.mi a:hover,.mi a[aria-current]{color:var(--t)}.mi a[aria-current]{font-weight:700}.mi button{background:none;color:#6c808b;padding:9px}.mi button svg{margin:0;transition:rotate .2s}.mi button[aria-expanded=true] svg{rotate:180deg}.ms{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 12px 32px}.ms a{font-size:13px;line-height:20px;padding:5px 11px;border-radius:16px;background:#eef3f4;color:#263941;text-decoration:none}.ms a:hover{background:#dfe8ea}
+#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));translate:-50% 12px;background:#182a36;color:white;font-size:14px;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .16s,translate .2s cubic-bezier(.22,1,.36,1);z-index:30;white-space:nowrap}#toast.on{opacity:1;translate:-50% 0}
+@media(min-width:761px) and (max-width:1400px){header{gap:12px}header small{display:none}.deals-btn{margin-left:auto}#groups{margin-left:0;gap:0}#groups a,#groups button{padding:0 10px}}@media(min-width:1061px) and (max-width:1160px){.deals-btn span{display:none}.deals-btn{width:38px;padding:0;justify-content:center}}@media(min-width:761px) and (max-width:1060px){#groups a{display:none}#groups button{background:#00000033;padding:0 14px}}
+@media(max-width:760px){
+.phone{display:flex!important}html{background:var(--c)}body{height:100dvh;padding:0;background:#fff;-webkit-tap-highlight-color:transparent;touch-action:manipulation}input,select{font-size:16px!important}
+#top{display:block;position:absolute;inset:0 0 auto;z-index:5;background:var(--c);padding:env(safe-area-inset-top) 0 0}#top #subs+#chips{margin:0}
+header{display:block;padding:0;height:52px}.head-brand{height:52px;padding:0 8px;flex-wrap:nowrap}header strong,header small,.deals-btn,#groups,#catbar{display:none!important}
+#catTitle{display:flex!important;align-items:center;gap:9px;background:none;padding:8px;font-size:min(20px,5.2vw);font-weight:700;letter-spacing:-.4px;min-width:0}#catTitle span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#catTitle svg{margin:0;width:22px;height:22px}#catTitle svg:last-child{width:18px;height:18px;opacity:.8}
+#top>.bar{padding:0 12px 10px;gap:8px}#searchbox{border:0;border-radius:12px;box-shadow:none!important}#top #mobile{width:44px;padding:0;justify-content:center;font-size:0;border:0;border-radius:12px;position:relative;color:var(--c)}#mobile svg{width:20px;height:20px}#nFilters{position:absolute;top:-5px;right:-5px;background:#182a36;border:2px solid var(--c);box-sizing:content-box}#cmp{display:none}
+#subs{background:#fff;padding:10px 12px;border-bottom:1px solid #e6ecee}#subs button{padding:7px 14px;background:#eef3f4;border-color:transparent}#top #chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;background:#fff;margin:0;padding:0}#top #chips:has(button){padding:8px 12px;border-bottom:1px solid #e6ecee}#chips button{flex:none;font-size:13px;padding:7px 11px}
+section#workspace{margin:0;gap:0}#results,section:has(#side.show) #results,section.wide #results{display:block;padding:var(--top,150px) 0 calc(64px + env(safe-area-inset-bottom));scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#results>.bar{position:static;background:none;padding:10px 12px 8px}#count{font-size:15px;font-weight:600}#sorter{font-size:14px!important;flex:0 1 190px;border:0;background:#eef3f4;border-radius:10px;padding:0 8px}#views{background:#eef3f4}#coverage{padding:0 12px}
+#list{gap:0;margin:0}#list article{border:0;border-radius:0;border-bottom:1px solid #e6ecee;padding:14px 12px}#list article:active{background:#f4f7f8}#list article:has(input:checked){background:color-mix(in srgb,var(--c) 6%,#fff);border-color:#e6ecee}
+#list:not(.grid) article{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 14px;align-items:start}#list:not(.grid) .gallery{width:104px;height:112px;grid-row:1/3}#list .gallery img{padding:0!important}.gallery .pick{top:auto;right:auto;left:0;bottom:0;padding:0;width:32px;height:32px;justify-content:center;border-radius:10px;border-color:#cedadc}.gallery .pick span{display:none}.gallery .pick input{width:18px;height:18px}.pick:after{content:'';position:absolute;inset:-8px}#list .gallery button,#list .gallery small{display:none}
+#list article>div:nth-child(2)>small{font-size:12px}#list h3{font-size:15px!important;font-weight:600;margin:2px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#list .spec{margin:0}#list .brief{pointer-events:none;padding:0;font-size:13px}#list .brief:before,#list .stores summary:after{content:none}#list .stores{pointer-events:none;margin:0 0 2px}#list .stores summary{font-size:12px}#list article>div:nth-child(2)>b{font-size:12px}
+#list:not(.grid) article>div:last-child{grid-column:2;width:auto;min-width:0;margin-top:8px;gap:0 8px;flex-wrap:wrap}#list:not(.grid) article>div:last-child small{width:100%;text-align:left}#list article>div:nth-child(2)>small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#list article>div:last-child strong{font-size:19px;color:#182a36}#list article>div:last-child small{font-size:12px}#list .go{background:color-mix(in srgb,var(--c) 10%,#fff);color:var(--c);font-weight:600;border-radius:10px;padding:8px 12px}
+#list.grid{gap:0}#list.grid article{padding:12px;border-right:1px solid #e6ecee;gap:8px}#list.grid .gallery{height:132px}#list.grid .go,#list.grid .stores,#list.grid .brief{display:none}
+#tabbar{position:fixed;inset:auto 0 0;z-index:20;height:calc(56px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid #dfe7e9}#tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:none;color:#536773;font-size:11px;line-height:14px;font-weight:500;padding:0;position:relative;border-radius:0}#tabbar svg{margin:0;width:22px;height:22px;transition:scale .15s}#tabbar button:active svg{scale:.88}#tabbar button[aria-current]{color:var(--c);font-weight:600}#nPicked{position:absolute;top:5px;left:calc(50% + 5px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--c);color:#fff;font-size:11px;line-height:17px;text-align:center}
+#side,#side.show{display:block;visibility:hidden;position:fixed;inset:auto 0 0;width:100%;height:88dvh;z-index:25;border:0;border-radius:18px 18px 0 0;padding:0 16px;margin:0;translate:0 100%;transition:translate .22s cubic-bezier(.4,0,1,1),visibility 0s .22s}#side.show{visibility:visible;translate:0 0;transition:translate .32s cubic-bezier(.32,.72,0,1)}#scrim{position:fixed;inset:0;z-index:24;background:#13293275;opacity:0;pointer-events:none;transition:opacity .22s}.filters #scrim{opacity:1;pointer-events:auto}
+#side>.bar,#menu>.bar,#product>.bar,.deals-top,#panel>.bar{touch-action:none;position:relative}#side>.bar{position:sticky;padding:18px 0 10px;gap:4px;flex-wrap:nowrap;border-bottom:1px solid #e6ecee}#side>.bar b{flex:1;color:#182a36;font-size:18px}#side>.bar .quiet{padding:9px 10px}#side>.bar b svg{display:none}
+#side>.bar:before,#menu>.bar:before,#product>.bar:before,.deals-top:before,#panel>.bar:before{content:'';position:absolute;top:7px;left:calc(50% - 18px);width:36px;height:4px;border-radius:2px;background:#c5d1d4}
+#side>.bar+details{border-top:0}#side details{padding:16px 0}#side summary{font-size:16px}#side .opts label,#side label:has([type=checkbox]){min-height:40px;margin:0;font-size:15px}#side input[type=checkbox]{width:20px;height:20px}#side .slider{height:40px}#side .slider input{height:40px}#side .track{top:18px}#side .slider input::-webkit-slider-thumb{width:28px;height:28px}
+.side-foot{position:sticky;bottom:0;margin:0 -16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e6ecee;z-index:4}.side-foot button{flex:1;height:48px;font-size:16px;font-weight:600;border-radius:12px}
+.tool{width:40px;height:40px;justify-content:center;border-radius:50%;background:#eef3f4;flex:none}.tool svg{width:20px;height:20px}
+#menu,#product,#dealsModal{position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:none;height:93dvh;max-height:none;border:0;border-radius:18px 18px 0 0}#menu>.bar{padding:18px 16px 10px}#menuBody{columns:auto;padding:0 16px calc(20px + env(safe-area-inset-bottom))}#menu section{padding-top:18px}.mi{border-bottom:1px solid #eef2f3}.mi a{padding:13px 0;font-size:16px}.mi button{width:48px;height:48px;padding:0}.ms{padding:10px 0 14px 32px;gap:8px}.ms a{font-size:14px;padding:8px 13px;border-radius:18px}
+#product{padding:0 16px;overscroll-behavior:contain}#product>.bar{position:sticky;padding:18px 0 8px}#product>.bar strong{font-size:18px}#productBody{display:flex;flex-direction:column}#product .gallery{height:270px;flex:none}#product .gallery button{display:none}#product .gallery small{right:50%;translate:50% 0;border:0;background:#182a36b8;color:#fff;padding:2px 10px;border-radius:10px}#product h2{font-size:18px;line-height:1.35;margin:14px 0 4px}#productBody>.bar{order:9;position:sticky;bottom:0;margin:12px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e6ecee;flex-wrap:nowrap;gap:8px}#productBody>.bar strong{margin-right:auto;white-space:nowrap;font-size:20px}#productBody>.bar button,#productBody>.bar .go{height:46px;border-radius:12px;padding:0 14px;display:flex;align-items:center;font-size:15px;font-weight:600;white-space:nowrap}#productBody>.bar button{background:color-mix(in srgb,var(--c) 10%,#fff);color:var(--c)}#product .stores a{min-height:52px}
+#dealsModal .deals-head{padding:18px 16px 0}.deals-top{padding:0;touch-action:none}.deals-top:before{top:-11px}.deals-top>div:first-child{flex:1;min-width:0}.deals-top{flex-wrap:nowrap;align-items:flex-start}.deals-top h2 svg,#dealsCompareTop{display:none}#dealsBody{padding:14px 12px calc(20px + env(safe-area-inset-bottom));overscroll-behavior:contain}.deals-tabs{margin:12px -16px 0;padding:0 8px;scrollbar-width:none}.deals-tabs button{min-height:44px}.deal-hero{border:0;gap:12px;padding:16px}.deals-grid{grid-template-columns:1fr}.deal-btns button,.deal-btns .go{min-height:40px;display:flex;align-items:center;border-radius:10px}
+#panel,section.wide #panel,section:has(#side.show) #panel{position:fixed;inset:env(safe-area-inset-top) 0 calc(56px + env(safe-area-inset-bottom));z-index:15;border:0;border-radius:0;padding:0;background:#fff}#panel>.bar{padding:18px 12px 10px;flex-wrap:nowrap;gap:8px}#panel>.bar{gap:4px}#panel strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;letter-spacing:-.4px}#grip,#expandBtn,#shareBtn span{display:none}#panel #shareBtn,#panel #downloadPDF{height:40px;padding:0 10px}#panel #downloadPDF{font-size:0;background:none;color:var(--c)}#panel #shareBtn svg,#panel #downloadPDF svg{margin:0;width:20px;height:20px}#panel>.bar{flex-wrap:wrap!important}#panel strong{flex:1;font-size:18px!important}#panel #diffLabel{order:9;flex-basis:100%;font-size:14px}#diffLabel span{padding:7px 12px}#matrix th{min-width:92px;width:92px;position:sticky;left:0;z-index:1}#matrix td{min-width:150px}
+}
+#nPicked{transition:opacity .15s,scale .2s cubic-bezier(.22,1,.36,1),display .2s allow-discrete}#nPicked[hidden]{opacity:0;scale:.4}@starting-style{#nPicked:not([hidden]){opacity:0;scale:.4}}
+@media(max-width:760px){dialog[open]::backdrop{animation-duration:.3s}dialog.closing::backdrop{animation-duration:.2s}}
+@media(prefers-reduced-motion:reduce){#side,#scrim,#toast{transition:none!important}}
+</style>
 <script src="/icons.js"></script>
-<header><div class=head-brand><strong><b><i data-lucide="radar"></i></b> Radar Portátil</strong><button id=dealsBtn class=deals-btn onclick="openDeals()" title="Ver os melhores descontos e preço/desempenho de hoje"><i data-lucide="tag"></i><span>Melhores deals</span></button></div><small id=statusText></small></header>
-<div class=bar><div id=searchbox><i data-lucide="search"></i><input id=q type=search placeholder="Procurar modelo, CPU, placa gráfica…" aria-label="Pesquisar"></div><button id=mobile onclick="expandPane(false);side.classList.toggle('show')"><i data-lucide="sliders-horizontal"></i>Filtros</button><button id=unknownTop aria-pressed=false title="Incluir portáteis com ficha incompleta nos filtros ativos (ex.: ecrã sem polegadas)" onclick="toggleUnknown()"><i data-lucide="triangle-alert"></i><span>Incluir incompletos</span></button><div id=views><button id=showList title="Lista" aria-label="Lista" onclick="setView(false)"><i data-lucide="list"></i></button><button id=showGrid title="Grelha" aria-label="Grelha" onclick="setView(true)"><i data-lucide="layout-grid"></i></button></div><button id=cmp hidden onclick="compare()">Comparar</button></div>
-<div id=chips></div>
-<section id=workspace><aside id=side><div class=bar><b><i data-lucide="sliders-horizontal"></i> Filtros</b><button class=quiet onclick="resetAll()">Limpar</button></div>
-<details open><summary>Preço (€)</summary><div id=prices><label>Mínimo<input type=number min=0 id=lo></label><label>Máximo<input type=number min=0 id=hi></label></div><div class=slider><div class=track></div><input aria-label="Preço mínimo" type=range id=lower min=0><input aria-label="Preço máximo" type=range id=upper min=0></div></details>
+<div id=top><header><div class=head-brand><strong><b><i data-lucide="radar"></i></b> Radar <span id=brandCat>Portáteis</span></strong><button id=catTitle onclick="openMenu()" aria-haspopup=dialog><i></i><span></span><i data-lucide="chevron-down"></i></button><nav id=groups aria-label="Grupos de categorias"></nav><button id=dealsBtn class=deals-btn onclick="openDeals()" title="Ver os melhores descontos e preço/desempenho de hoje"><i data-lucide="tag"></i><span>Melhores deals</span></button></div><small id=statusText></small></header>
+<div id=catbar><nav id=cats aria-label="Categorias"></nav><button class=catnav data-d=-1 tabindex=-1 aria-hidden=true><i data-lucide="chevron-left"></i></button><button class=catnav data-d=1 tabindex=-1 aria-hidden=true><i data-lucide="chevron-right"></i></button></div>
+<div class=bar><div id=searchbox><i data-lucide="search"></i><input id=q type=search placeholder="Procurar modelo, CPU, placa gráfica…" aria-label="Pesquisar"></div><button id=mobile onclick="toggleSide()"><i data-lucide="sliders-horizontal"></i>Filtros<span id=nFilters hidden></span></button><button id=unknownTop aria-pressed=false title="Incluir produtos com ficha incompleta nos filtros ativos (ex.: ecrã sem polegadas)" onclick="toggleUnknown()"><i data-lucide="triangle-alert"></i><span>Incluir incompletos</span></button><button id=cmp hidden onclick="compare()">Comparar</button></div>
+<div id=subs aria-label="Subcategorias" role=group hidden></div>
+<div id=chips></div></div>
+<section id=workspace><aside id=side aria-label="Filtros"><div class=bar><b><i data-lucide="sliders-horizontal"></i> Filtros</b><button class=quiet onclick="resetAll()">Limpar</button><button class="tool phone" aria-label="Fechar filtros" onclick="toggleSide(false)"><i data-lucide="x"></i></button></div>
+<details open><summary>Preço (€)</summary><div id=prices><label>Mínimo<input type=number min=0 id=lo></label><label>Máximo<input type=number min=0 id=hi></label></div><div class=slider><div class=track></div><input aria-label="Preço mínimo" type=range id=lower min=0><input aria-label="Preço máximo" type=range id=upper min=0></div><small id=hiNote class=oth></small></details>
 <details open id=screenRange><summary><i data-lucide="monitor"></i>Tamanho do ecrã (″)</summary>
 <div class=limits><label>Mínimo<input id=minSize type=number step=.01></label><label>Máximo<input id=maxSize type=number step=.01></label></div>
 <div class=slider><div class=track id=sizeTrack></div><input id=sizeLo aria-label="Diagonal mínima" type=range step=.01><input id=sizeHi aria-label="Diagonal máxima" type=range step=.01></div></details>
@@ -49,7 +104,7 @@ html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column;ma
 <div class="bar" style="padding:4px 0 2px;font-size:13px"><span id=diskMinLbl></span><span id=diskMaxLbl></span></div>
 <div class=slider><div class=track id=diskTrack></div><input id=diskLo aria-label="Armazenamento mínimo" type=range min=0 step=1><input id=diskHi aria-label="Armazenamento máximo" type=range min=0 step=1></div></details>
 <details open id=stockBox><summary>Disponibilidade</summary><div class=opts id=stockOpts></div></details>
-<details open><summary>Requisitos</summary>
+<details open class=lap><summary>Requisitos</summary>
 <div class="limits">
 <label>Peso máx. (kg)<input id=maxKg type=number step=.01 min=0></label>
 <label>Horas acima de<input id=minHours type=number min=0 step=.1></label><label>Bateria mín. (Wh)<input id=minWh type=number min=0></label>
@@ -57,33 +112,37 @@ html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column;ma
 <small>Autonomia anunciada e capacidade são medidas distintas.</small>
 <label><input id=unknown type=checkbox>Incluir fichas com dados técnicos em falta</label>
 </details>
-<details><summary>Desempenho da CPU</summary>
+<details class=lap><summary>Desempenho da CPU</summary>
 <label>Referência<input id=baseline list=processors placeholder="Procurar CPU"></label><datalist id=processors></datalist>
 <small id=benchRef></small>
 <select id=beat aria-label="Comparar CPU"><option>Sem limite relativo</option><option>Superior em multi-core</option><option>Superior em single-core</option><option>Superior nos dois testes</option></select>
 <div class=limits><label>Single mín.<input type=number min=0 id=minOne></label><label>Multi mín.<input type=number min=0 id=minMany></label></div><small>Pontuações Geekbench 6.7</small>
 </details>
-<details><summary>Preferências</summary>
+<details class=lap><summary>Preferências</summary>
 <label><input type=checkbox id=preferTouch>Ecrã tátil</label>
 <label><input type=checkbox id=preferMetal>Alumínio</label>
 <label><input type=checkbox id=preferLight>Cor clara</label>
 <label><input type=checkbox id=preferConvertible>Conversível</label>
 <small>As preferências dão prioridade na ordenação por relevância.</small>
 </details>
-<input id=onlySellers type=hidden><div id=facets></div><details id=foot><summary>Fontes e metodologia </summary><p>Preços sem portes. A disponibilidade indicada pelas lojas pode mudar. O filtro de stock verificado exige sinais de compra na ficha ou na API de produto, consultados nos últimos 35 minutos. Não inclui uma reserva. As indicações de cor, GPU e construção podem ser inferidas da família ou da descrição. A capacidade de disco pode ser anunciada sem indicação do tipo de unidade. Os preços datados por vendedor no KuantoKusta são uma recolha parcial, sem validação do stock. Expiram após sete dias. Os mínimos agregados são apresentados sem vendedor. A contagem pode incluir o mesmo equipamento em várias fontes. O stock físico só inclui localidades com indicação explícita. Os filtros usam as fichas e os títulos publicados. Um traço indica dados em falta.</p>
-<p>Os índices comparam CPUs, não o portátil completo. Cada teste vale 100 pontos no valor de referência. Para single-core usamos Geekbench 6.7 (2754), Geekbench 6.4 (2759) e Cinebench R23 (1872). Para multi-core usamos 10965,5, 11008 e 10301, respetivamente. Calculamos a média dos Geekbench disponíveis e depois a média com Cinebench se existir. O índice geral dá peso igual a single e multi. O desempenho por euro divide o índice geral pelo preço e multiplica por 100. PassMark CPU Mark é apresentado à parte por medir tarefas variadas. A cobertura difere por CPU.</p>
-<a target=_blank href="https://www.notebookcheck.net/Mobile-Processors-Benchmark-List.2436.0.html">Notebookcheck</a> · <a target=_blank href="https://technical.city/en/cpu/Core-Ultra-7-258V">Technical City</a></details></aside>
-<main id=results><div class=bar><strong id=count></strong><select id=sorter aria-label="Ordenar por"><option>Relevância</option><option>Preço mais baixo primeiro</option><option>Preço mais alto primeiro</option><option>Melhor desempenho por euro</option><option>Melhor multi-core</option><option>Melhor single-core</option><option>Mais RAM</option><option>Melhor CPU geral</option><option>Mais lojas físicas com stock</option><option>Mais ofertas no KuantoKusta</option><option>Maior capacidade de disco</option></select></div>
+<input id=onlySellers type=hidden><div id=facets></div><details id=foot><summary>Fontes e metodologia </summary><p class=oth>Preços sem portes. DARTY e MEO são lidas diretamente e indicam a disponibilidade publicada pela loja. As restantes lojas chegam através do Poupando.pt, com o stock sempre por confirmar, e o catálogo completo demora cerca de um dia a percorrer. As características são lidas do título e da descrição. Um traço indica dados em falta.</p><p class=lap>Preços sem portes. A disponibilidade indicada pelas lojas pode mudar. O filtro de stock verificado exige sinais de compra na ficha ou na API de produto, consultados nos últimos 35 minutos. Não inclui uma reserva. As indicações de cor, GPU e construção podem ser inferidas da família ou da descrição. A capacidade de disco pode ser anunciada sem indicação do tipo de unidade. Os preços datados por vendedor no KuantoKusta são uma recolha parcial, sem validação do stock. Expiram após sete dias. Os mínimos agregados são apresentados sem vendedor. A contagem pode incluir o mesmo equipamento em várias fontes. O stock físico só inclui localidades com indicação explícita. Os filtros usam as fichas e os títulos publicados. Um traço indica dados em falta.</p>
+<p class=lap>Os índices comparam CPUs, não o portátil completo. Cada teste vale 100 pontos no valor de referência. Para single-core usamos Geekbench 6.7 (2754), Geekbench 6.4 (2759) e Cinebench R23 (1872). Para multi-core usamos 10965,5, 11008 e 10301, respetivamente. Calculamos a média dos Geekbench disponíveis e depois a média com Cinebench se existir. O índice geral dá peso igual a single e multi. O desempenho por euro divide o índice geral pelo preço e multiplica por 100. PassMark CPU Mark é apresentado à parte por medir tarefas variadas. A cobertura difere por CPU.</p>
+<span class=lap><a target=_blank href="https://www.notebookcheck.net/Mobile-Processors-Benchmark-List.2436.0.html">Notebookcheck</a> · <a target=_blank href="https://technical.city/en/cpu/Core-Ultra-7-258V">Technical City</a></span></details><div class="phone side-foot"><button onclick="toggleSide(false)" id=showN>Ver resultados</button></div></aside>
+<main id=results><div class=bar><strong id=count></strong><select id=sorter aria-label="Ordenar por"><option>Relevância</option><option>Preço mais baixo primeiro</option><option>Preço mais alto primeiro</option><option>Melhor desempenho por euro</option><option>Melhor multi-core</option><option>Melhor single-core</option><option>Mais RAM</option><option>Melhor CPU geral</option><option>Mais lojas físicas com stock</option><option>Mais ofertas</option><option>Maior capacidade de disco</option></select><div id=views><button id=showList title="Lista" aria-label="Lista" onclick="setView(false)"><i data-lucide="list"></i></button><button id=showGrid title="Grelha" aria-label="Grelha" onclick="setView(true)"><i data-lucide="layout-grid"></i></button></div></div>
 <div id=coverage></div><div id=list></div><div id=more></div></main>
-<div id=panel hidden><div id=grip role=separator tabindex=0 aria-label="Redimensionar comparação" aria-orientation=vertical></div><div class=bar><strong id=panelTitle>Comparação</strong><label id=diffLabel><input type=checkbox id=onlyDiff onchange="compare()"> Só diferenças</label><button class=quiet id=shareBtn onclick="shareComparison()" title="Copiar link desta comparação"><i data-lucide="share-2"></i><span>Partilhar</span></button><button id=downloadPDF onclick="savePDF()" title="Exportar comparação em PDF"><i data-lucide="download"></i>PDF</button><button class=quiet id=expandBtn onclick="expandPane(!workspace.classList.contains('wide'))">Expandir</button><button class=tool aria-label="Ocultar comparação" onclick="hidePanel()"><i data-lucide="x"></i></button></div><div id=matrix></div></div></section>
-<dialog id=product aria-label="Ficha do portátil"><div class=bar><div class=prod-head><button id=productBack class=quiet hidden onclick="closeProduct()"><i data-lucide="arrow-left"></i><span>Voltar aos deals</span></button><strong id=productHeading>Ficha do portátil</strong></div><button class=tool aria-label="Fechar" onclick="closeProduct()"><i data-lucide="x"></i></button></div><div id=productBody></div></dialog>
+<div id=panel hidden><div id=grip role=separator tabindex=0 aria-label="Redimensionar comparação" aria-orientation=vertical></div><div class=bar><strong id=panelTitle>Comparação</strong><label id=diffLabel><input type=checkbox id=onlyDiff aria-label="Mostrar só as diferenças" onchange="compare();motion(matrix,this.checked?10:-10)"><span aria-hidden=true>Tudo</span><span aria-hidden=true>Diferenças</span></label><button class=quiet id=shareBtn aria-label="Partilhar comparação" onclick="shareComparison()" title="Copiar link desta comparação"><i data-lucide="share-2"></i><span>Partilhar</span></button><button id=downloadPDF onclick="savePDF()" title="Exportar comparação em PDF"><i data-lucide="download"></i>PDF</button><button class=quiet id=expandBtn onclick="expandPane(!workspace.classList.contains('wide'))">Expandir</button><button class=tool aria-label="Ocultar comparação" onclick="hidePanel()"><i data-lucide="x"></i></button></div><div id=matrix></div></div></section>
+<div id=scrim class=phone onclick="toggleSide(false)"></div>
+<nav id=tabbar class=phone aria-label="Navegação principal"><button data-tab=list aria-current=true onclick="goHome()"><i data-lucide="layout-list"></i>Produtos</button><button data-tab=menu onclick="openMenu()"><i data-lucide="layout-grid"></i>Categorias</button><button data-tab=deals onclick="openDeals()"><i data-lucide="tag"></i>Deals</button><button data-tab=compare onclick="openCompare()"><i data-lucide="git-compare"></i>Comparar<span id=nPicked hidden></span></button></nav>
+<div id=toast role=status></div>
+<dialog id=menu aria-label="Categorias"><div class=bar><strong>Categorias</strong><button class=tool aria-label="Fechar" onclick="closeMenu()"><i data-lucide="x"></i></button></div><div id=menuBody></div></dialog>
+<dialog id=product aria-label="Ficha do produto"><div class=bar><div class=prod-head><button id=productBack class=quiet hidden onclick="closeProduct()"><i data-lucide="arrow-left"></i><span>Voltar aos deals</span></button><strong id=productHeading>Ficha do produto</strong></div><button class=tool aria-label="Fechar" onclick="closeProduct()"><i data-lucide="x"></i></button></div><div id=productBody></div></dialog>
 <dialog id=dealsModal aria-label="Melhores deals do dia">
 <div class=deals-head>
  <div class=deals-top>
   <div><h2><i data-lucide="tag"></i>Melhores deals do dia</h2><p id=dealsSub>Calculado automaticamente a partir dos preços e benchmarks atuais.</p></div>
   <div class=deals-actions><button class=quiet id=dealsCompareTop onclick="compareTopDeals()">Comparar top 4</button><button class=tool aria-label="Fechar" onclick="closeDeals()"><i data-lucide="x"></i></button></div>
  </div>
- <div class=deals-tabs id=dealsTabs role=tablist>
+ <div class="deals-tabs lap" id=dealsTabs role=tablist>
   <button class=active data-tab=destaque onclick="setDealsTab('destaque')"><i data-lucide="award"></i>Destaque</button>
   <button data-tab=descontos onclick="setDealsTab('descontos')"><i data-lucide="trending-down"></i>Maiores descontos</button>
   <button data-tab=valor onclick="setDealsTab('valor')"><i data-lucide="zap"></i>Preço / desempenho</button>
@@ -96,9 +155,46 @@ html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column;ma
 </dialog>
 
 <script>
-let rows=[],picked=new Set(),active={},limit=36,maxPrice=0
+// facets/ranges: filtros laterais de cada separador. Os portáteis mantêm todos os filtros originais.
+const CATS=[
+ {id:'portateis',label:'Portáteis',color:'#00765c',icon:'laptop'},
+ {id:'desktops',label:'Desktops',color:'#0d6c8c',icon:'pc-case',facets:['type','feat','chip','family','gpu','os'],ranges:['ram','disk']},
+ {id:'monitores',label:'Monitores',color:'#9b2f9e',icon:'monitor',facets:['resolution','feat','panel'],ranges:['size','hz']},
+ {id:'componentes',label:'Componentes',color:'#666500',icon:'cpu',facets:['type','feat','socket','ddr','gpu','watts'],ranges:['disk']},
+ {id:'perifericos',label:'Teclados e ratos',color:'#3d5a99',icon:'keyboard',facets:['type','feat','link','color'],ranges:[]},
+ {id:'discos',label:'Discos externos',color:'#3a6278',icon:'hard-drive',facets:['type','feat','conn','color'],ranges:['disk']},
+ {id:'docks',label:'Docks e hubs',color:'#0a7270',icon:'dock',facets:['type','conn','ports','feat'],ranges:[]},
+ {id:'webcams',label:'Webcams',color:'#5b5f75',icon:'webcam',facets:['resolution','feat','link','color'],ranges:[]},
+ {id:'telemoveis',label:'Telemóveis',color:'#1f5fc4',icon:'smartphone',facets:['series','network','feat','color','type'],ranges:['size','ram','disk']},
+ {id:'tablets',label:'Tablets',color:'#4a52c8',icon:'tablet',facets:['series','network','feat','color'],ranges:['size','ram','disk']},
+ {id:'carregadores',label:'Carregadores',color:'#3f7416',icon:'plug',facets:['type','watts','conn','feat'],ranges:[]},
+ {id:'cabos',label:'Cabos e adaptadores',color:'#1c763c',icon:'cable',facets:['type','conn','length','feat'],ranges:[]},
+ {id:'televisoes',label:'Televisões',color:'#7740b5',icon:'tv',facets:['panel','resolution','feat','year'],ranges:['size']},
+ {id:'colunas',label:'Colunas',color:'#bd312e',icon:'speaker',facets:['type','feat','link','color'],ranges:[]},
+ {id:'fones',label:'Fones',color:'#b52a6f',icon:'headphones',facets:['type','feat','link','color'],ranges:[]},
+ {id:'microfones',label:'Microfones',color:'#7d4a3a',icon:'mic',facets:['type','link','conn'],ranges:[]},
+ {id:'vinis',label:'Vinis',color:'#5d3a8e',icon:'disc-album',sub:'genre',facets:['genre','type','label'],ranges:[]},
+ {id:'cds',label:'CDs',color:'#2b6c8c',icon:'disc',sub:'genre',facets:['genre','type','label'],ranges:[]},
+ {id:'gira-discos',label:'Gira-discos',color:'#a8481a',icon:'disc-3',facets:['feat','link','color'],ranges:[]},
+ {id:'instrumentos',label:'Instrumentos',color:'#8a4b14',icon:'guitar',facets:['type','color'],ranges:[]},
+ {id:'consolas',label:'Consolas',color:'#8c5800',icon:'gamepad-2',facets:['series','feat','type','color'],ranges:['disk']},
+ {id:'lego',label:'LEGO',color:'#c4281c',icon:'toy-brick',facets:['type','pieces','age'],ranges:[]},
+ {id:'grandes-eletrodomesticos',label:'Grandes eletrodomésticos',color:'#4f5d75',icon:'washing-machine',facets:['type','feat','energy','load','litres','width','color'],ranges:[]},
+ {id:'pequenos-eletrodomesticos',label:'Pequenos eletrodomésticos',color:'#a33b5e',icon:'coffee',facets:['type','feat','watts','litres','color'],ranges:[]}
+]
+// grupo → categoria → subcategoria (a subcategoria é o primeiro filtro: tipo, ou género na música)
+const GROUPS=[['Informática',['portateis','desktops','monitores','componentes','perifericos','discos','docks','webcams']],['Telemóveis',['telemoveis','tablets','carregadores','cabos']],['TV e som',['televisoes','colunas','fones','microfones']],['Música',['vinis','cds','gira-discos','instrumentos']],['Consolas e LEGO',['consolas','lego']],['Casa',['grandes-eletrodomesticos','pequenos-eletrodomesticos']]]
+const CAT=CATS.find(c=>c.id===new URLSearchParams(location.search).get('cat'))||CATS[0],LAPTOP=CAT===CATS[0]
+document.body.classList.toggle('other',!LAPTOP)
+document.title=CAT.label+' · Radar';brandCat.textContent=CAT.label;themeColor.content=CAT.color
+const LABEL=/^[A-Z]{2}/.test(CAT.label)?CAT.label:CAT.label.toLowerCase(),GROUP=GROUPS.find(g=>g[1].includes(CAT.id)),SUBK=LAPTOP?null:CAT.sub||'type',phone=()=>innerWidth<=760,catHref=(id,sub)=>'/'+(id===CATS[0].id?'':'?cat='+id+(sub?'&tipo='+encodeURIComponent(sub):''))
+document.documentElement.style.setProperty('--c',CAT.color)
+let typeLow=new Map(),rows=[],picked=new Set(),active={},limit=36,maxPrice=0
 const $=id=>document.getElementById(id),esc=x=>String(x??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),euro=n=>n.toLocaleString('pt-PT',{style:'currency',currency:'EUR'}),fold=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),mean=(...a)=>{a=a.filter(v=>v>0);return a.length?a.reduce((s,v)=>s+v,0)/a.length:0}
-const fields={shop:['Lojas','store'],locations:['Loja física','map-pin'],brand:['Marca','tag'],condition:['Estado do produto','package'],os:['Sistema operativo','monitor'],chip:['Fabricante da CPU','cpu'],family:['Família da CPU','cpu'],solder:['RAM soldada','circuit-board'],resolution:['Resolução','scan'],touch:['Ecrã tátil','hand'],convertible:['Conversível','rotate-cw'],color:['Cor','palette'],panel:['Painel','layers'],dedicated:['Gráfica dedicada','gpu'],gpu:['Modelo gráfico','gpu'],material:['Material de construção','hammer']}
+const ALL_FIELDS={genre:['Género','music'],label:['Editora','disc'],pieces:['Número de peças','toy-brick'],age:['Idade','cake'],type:['Tipo','shapes'],link:['Ligação','bluetooth'],conn:['Fichas e portas','cable'],network:['Rede móvel','signal'],series:['Modelo','layers'],feat:['Características','list-checks'],year:['Ano do modelo','calendar'],ports:['Número de portas','plug'],energy:['Classe energética','leaf'],load:['Capacidade de roupa','shirt'],litres:['Volume','box'],width:['Largura','ruler'],socket:['Socket','cpu'],ddr:['Geração de memória','memory-stick'],watts:['Potência','zap'],length:['Comprimento','ruler'],shop:['Lojas','store'],locations:['Loja física','map-pin'],brand:['Marca','tag'],condition:['Estado do produto','package'],os:['Sistema operativo','monitor'],chip:['Fabricante da CPU','cpu'],family:['Família da CPU','cpu'],solder:['RAM soldada','circuit-board'],resolution:['Resolução','scan'],touch:['Ecrã tátil','hand'],convertible:['Conversível','rotate-cw'],color:['Cor','palette'],panel:['Painel','layers'],dedicated:['Gráfica dedicada','gpu'],gpu:['Modelo gráfico','gpu'],material:['Material de construção','hammer']}
+const NEW_FIELDS=['genre','label','pieces','age','type','link','conn','network','series','feat','year','ports','energy','load','litres','width','socket','ddr','watts','length']
+const fields=Object.fromEntries((LAPTOP?Object.keys(ALL_FIELDS).filter(k=>!NEW_FIELDS.includes(k)):[CAT.facets[0],'brand',...CAT.facets.slice(1),'condition','shop']).map(k=>[k,ALL_FIELDS[k]]))
+if(CAT.sub==='genre')fields.brand=['Artista','user']
 const snap={"X2E-96-100":{"name":"Qualcomm Snapdragon X2 Elite Extreme X2E-96-100","single":4061.5,"multi":23166,"cs":0,"cm":0},"X2E-94-100":{"name":"Qualcomm Snapdragon X2 Elite Extreme X2E-94-100","single":3826,"multi":23204,"cs":1622,"cm":19037},"X2E-90-100":{"name":"Qualcomm Snapdragon X2 Elite X2E-90-100","single":4038,"multi":20546,"cs":0,"cm":0},"X2E-88-100":{"name":"Qualcomm Snapdragon X2 Elite X2E-88-100","single":3807.5,"multi":18907,"cs":1598.5,"cm":16382.5},"X2E-84-100":{"name":"Qualcomm Snapdragon X2 Elite X2E-84-100","single":3836,"multi":16117,"cs":0,"cm":0},"X2E-80-100":{"name":"Qualcomm Snapdragon X2 Elite X2E-80-100","single":3787,"multi":16111,"cs":0,"cm":0},"X2E-78-100":{"name":"Qualcomm Snapdragon X2 Elite X2E-78-100","single":3287,"multi":15102,"cs":1393,"cm":11590},"X1E-00-1":{"name":"Qualcomm Snapdragon X Elite X1E-00-1DE","single":3020,"multi":15969,"cs":0,"cm":0},"X1E-84-100":{"name":"Qualcomm Snapdragon X Elite X1E-84-100","single":2892,"multi":15412,"cs":1350,"cm":9471},"X1E-80-100":{"name":"Qualcomm Snapdragon X Elite X1E-80-100","single":2808.5,"multi":14312,"cs":1297,"cm":9927},"X1E-78-100":{"name":"Qualcomm Snapdragon X Elite X1E-78-100","single":2455,"multi":14256,"cs":1127,"cm":10115},"X1P-64-100":{"name":"Qualcomm Snapdragon X Plus X1P-64-100","single":2445,"multi":13278,"cs":1129,"cm":8644},"X2P-64-100":{"name":"Qualcomm Snapdragon X2 Plus X2P-64-100","single":3071.5,"multi":13600,"cs":1390,"cm":9777},"X2P-42-100":{"name":"Qualcomm Snapdragon X2 Plus X2P-42-100","single":3231,"multi":12011,"cs":1395.5,"cm":5874.5},"X1P-42-100":{"name":"Qualcomm Snapdragon X Plus X1P-42-100","single":2404,"multi":11392,"cs":1116,"cm":7779}}
 function screenInches(x){
  const clean=t=>String(t||'').replace(/&(?:quot|#34|#8243);|[″“”„\x94]|['’′]{2}|\\"/gi,'"').replace(/(\d),(\d)/g,'$1.$2')
@@ -116,7 +212,101 @@ function screenInches(x){
  if(model){x.estimated=true;return +model[1]}
  return null
 }
+// extras que o título pode anunciar; escolher vários exige todos
+const FEATS={
+ perifericos:[[/gaming|\brog\b|razer|\btuf\b/i,'Gaming'],[/mec[âa]nic|\bswitch(?:es)?\b/i,'Mecânico'],[/\ba?rgb\b|\bLED\b|retroilumin/i,'Iluminado'],[/ergon[óo]mic|vertical|trackball|\bergo\b/i,'Ergonómico'],[/\bPT\b|portugu[êe]s/i,'Layout português'],[/\b(?:60|65|75)%|\btkl\b|compact|\bmini\b/i,'Compacto'],[/\b(?:XX?L|extended)\b/i,'Tamanho XL']],
+ desktops:[[/gaming|\brog\b|omen|legion|predator|(?:RTX|RX)[ ™®]*\d{4}/i,'Gaming'],[/\bpack\b|\+ ?monitor/i,'Com monitor ou acessórios']],
+ telemoveis:[[/\bflip\b|\bfold\d*\b|\brazr\b|dobr[áa]vel/i,'Dobrável'],[/dual ?sim/i,'Dual SIM'],[/ulefone|blackview|rugged|robusto|\bcat s\d/i,'Resistente'],[/s[ée]nior|\bspc\b.*\b(?:symphony|harmony|fortune)/i,'Sénior']],
+ tablets:[[/caneta|\bs?[ -]?pen\b|pencil/i,'Com caneta'],[/teclado|keyboard/i,'Com teclado'],[/crian[çc]a|\bkids?\b/i,'Crianças'],[/nanotextura/i,'Vidro nanotextura'],[/\+ ?capa|com capa/i,'Com capa']],
+ televisoes:[[/google ?tv/i,'Google TV'],[/android/i,'Android TV'],[/fire ?tv/i,'Fire TV'],[/the frame|\bframe\b/i,'The Frame'],[/ambilight/i,'Ambilight'],[/1[24]\d ?hz/i,'120 Hz ou mais']],
+ monitores:[[/gaming/i,'Gaming'],[/curv[oa]\b|curved/i,'Curvo'],[/ultra ?wide|WQHD|3440|\b(?:34|38|49)(?:\.\d)? ?"/i,'Ultrawide'],[/port[áa]til/i,'Portátil'],[/smart/i,'Smart'],[/profissional|studio|proart|ultrafine/i,'Profissional']],
+ fones:[[/noise ?cancell?ing|cancelamento|\bANC\b|\bNC\b/i,'Cancelamento de ruído'],[/true wireless|\btws\b/i,'True wireless'],[/gaming/i,'Gaming'],[/desport|sport|endurance|shokz/i,'Desporto'],[/open[- ]?(?:ear|fit|run|dots|back)|condu[çc][ãa]o|\bclip\b|\bclam/i,'Ouvido aberto'],[/crian[çc]a|\bkids?\b|\bjr\b|puro/i,'Crianças'],[/microfone/i,'Com microfone']],
+ colunas:[[/port[áa]til/i,'Portátil'],[/multi-?room|sonos|wi-?fi/i,'Multiroom / Wi-Fi'],[/atmos|\b\d{1,2}\.\d\.\d\b/i,'Dolby Atmos'],[/\b\d\.1\b|subwoofer/i,'Com subwoofer'],[/r[áa]dio|\bdab\b/i,'Com rádio']],
+ 'gira-discos':[[/colunas?\b/i,'Com colunas'],[/\busb/i,'Gravação USB'],[/port[áa]til|voyager|cruiser|discovery/i,'Portátil'],[/\bdj\b/i,'DJ']],
+ consolas:[[/digital/i,'Só digital'],[/\+|\bpack\b|conjunto|\bjogo/i,'Com jogo ou acessório'],[/edi[çc][ãa]o|edition|limitada/i,'Edição especial']],
+ componentes:[[/nvme/i,'NVMe'],[/\bm\.2/i,'M.2'],[/\bsata/i,'SATA'],[/2\.5 ?"/i,'2,5″'],[/3\.5 ?"/i,'3,5″'],[/port[áa]til|so-?dimm/i,'Para portátil'],[/\ba?rgb\b/i,'RGB'],[/\bgold\b/i,'80+ Gold']],
+ carregadores:[[/\bgan\b/i,'GaN'],[/com cabo|\+ ?cabo|cabo incl/i,'Com cabo'],[/magsafe|magn[ée]tic|\bmag\b/i,'Magnético'],[/power delivery|\bPD\b/i,'Power Delivery'],[/universal|viagem/i,'Universal / viagem'],[/20000 ?mah|2[1-9]\d00 ?mah/i,'20 000 mAh ou mais'],[/\b10[05]?00 ?mah/i,'10 000 mAh'],[/\b5[02]?00 ?mah/i,'5000 mAh']],
+ cabos:[[/\b8k\b/i,'8K'],[/\b4k\b/i,'4K'],[/\b(?:100|140|240) ?W\b/i,'100 W ou mais'],[/dados/i,'Dados'],[/extens[ãa]o/i,'Extensão'],[/viagem|tomada/i,'Tomada de viagem'],[/kevlar|nylon|entran[çc]ado/i,'Reforçado'],[/coaxial|antena/i,'Antena / coaxial'],[/\bmfi\b/i,'Certificado Apple']],
+ docks:[[/\bpd|power delivery|\d{2,3} ?W\b/i,'Carrega o portátil'],[/\b[48]k\b/i,'4K / 8K'],[/\b(?:micro)?sd\b/i,'Leitor de cartões'],[/\blan\b|ethernet|rj-?45|gigabit/i,'Rede com fio']],
+ discos:[[/2\.5 ?"|port[áa]til|passport|portable/i,'Portátil'],[/3\.5 ?"|desktop|my book/i,'De secretária'],[/magsafe|magn[ée]tic|snapback/i,'Magnético'],[/rugged|resistente|armor|\bsd620|\bsc750/i,'Resistente'],[/\bmac\b/i,'Para Mac']],
+ 'grandes-eletrodomesticos':[[/encastr|integr[aá]vel|de integrar/i,'Encastre'],[/livre instala|independente/i,'Livre instalação'],[/no ?-?frost/i,'No Frost'],[/combinado/i,'Combinado'],[/americano|side by side/i,'Americano'],[/inverter/i,'Inverter'],[/wi-?fi|smart|thinq|home connect/i,'Ligação à app'],[/pirol[ií]/i,'Pirolítico'],[/hidrol[ií]|aquaclean|hydro/i,'Limpeza a água'],[/vapor|steam/i,'Vapor'],[/grill/i,'Com grill'],[/indu[çc][ãa]o/i,'Indução'],[/\bg[áa]s\b/i,'A gás'],[/vitro/i,'Vitrocerâmica'],[/bomba de calor|heat ?pump/i,'Bomba de calor']],
+ 'pequenos-eletrodomesticos':[[/sem fios?|cordless|aspirador vertical/i,'Sem fios'],[/autolimpeza|autoesvazia|auto ?empty|base station|autowash|\bdock\b/i,'Base que esvazia sozinha'],[/lava|mopa|wet|\bmop\b/i,'Aspira e lava'],[/sem saco|s\/ ?saco/i,'Sem saco'],[/c[áa]psulas?|nespresso|dolce gusto|delta q/i,'Cápsulas'],[/autom[áa]tica|magnifica|\becam/i,'Automática'],[/moinho/i,'Com moinho'],[/caldeira/i,'Com caldeira'],[/dual|duo\b|duas zonas|dupla/i,'Duas zonas'],[/wi-?fi|smart|connected/i,'Ligação à app'],[/cer[âa]mic/i,'Cerâmica'],[/a [óo]leo/i,'A óleo'],[/port[áa]til/i,'Portátil']],
+ webcams:[[/ilumina[çc][ãa]o|\bled\b|kiyo\b(?! pro)/i,'Com luz'],[/\blink\b|\bai\b|\bptz\b/i,'Segue o rosto'],[/stream/i,'Streaming']]
+}
+function seriesOf(t){
+ let m=t.match(/iphone (\d+e?|air|se|x[rs]?)\b/i)
+ if(m)return 'iPhone '+(/\d/.test(m[1])?m[1].toLowerCase():m[1].length>2?'Air':m[1].toUpperCase())
+ if(m=t.match(/ipad (pro|air|mini)/i))return 'iPad '+{pro:'Pro',air:'Air',mini:'mini'}[m[1].toLowerCase()]
+ if(/\bipad\b/i.test(t))return 'iPad'
+ if(m=t.match(/galaxy tab ?(s|a|active)/i))return 'Galaxy Tab '+m[1][0].toUpperCase()+m[1].slice(1).toLowerCase()
+ if(m=t.match(/galaxy (?:(z) (?:flip|fold)|(s\d\d)|([amx])\d\d|(note))/i))return 'Galaxy '+(m[1]||m[2]||m[3]||'Note').toUpperCase().replace('NOTE','Note')
+ if(m=t.match(/pixel (\d+)/i))return 'Pixel '+m[1]
+ if(m=t.match(/\b(redmi note|redmi pad|redmi|poco|xiaomi pad|idea ?tab|matepad|honor pad|moto|edge|razr|reno|nothing phone)\b/i))return {'redmi note':'Redmi Note','redmi pad':'Redmi Pad',redmi:'Redmi',poco:'POCO','xiaomi pad':'Xiaomi Pad',ideatab:'Idea Tab','idea tab':'Idea Tab',matepad:'MatePad','honor pad':'Honor Pad',moto:'Moto',edge:'Motorola Edge',razr:'Motorola Razr',reno:'OPPO Reno','nothing phone':'Nothing Phone'}[m[1].toLowerCase()]
+ if(/arcade|\bpara (?:nintendo )?switch/i.test(t))return null
+ if(m=t.match(/(?:playstation|\bps) ?®? ?([345])\b/i))return 'PS'+m[1]+(/\bpro\b/i.test(t)?' Pro':'')
+ if(m=t.match(/switch ?(2|lite|oled)?/i))return 'Switch'+(m[1]?' '+({lite:'Lite',oled:'OLED'}[m[1].toLowerCase()]||m[1]):/oled/i.test(t)?' OLED':/\blite\b/i.test(t)?' Lite':'')
+ if(m=t.match(/xbox series ([xs])/i))return 'Xbox Series '+m[1].toUpperCase()
+ return t.match(/steam deck|rog (?:xbox )?ally|legion go|anbernic|\b[23]ds\b|playstation portal/i)?.[0].replace(/^\w/,c=>c.toUpperCase())||null
+}
+// características das outras categorias, lidas do título (a descrição só desempata o que não é ambíguo)
+const SIZES={telemoveis:[1.4,9],tablets:[6,20],televisoes:[19,120],monitores:[13,60]}
+function enrichOther(x){
+ if(!x.checked||Date.now()-x.checked>(x.ttl||2100000)){if(x.stock!=='Sem stock')x.stock='Por confirmar'}
+ x.brand=x.brand?CAT.sub==='genre'?String(x.brand):String(x.brand).toUpperCase():null
+ let t=x.title.replace(/[″“”„]|['’′]{2}/g,'"').replace(/(\d),(\d)/g,'$1.$2'),id=CAT.id,has=k=>CAT.facets.includes(k)||CAT.ranges.includes(k)
+ let first=(...p)=>{for(let [re,v] of p)if(re.test(t))return v}
+ if(has('size')){
+  let [lo,hi]=SIZES[id],n=[...t.matchAll(/(\d{1,3}(?:\.\d{1,2})?)\s*(?:"|polegadas|inch)/gi)].map(m=>+m[1]).find(n=>n>=lo&&n<=hi)
+  if(!n&&id==='televisoes'){let cm=+t.match(/(\d{2,3}(?:\.\d)?)\s*cm\b/i)?.[1];if(cm>=48&&cm<=300)n=Math.round(cm/2.54)}
+  x.size=n?n+'″':null
+ }
+ if(has('ram')||has('disk')){
+  let caps=[...t.replace(/(?:RTX|GTX|RX|GeForce|Radeon)\s*\d+\w*(?:\s*(?:Ti|Super|XT))*\s*\d+\s*GB/gi,' ').replace(/(\d+)\s*[\/+]\s*(\d+)\s*GB/gi,'$1GB $2GB').matchAll(/(?:(\d+)\s*[x×]\s*)?(\d+(?:\.\d)?)\s*(TB|GB)\b(?!\s*\/?s\b|ps)/gi)].map(m=>(+m[1]||1)*m[2]*(m[3].toUpperCase()==='TB'?1000:1)).map(n=>n===1024?1000:n===2048?2000:n)
+  let ramMax=id==='desktops'?512:24,all=caps.length>1
+  if(has('ram'))x.ram=(all||id==='desktops'&&caps[0]<=96?caps.filter(n=>n<=ramMax&&n<Math.max(...caps,ramMax+1))[0]:0)||0
+  let store=caps.filter(n=>n>=(id==='desktops'?120:id==='consolas'?16:id==='componentes'?1:4)&&(!x.ram||n!==x.ram||caps.length>1&&caps[0]===caps[1]))
+  x.disk=id==='componentes'&&!/disco|mem/i.test(x.type||'')?0:Math.max(0,...store)
+ }
+ x.panel=has('panel')?first([/QD[- ]?OLED/i,'QD-OLED'],[/OLED/i,'OLED'],[/mini[- ]?(?:LED|RGB)|QNED evo/i,'Mini-LED'],[/micro[- ]?RGB/i,'Micro RGB'],[/QLED/i,'QLED'],[/QNED/i,'QNED'],[/NanoCell/i,'NanoCell'],[/\bIPS\b/i,'IPS'],[/\bVA\b/i,'VA'],[/\bTN\b/i,'TN'],[/\b[DW]?-?LED\b/i,'LED'])||null:null
+ x.resolution=has('resolution')?first([/\b8K\b/i,'8K'],[/\b5K\b/i,'5K'],[/\b4K\b|UHD|Ultra HD|3840/i,'4K'],[/D(?:ual )?QHD/i,'DQHD'],[/WQHD|3440/i,'WQHD'],[/QHD|\b2K\b|2560|1440p/i,'QHD'],[/FHD|Full ?HD|1080p?|1920/i,'FHD'],[/\bHD\b|720p|1366/i,'HD'])||null:null
+ x.hz=has('hz')?t.match(/\b(\d{2,3})\s*Hz/i)?.[1]:null
+ x.network=/\b5G\b/i.test(t)?'5G':/\b4G\b|\bLTE\b|cellular/i.test(t)?'4G':/wi-?fi/i.test(t)?'Só Wi-Fi':null
+ if(id==='tablets'&&/cellular/i.test(t)&&x.network==='4G')x.network='Rede móvel'
+ x.feat=(FEATS[id]||[]).filter(([re])=>re.test(t)).map(a=>a[1])
+ x.series=has('series')?seriesOf(t):null
+ x.year=has('year')?t.match(/\b20[12]\d\b/)?.[0]:null
+ x.ports=has('ports')?t.match(/(\d{1,2})[ -]?(?:em|in)[ -]?1\b/i)?.[1]||t.match(/(\d{1,2}) ?portas?\b/i)?.[1]:null
+ if(id==='microfones')x.type=first([/lapela|lavalier|\blav\b/i,'Lapela'],[/condensador|diafragma/i,'Condensador'],[/din[âa]mico|\bvoz\b/i,'Dinâmico e voz'],[/sistema|\bcombo\b|emissor/i,'Sistema sem fios'])||x.type
+ x.link=[/bluetooth|true wireless|\bBT\b/i.test(t)&&'Bluetooth',/sem fios?|wireless|wi-?fi/i.test(t)&&'Sem fios',/com fios?|\bjack\b|3\.5\s?mm|wired/i.test(t)&&'Com fio',/\bUSB\b/i.test(t)&&'USB'].filter(Boolean)
+ x.conn=[[/thunderbolt/i,'Thunderbolt'],[/USB[- ]?C\b|type[- ]?C\b|tipo[- ]?C\b/i,'USB-C'],[/USB[- ]?A\b|type[- ]?A\b|USB [23]\.\d/i,'USB-A'],[/lightning/i,'Lightning'],[/micro[- ]?USB/i,'Micro-USB'],[/HDMI/i,'HDMI'],[/display ?port|\bDP\b/i,'DisplayPort'],[/\bVGA\b/i,'VGA'],[/\bDVI\b/i,'DVI'],[/RJ-?45|ethernet|cat\.? ?[5-8]|cabo de rede/i,'Ethernet'],[/jack|3\.5\s?mm/i,'Jack 3,5 mm'],[/\bXLR\b/i,'XLR'],[/\bSATA\b/i,'SATA'],[/magsafe|\bqi2?\b/i,'MagSafe / Qi']].filter(([re])=>re.test(t)).map(a=>a[1])
+ x.watts=t.match(/\b(\d{1,4}(?:\.\d)?)\s*W\b/)?.[1]||null
+ if(has('litres'))x.litres=t.match(/(?:^|[^\d.,])(\d{1,3}(?:\.\d{1,2})?) ?(?:l|lts?|litros?)\b(?! ?[\/\d])/i)?.[1]||null
+ if(has('load'))x.load=/Lavar (?:e secar )?roupa|Secar roupa/.test(x.type)?t.match(/\b(\d{1,2}(?:\.\d)?) ?(?:\/ ?\d+ ?)?kg\b/i)?.[1]||null:null
+ if(has('width'))x.width=t.match(/larg(?:ura|\.)?:? ?(\d{2,3}(?:\.\d)?) ?cm/i)?.[1]||(/Exaustor|Placa|Forno|Lavar loiça/.test(x.type)?t.match(/\b(\d{2}(?:\.\d)?) ?cm\b/i)?.[1]:null)||null
+ if(has('energy'))x.energy=(t+' '+(x.desc||'')).match(/classe (?:energ[ée]tica |de efici[êe]ncia energ[ée]tica |efici[êe]ncia )?:?([A-G])\b/i)?.[1].toUpperCase()||t.match(/\| ?([A-G]) ?(?:\||$)/)?.[1]||null
+ x.length=t.match(/\b(\d{1,2}(?:\.\d{1,2})?)\s*m(?:etros?|ts)?\b(?!\s*[x×])/i)?.[1]||null
+ x.socket=t.match(/\b(AM[45]|LGA ?\d{4}|s?TR[X5]\d?)\b/i)?.[1].toUpperCase().replace(/LGA ?/,'LGA ')||null
+ x.ddr=t.match(/\bDDR[345]\b/i)?.[0].toUpperCase()||null
+ x.color=t.match(/\b(pret[oa]|branc[oa]|cinzent[oa]|cinza|prateado|prata|azul|vermelh[oa]|verde|rosa|rox[oa]|amarel[oa]|laranja|dourado|bege|black|white|silver|blue|grey|gray)\b/i)?.[0].toLowerCase()||null
+ if(x.color)x.color={preta:'preto',black:'preto',branca:'branco',white:'branco',cinza:'cinzento',cinzenta:'cinzento',grey:'cinzento',gray:'cinzento',prata:'prateado',silver:'prateado',blue:'azul',vermelha:'vermelho',roxa:'roxo',amarela:'amarelo'}[x.color]||x.color
+ if(id==='desktops'){
+  x.chip=first([/ryzen|athlon|\bAMD\b/i,'AMD'],[/intel|ultra [3579]|\bi[3579][- ]|celeron|\bN\d{2,3}\b/i,'Intel'],[/apple|\bimac|mac (?:mini|studio|pro)|\bM[1-9]\b/i,'Apple'],[/snapdragon/i,'Qualcomm'])
+  x.family=t.match(/Ultra [3579]|Ryzen(?:™)? (?:AI )?(?:Max\+? )?[3579]|\bi[3579](?=[- ])|\bM[1-9]\b(?: (?:Pro|Max|Ultra))?|Celeron/i)?.[0].replace('™','').toUpperCase()||null
+  x.os=x.chip==='Apple'?'macOS':first([/free ?dos|sem sistema|s\/ ?so\b/i,'Sem SO'],[/windows|\bW(?:in)?1[01]/i,'Windows'],[/linux|ubuntu/i,'Linux'],[/chrome ?os/i,'ChromeOS'])
+ }
+ x.gpu=has('gpu')&&(id!=='componentes'||x.type==='Placa gráfica')?t.replace(/[™®]/g,'').match(/(?:RTX|GTX)\s*(?:PRO )?\d{3,4}(?:\s*Ti)?(?:\s*Super)?|(?:Radeon )?RX\s*\d{4}(?:\s*XTX?)?|Arc [AB]\d{3}/i)?.[0].toUpperCase().replace(/(RTX|GTX|RX)\s*/,'$1 ').replace('RADEON ','').replace(/(\d)TI\b/,'$1 TI')||null:null
+ if(id==='lego'){
+  x.pieces||=(x.title+' '+(x.desc||'')).match(/\b(\d{1,2}[. ]?\d{3}|\d{2,3})\s*(?:pe[çc]as|pcs|pçs)/i)?.[1].replace(/\D/g,'')||null
+  x.age||=(x.title+' '+(x.desc||'')).match(/(?:\+ ?(\d{1,2})|(\d{1,2}) ?\+)(?= ?anos|\D|$)|idades? (\d{1,2})/i)?.slice(1).find(Boolean)||null
+ }
+ let s=x.title+' '+(x.desc||'')
+ x.text=fold([s,x.genre?.join(' '),x.label,x.shop,x.brand,x.type,x.ean,x.ram&&x.ram+'gb',x.disk&&label('disk',x.disk)].filter(Boolean).join(' '))
+ x.compact=x.text.replace(/[^a-z0-9]+/g,'');x.words=x.text.split(/[^a-z0-9]+/).filter(Boolean)
+ x.total=x.value=0;x.locations=[]
+ return x
+}
 function enrich(x,d){
+ if(!LAPTOP)return enrichOther(x)
  let code=(x.title+' '+x.desc).toUpperCase().match(/X[12][A-Z]-\d+-\d+/)?.[0]
  if(!x.name&&snap[code])Object.assign(x,snap[code])
  if(code&&/snapdragon/i.test(x.title+x.desc)){x.integrated='Sim';if(!/RTX|GTX|GeForce|Radeon RX/i.test(x.title+x.desc))x.dedicated='Não'}
@@ -168,10 +358,14 @@ function enrich(x,d){
  return x
 }
 const vals=(x,k)=>[x[k]].flat().filter(Boolean).map(String)
-function label(k,v){if(k==='disk'&&+v>=1000)return Math.round(+v/1000)+' TB';return v+({ram:' GB',disk:' GB',hz:' Hz'}[k]||'')}
+// potência e comprimento em escalões: uma lista com 40 valores soltos não ajuda a escolher
+const BANDS={pieces:[[100,'Até 100'],[300,'101 a 300'],[600,'301 a 600'],[1000,'601 a 1000'],[2000,'1001 a 2000'],[1/0,'Mais de 2000']],age:[[3,'Até 3 anos'],[5,'4 e 5 anos'],[7,'6 e 7 anos'],[9,'8 e 9 anos'],[12,'10 a 12 anos'],[17,'13 a 17 anos'],[1/0,'18 anos ou mais']],watts:CAT.id==='componentes'?[[550,'Até 550 W'],[750,'551 a 750 W'],[1000,'751 a 1000 W'],[1/0,'Mais de 1000 W']]:CAT.id==='pequenos-eletrodomesticos'?[[500,'Até 500 W'],[1000,'501 a 1000 W'],[1500,'1001 a 1500 W'],[2000,'1501 a 2000 W'],[1/0,'Mais de 2000 W']]:[[20,'Até 20 W'],[45,'21 a 45 W'],[65,'46 a 65 W'],[100,'66 a 100 W'],[1/0,'Mais de 100 W']],load:[[7,'Até 7 kg'],[8,'8 kg'],[9,'9 kg'],[10,'10 kg'],[1/0,'11 kg ou mais']],width:[[45,'Até 45 cm'],[60,'46 a 60 cm'],[75,'61 a 75 cm'],[90,'76 a 90 cm'],[1/0,'Mais de 90 cm']],litres:CAT.id==='grandes-eletrodomesticos'?[[25,'Até 25 L'],[80,'26 a 80 L'],[200,'81 a 200 L'],[300,'201 a 300 L'],[400,'301 a 400 L'],[1/0,'Mais de 400 L']]:[[1,'Até 1 L'],[2,'1,1 a 2 L'],[5,'2,1 a 5 L'],[8,'5,1 a 8 L'],[1/0,'Mais de 8 L']],length:[[.5,'Até 0,5 m'],[1,'0,6 a 1 m'],[2,'1,1 a 2 m'],[3,'2,1 a 3 m'],[5,'3,1 a 5 m'],[1/0,'Mais de 5 m']]}
+const facetVals=(x,k)=>BANDS[k]&&x[k]?[BANDS[k].find(b=>+x[k]<=b[0])[1]]:vals(x,k)
+function label(k,v){if(isNaN(v))return v;if(k==='disk'&&+v>=1000)return +(v/1000).toFixed(LAPTOP?0:1)+' TB';return v+({ram:' GB',disk:' GB',hz:' Hz',watts:' W',length:' m',litres:' L',load:' kg',width:' cm'}[k]||'')}
+let shopHost={} // loja → domínio, tirado das ofertas diretas
 function logo(k,v){
  if(k==='shop'){
- let domain={'Fnac Portugal':'www.fnac.pt','Worten':'www.worten.pt','PCDIGA':'www.pcdiga.com','Pc Componentes':'www.pccomponentes.pt','CHIP7':'chip7.pt','DARTY':'darty.pt','MEO Loja Online':'loja.meo.pt','Auchan':'auchan.pt','El Corte Inglés':'www.elcorteingles.pt','NovoAtalho':'www.novoatalho.pt','MHR':'www.mhr.pt','MisterPC':'loja.misterpc.pt','Império Multimédia':'imperiomultimedia.pt','Tek4life':'www.tek4life.pt','Bitcc':'bitcc.pt','Globaldata':'www.globaldata.pt','Rádio Popular':'www.radiopopular.pt'}[v]
+ let domain={'Fnac Portugal':'www.fnac.pt','Worten':'www.worten.pt','PCDIGA':'www.pcdiga.com','Pc Componentes':'www.pccomponentes.pt','CHIP7':'chip7.pt','DARTY':'darty.pt','MEO Loja Online':'loja.meo.pt','Auchan':'auchan.pt','El Corte Inglés':'www.elcorteingles.pt','NovoAtalho':'www.novoatalho.pt','MHR':'www.mhr.pt','MisterPC':'loja.misterpc.pt','Império Multimédia':'imperiomultimedia.pt','Tek4life':'www.tek4life.pt','Bitcc':'bitcc.pt','Globaldata':'www.globaldata.pt','Rádio Popular':'www.radiopopular.pt'}[v]||shopHost[v]
  if(domain)return '<img class=logo alt="" src="https://www.google.com/s2/favicons?domain='+domain+'&sz=32" referrerpolicy=no-referrer onerror="this.hidden=true">'
  }
  let slug=fold(v).replace(/[^a-z0-9]/g,'')
@@ -182,24 +376,57 @@ function renderFilters(){
  let open=[...facets.querySelectorAll('details[open]')].map(e=>e.id)
  facets.innerHTML=Object.entries(fields).map(([k,[name,icon]])=>{
  let counts=new Map()
- for(let x of rows)for(let v of new Set(vals(x,k)))counts.set(v,(counts.get(v)||0)+1)
+ for(let x of rows)for(let v of new Set(facetVals(x,k)))counts.set(v,(counts.get(v)||0)+1)
+ // sem dados que cheguem para escolher, o filtro só atrapalha
+ if(!LAPTOP&&k!=='shop'&&!active[k]&&(counts.size<2&&k!=='feat'||rows.filter(x=>facetVals(x,k).length).length<rows.length*.04))return ''
  if(k==='shop'){
  let direct=new Set(rows.filter(x=>!x.source).map(x=>x.shop))
  let group=(title,yes)=>'<p>'+title+'</p>'+[...counts.keys()].filter(v=>direct.has(v)===yes).sort((a,b)=>a.localeCompare(b,'pt')).map(v=>'<label><input type=checkbox data-key="shop" value="'+esc(v)+'" '+(active.shop?.has(v)?'checked':'')+'>'+logo(k,v)+esc(v)+'<small></small></label>').join('')
  return '<details id=fshop '+(open.includes('fshop')||!facets.children.length?'open':'')+'><summary><i data-lucide="store"></i>Lojas</summary><div class=opts>'+group('Recolha direta',true)+group('Só preços indicativos · sem stock verificado',false)+'</div></details>'
  }
- let options=[...counts].sort((a,b)=>['ram','disk','size','hz'].includes(k)?parseFloat(a[0])-parseFloat(b[0]):b[1]-a[1])
- return '<details id="f'+k+'" '+(open.includes('f'+k)||(!facets.children.length&&['shop','brand'].includes(k))?'open':'')+'><summary><i data-lucide="'+icon+'"></i>'+name+'</summary><div class=opts>'+options.map(([v,n])=>'<label><input type=checkbox data-key="'+k+'" value="'+esc(v)+'" '+(active[k]?.has(v)?'checked':'')+'>'+logo(k,v)+esc(label(k,v))+'<small>'+n+'</small></label>').join('')+(options.length?'':'<p>Sem dados publicados</p>')+'</div></details>'
+ let options=[...counts].sort((a,b)=>BANDS[k]?BANDS[k].findIndex(o=>o[1]===a[0])-BANDS[k].findIndex(o=>o[1]===b[0]):k==='year'?b[0]-a[0]:k==='ports'?a[0]-b[0]:['ram','disk','size','hz','watts','length'].includes(k)?parseFloat(a[0])-parseFloat(b[0]):b[1]-a[1])
+ return '<details id="f'+k+'" '+(open.includes('f'+k)||(!facets.children.length&&(LAPTOP?['shop','brand']:[...CAT.facets.slice(0,2),'brand']).includes(k))?'open':'')+'><summary><i data-lucide="'+icon+'"></i>'+name+'</summary><div class=opts>'+(!LAPTOP&&options.length>12?'<input type=search class=find placeholder="Procurar '+name.toLowerCase()+'" aria-label="Procurar em '+name+'">':'')+options.map(([v,n])=>'<label><input type=checkbox data-key="'+k+'" value="'+esc(v)+'" '+(active[k]?.has(v)?'checked':'')+'>'+logo(k,v)+esc(label(k,v))+'<small>'+n+'</small></label>').join('')+(options.length?'':'<p>Sem dados publicados</p>')+(LAPTOP?'':'<button type=button class="quiet more" hidden></button>')+'</div></details>'
  }).join('')
  window.lucide?.createIcons()
+ trimFacets()
 }
-const STOCK_OPTS=['Em stock','Stock limitado','Stock em loja física','Por confirmar','Sem stock']
+// outras categorias: 8 opções à vista, zeros escondidos, resto em "Ver mais" ou na pesquisa do filtro
+function trimFacets(){
+ if(LAPTOP)return
+ for(let d of facets.querySelectorAll('details:not(#fshop)')){
+  let term=fold(d.querySelector('.find')?.value||''),all='all' in d.dataset,n=0,rest=0
+  for(let l of d.querySelectorAll('label')){
+   let box=l.querySelector('input'),hit=box.checked||l.dataset.n!=='0'&&fold(l.textContent).includes(term)
+   if(hit&&!box.checked&&!all&&!term&&n>=8){rest++;hit=false}
+   if(hit)n++
+   l.hidden=!hit
+  }
+  d.hidden=!n&&!term
+  let more=d.querySelector('.more');more.hidden=!rest&&!all||!!term
+  more.textContent=all?'Ver menos':'Ver mais '+rest
+ }
+}
+facets.addEventListener('input',e=>{if(e.target.matches('.find'))trimFacets()})
+facets.addEventListener('click',e=>{if(e.target.matches('.more')){e.target.closest('details').toggleAttribute('data-all');trimFacets()}})
+// cada número diz quantos produtos sobram se escolher essa opção, contando com os outros filtros
+function countFacets(pool,ref,checks){
+ if(LAPTOP)return
+ for(let d of facets.querySelectorAll('details:not(#fshop)')){
+  let k=d.id.slice(1),own=active[k],m=new Map();if(k!=='feat')delete active[k]
+  for(let x of pool)if(meets(x,ref,checks)&&(unknown.checked||!x.missing.length))for(let v of facetVals(x,k))m.set(v,(m.get(v)||0)+1)
+  if(own)active[k]=own
+  for(let l of d.querySelectorAll('label')){let n=m.get(l.querySelector('input').value)||0;l.dataset.n=n;l.querySelector('small').textContent=n}
+ }
+ trimFacets()
+}
+const STOCK_OPTS=['Em stock','Stock limitado','Stock em loja física','Por confirmar','Sem stock'].filter(v=>LAPTOP||v!=='Stock em loja física')
 let stockSel=new Set()
 function stockMatch(x,v){return v==='Stock em loja física'?Boolean(x.locations?.length):x.stock===v}
 function renderStock(){
  if(!$('stockOpts'))return
  $('stockOpts').innerHTML=STOCK_OPTS.map(v=>{
   let n=rows.filter(x=>stockMatch(x,v)).length
+  if(!LAPTOP&&!n&&!stockSel.has(v))return ''
   return '<label><input type=checkbox data-stock="'+esc(v)+'" '+(stockSel.has(v)?'checked':'')+'>'+esc(v)+'<small>'+n+'</small></label>'
  }).join('')
 }
@@ -208,7 +435,7 @@ $('stockOpts').onchange=e=>{let v=e.target.dataset.stock;if(!v)return;if(e.targe
 function change(k,v,on){
  if(k==='locations'&&on){stockSel.add('Stock em loja física');renderStock()}
  let a=active[k]??=new Set();if(on)a.add(v);else a.delete(v);if(!a.size)delete active[k];filter()}
-facets.onchange=e=>change(e.target.dataset.key,e.target.value,e.target.checked)
+facets.onchange=e=>e.target.dataset.key&&change(e.target.dataset.key,e.target.value,e.target.checked)
 function tag(k,v){if(!fields[k])return '';return '<button data-key="'+k+'" value="'+esc(v)+'">'+esc(fields[k][0]+' · '+label(k,v))+' ×</button>'}
 chips.onclick=e=>{if(e.target.dataset.range){let r=e.target.dataset.range;if(r==='ram')ramSlider.reset();if(r==='disk')diskSlider.reset();filter();return}if(e.target.dataset.stock){stockSel.delete(e.target.dataset.stock);if(!stockSel.has('Por confirmar'))onlySellers.checked=false;renderStock();filter();return}if(e.target.dataset.key){change(e.target.dataset.key,e.target.value,false);renderFilters();filter()}}
 const limits={minSize:x=>parseFloat(x.size),maxSize:x=>parseFloat(x.size),minHz:x=>+x.hz,maxHz:x=>+x.hz,maxKg:x=>x.kg,minHours:x=>x.hours,minWh:x=>x.wh,minOne:x=>x.single,minMany:x=>x.multi}
@@ -267,7 +494,8 @@ function meets(x,ref,checks){
  }}
  for(let [k,set] of Object.entries(active)){
  if(k==='shop'||!fields[k])continue
- let values=vals(x,k)
+ let values=facetVals(x,k)
+ if(k==='feat'){if([...set].some(v=>!values.includes(v)))return false;continue}
  if(values.some(v=>set.has(v)))continue
  if(['locations','test','condition'].includes(k)||values.some(v=>v!=='Por confirmar'))return false
  miss(fields[k][0])
@@ -275,6 +503,22 @@ function meets(x,ref,checks){
  x.pref=Number(preferTouch.checked&&x.touch==='Sim')+Number(preferMetal.checked&&!!x.material?.includes('alumínio'))+Number(preferLight.checked&&/prata|branco|silver|pérola|bege|dourado|platinum/i.test(x.color))+Number(preferConvertible.checked&&x.convertible==='Sim')
  return true
 }
+const SUB_URL=SUBK&&new URLSearchParams(location.search).get('tipo')
+// as mais cheias primeiro, com acessórios e "outros" no fim
+const subOrder=(a,b)=>/^(?:Acess|Outros)/.test(a[0])-/^(?:Acess|Outros)/.test(b[0])||b[1]-a[1]
+// subcategorias em fichas acima da lista; escolher uma é o mesmo que marcar esse filtro
+function renderSubs(){
+ if(!SUBK)return
+ let on=active[SUBK]?.size===1?[...active[SUBK]][0]:null
+ if(subs.dataset.n!==String(rows.length)){
+  let m=new Map();for(let x of rows)for(let v of vals(x,SUBK))m.set(v,(m.get(v)||0)+1)
+  subs.dataset.n=rows.length;subs.hidden=m.size<2
+  subs.innerHTML='<button value="">Tudo</button>'+[...m].sort(subOrder).map(([v,n])=>'<button value="'+esc(v)+'">'+esc(v)+'<small>'+n.toLocaleString('pt-PT')+'</small></button>').join('')
+ }
+ for(let b of subs.children){let is=b.value===(on||'')&&(!!on||!active[SUBK]);if(is&&b.getAttribute('aria-pressed')!=='true')subs.scrollTo({left:b.offsetLeft-(subs.clientWidth-b.offsetWidth)/2,behavior:'smooth'});b.setAttribute('aria-pressed',is)}
+ if(new URLSearchParams(location.search).get('tipo')!==on&&!/[?&]c=/.test(location.search))history.replaceState(history.state,'',catHref(CAT.id,on))
+}
+subs.onclick=e=>{let b=e.target.closest('button');if(!b)return;delete active[SUBK];if(b.value)active[SUBK]=new Set([b.value]);for(let i of facets.querySelectorAll('[data-key="'+SUBK+'"]'))i.checked=i.value===b.value;filter()}
 let filterTimer=null
 function lazyFilter(ms=170){clearTimeout(filterTimer);filterTimer=setTimeout(filter,ms)}
 side.addEventListener('input',e=>{if(e.target===onlySellers&&onlySellers.checked)setStock(['Por confirmar']);if(e.target.closest('#facets,#stockOpts,#prices,#prices + .slider'))return;if(e.target.type==='number'&&e.isTrusted)lazyFilter(160);else filter()})
@@ -290,7 +534,10 @@ function filter(){
  results.scrollTop=0
  motion(list);limit=30
  const rangeChip=(k,name,sr)=>{let [a,b]=sr.get();if(a==null&&b==null)return '';let txt=a!=null&&b!=null?(a===b?label(k,a):label(k,a)+' – '+label(k,b)):a!=null?'≥ '+label(k,a):'≤ '+label(k,b);return '<button data-range="'+k+'">'+name+' · '+esc(txt)+' ×</button>'}
- chips.innerHTML=rangeChip('ram','RAM',ramSlider)+rangeChip('disk','Armazenamento',diskSlider)+[...stockSel].map(v=>'<button data-stock="'+esc(v)+'">Disponibilidade · '+esc(v)+' ×</button>').join('')+(onlySellers.checked?'<button onclick="onlySellers.checked=false;filter()">Preços por vendedor ×</button>':'')+Object.entries(active).map(([k,a])=>[...a].map(v=>tag(k,v)).join('')).join('')
+ chips.innerHTML=rangeChip('ram','RAM',ramSlider)+rangeChip('disk','Armazenamento',diskSlider)+[...stockSel].map(v=>'<button data-stock="'+esc(v)+'">Disponibilidade · '+esc(v)+' ×</button>').join('')+(onlySellers.checked?'<button onclick="onlySellers.checked=false;filter()">Preços por vendedor ×</button>':'')+Object.entries(active).filter(([k,a])=>k!==SUBK||a.size>1).map(([k,a])=>[...a].map(v=>tag(k,v)).join('')).join('')
+ nFilters.textContent=chips.children.length+(+lo.value>0||hi.value&&+hi.value<maxPrice?1:0)+['minSize','minHz','maxKg','minHours','minWh','minOne','minMany'].filter(k=>$(k).value||$(k.replace('min','max'))?.value).length
+ nFilters.hidden=nFilters.textContent==='0'
+ renderSubs()
  let query=fold(q.value.trim()),tokens=query?queryTokens(q.value):[]
  syncUnknownBtn()
  let ref=rows.find(x=>x.name===baseline.value),checks=Object.keys(limits).filter(k=>$(k).value!=='')
@@ -315,7 +562,8 @@ function filter(){
   })
   if(base.length)relaxedSearch=true
  }
- let priced=base.filter(x=>x.price>=+lo.value&&x.price<=+(hi.value||maxPrice))
+ let priced=base.filter(x=>x.price>=+lo.value&&(x.price<=+(hi.value||maxPrice)||!LAPTOP&&+(hi.value||maxPrice)>=maxPrice))
+ countFacets(priced.filter(x=>stockOK(x)&&(!active.shop||active.shop.has(x.shop))),ref,checks)
  let possible=priced.filter(x=>meets(x,ref,checks))
  let candidates=possible.filter(x=>!x.missing.length||unknown.checked)
  let matches=x=>!active.shop||active.shop.has(x.shop)
@@ -334,7 +582,7 @@ function filter(){
  let info=indirect.length
  coverage.innerHTML=(relaxedSearch?'<p class=relax-note>Pesquisa relaxada: mostrados modelos que correspondem à maioria dos termos.</p>':'')+(relaxedMissing?'<p class=relax-note>Filtros relaxados automaticamente: incluídas fichas compatíveis com alguns dados técnicos por preencher.</p>':'')+(info?'<p>'+esc(indirect.join(', '))+' · preços via agregadores, stock por confirmar na loja.</p>':'')
  
- if(checks.length||beat.selectedIndex||Object.keys(active).length||hi.value!=maxPrice||+lo.value||query){
+ if(!found.length&&(checks.length||beat.selectedIndex||Object.keys(active).length||hi.value!=maxPrice||+lo.value||query)){
  const inScope=x=>matches(x)&&stockOK(x)
  const a=base.filter(inScope).length,b=priced.filter(inScope).length,c=possible.filter(inScope)
  const incomplete=c.filter(x=>x.missing.length)
@@ -342,11 +590,12 @@ function filter(){
  for(let x of incomplete)for(let k of x.missing)missing.set(k,(missing.get(k)||0)+1)
  const nr=eligible.filter(matches).length
  const unverified=candidates.filter(x=>matches(x)&&x.stock==='Por confirmar'&&!stockOK(x)).length
- coverage.insertAdjacentHTML('beforeend','<details id=diagnosis '+(!found.length?'open':'')+'><summary>Como chegámos a '+found.length+' modelos</summary><p>'+a+' registos após pesquisa, lojas e disponibilidade · '+b+' dentro do preço · '+(b-c.length)+' incompatíveis com as especificações · '+incomplete.length+' com dados incompletos '+(unknown.checked?'incluídos':'excluídos')+' · '+nr+' registos antes de agrupar.</p>'+(incomplete.length?'<p>Dados em falta por campo (um portátil pode ter várias lacunas) · '+[...missing].map(([k,n])=>esc(k)+' ('+n+')').join(' · ')+'</p><button class=quiet onclick="unknown.checked=!unknown.checked;filter()">'+(unknown.checked?'Excluir':'Incluir')+' fichas incompletas</button>':'')+(stockSel.size&&!stockSel.has('Por confirmar')&&unverified?'<p>'+unverified+' registos adicionais com stock por confirmar. <button class=quiet onclick="stockSel.add(\'Por confirmar\');renderStock();filter()">Incluir</button></p>':'')+'</details>')
+ coverage.insertAdjacentHTML('beforeend','<div id=diagnosis><p><b>Sem resultados para estes filtros.</b></p><p>'+a+' registos após pesquisa, lojas e disponibilidade · '+b+' dentro do preço · '+(b-c.length)+' incompatíveis com as especificações · '+incomplete.length+' com dados incompletos '+(unknown.checked?'incluídos':'excluídos')+' · '+nr+' registos antes de agrupar.</p>'+(incomplete.length?'<p>Dados em falta por campo (um produto pode ter várias lacunas) · '+[...missing].map(([k,n])=>esc(k)+' ('+n+')').join(' · ')+'</p><button class=quiet onclick="unknown.checked=!unknown.checked;filter()">'+(unknown.checked?'Excluir':'Incluir')+' fichas incompletas</button>':'')+(stockSel.size&&!stockSel.has('Por confirmar')&&unverified?'<p>'+unverified+' registos adicionais com stock por confirmar. <button class=quiet onclick="stockSel.add(\'Por confirmar\');renderStock();filter()">Incluir</button></p>':'')+'</div>')
  }
- let rank=[x=>(x.qScore||0)*8+x.pref*20-x.missing.length*10+(query&&fold(x.title).includes(query)?14:0)+(available(x)?4:0)+(x.locations?.length?2:0)+(x.total?1:0),x=>-x.price,x=>x.price,x=>x.value,x=>x.many,x=>x.one,x=>x.ram,x=>x.total,x=>x.locations?.length||0,x=>x.offers||0,x=>x.disk][sorter.selectedIndex]
+ let rank=[x=>(x.qScore||0)*8-(x.price<(typeLow.get(x.type)||0)?30:0)+x.pref*20-x.missing.length*10+(query&&fold(x.title).includes(query)?14:0)+(available(x)?4:0)+(x.locations?.length?2:0)+(x.total?1:0)-(/^(?:Acess|Outros acess)/.test(x.type||'')?3:0),x=>-x.price,x=>x.price,x=>x.value,x=>x.many,x=>x.one,x=>x.ram,x=>x.total,x=>x.locations?.length||0,x=>x.offers||0,x=>x.disk][sorter.selectedIndex]
  found.sort((a,b)=>rank(b)-rank(a)||a.price-b.price)
  count.textContent=found.length+(stockSel.size===1&&stockSel.has('Por confirmar')?' por confirmar':' resultados')
+ showN.textContent=found.length?'Ver '+found.length.toLocaleString('pt-PT')+(found.length===1?' resultado':' resultados'):'Sem resultados'
  list.innerHTML=found.length||coverage.innerHTML?'':'<p>Sem resultados para estes filtros.</p>'
  appendRows()
 }
@@ -355,7 +604,14 @@ function sellerList(x){
  if(!options)return ''
  return '<details><summary>'+options.length+' preços por vendedor</summary>'+options.slice().sort((a,b)=>a.price-b.price).map(v=>'<p><b>'+esc(v.shop)+'</b> · '+euro(v.price)+' · '+esc(v.observed)+'</p>').join('')+'<small>Stock por confirmar. A lista pode estar incompleta.</small></details>'
 }
+// o Poupando só dá o link da loja na ficha: o servidor abre-a no clique e reencaminha
+const shopLink=x=>x.go||x.url.replace(/^https:\/\/poupando\.pt\/p\//,'/ir/')
+function storeLabel(x){
+ let h=x.go?'':x.url.split('/')[2]
+ return h==='www.kuantokusta.pt'?'Ver no KuantoKusta':x.go||h==='poupando.pt'?'Ver na loja':'Ver loja'
+}
 function shortName(x){
+ if(!LAPTOP)return x.title.length>90?x.title.slice(0,90).replace(/\s+\S*$/,'')+'…':x.title
  let t=x.title.replace(/^(?:(?:pc|computador|portátil|notebook|laptop|gaming)\s+)+/i,'').replace(/[®™]/g,'').replace(/\s+[-–|/]\s*$/,'')
  let a=t.split(/\s+(?=[(\[|/–]|\d{1,2}(?:[.,]\d+)?\s*["”″'’]|\d+\s*(?:GB|TB|cm)\b|(?:Intel|AMD|Ryzen|MediaTek|Snapdragon|Core|Ultra|Copilot|Computador|Notebook|FHD|WUXGA|OLED|IPS|Touch|RAM|SSD|RTX|Windows|W11|i[3579][ -]|R[3579]\b)\b)/i)[0].replace(/[\s\-/–|,]+$/,'')
  if(a.length<7)a=t.split(/\s+/).slice(0,5).join(' ')
@@ -366,6 +622,8 @@ function modelKey(x){
  if(x.ean&&/^\d{12,14}$/.test(x.ean))return 'ean:'+String(x.ean).padStart(14,'0')+'|'+x.condition
  let t=x.title.toUpperCase(),s=t+' '+x.url.split('#')[0].toUpperCase()
  let code=s.match(/\b(?:[0-9]{2}[A-Z0-9]{6}PG|[A-Z0-9]{7}AB9|[A-Z0-9]{5}PO\/A)\b/)?.[0]||t.match(/\b(?:1[0-9][A-Z]{1,4}\d{1,3}-\d{3}|1[0-9]-[A-Z]{2}\d{4}NPX?|[A-Z]{1,3}\d{4}[A-Z]{1,4}-[A-Z0-9]{5,})\b/)?.[0]
+ // o número do conjunto LEGO junta a mesma caixa entre lojas
+ let set=CAT.id==='lego'&&t.match(/\b\d{5}\b/);if(set)return 'lego:'+set[0]+'|'+x.condition
  if(x.source)return 'kk:'+x.url.split('#')[0]
  let model=t.match(/\b(?:1[0-9][A-Z]{1,4}\d{1,3}-\d{3}|1[0-9]-[A-Z]{2}\d{4}NPX?|[A-Z]{1,3}\d{4}[A-Z]{1,4}-[A-Z0-9]{5,})\b/)?.[0]
  let id=model||code||(x.ram&&x.disk&&x.name?t.replace(/^(PC )?PORTÁTIL /,'').replace(/\s+/g,' '):x.url)
@@ -397,7 +655,7 @@ function photos(group){
  for(let x of group)for(let u of [x.img,...(x.photos||[])].flat())if(validImg(u))m.set(u.split('?')[0],u)
  return [...m.values()]
 }
-const PH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></svg>'
+const PH=!LAPTOP?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></svg>'
 function gallery(x,cardMode=false){
  let imgs=x.gallery||photos([x])
  let src=imgs[0]||(validImg(x.img)?x.img:'')
@@ -412,7 +670,7 @@ function stepPhoto(btn,dir){
 }
 function shopsFor(x){
  if(!x.sellers?.length)return ''
- return '<details class=stores><summary>'+x.sellers.length+' lojas · '+(priority(x)===0?'melhor preço em ':priority(x)===1?'menor preço indicado em ':'menor preço listado em ')+esc(x.shop)+'</summary>'+x.sellers.map(y=>'<a target=_blank rel=noopener href="'+esc(y.go||y.url)+'"><span>'+esc(y.shop)+'<small>'+esc(y.stock)+(y.observed?' · '+esc(y.observed):'')+'</small><small>'+esc(y.title)+'</small></span><b>'+euro(y.price)+' ↗</b></a>').join('')+'</details>'
+ return '<details class=stores><summary>'+x.sellers.length+' lojas · '+(priority(x)===0?'melhor preço em ':priority(x)===1?'menor preço indicado em ':'menor preço listado em ')+esc(x.shop)+'</summary>'+x.sellers.map(y=>'<a target=_blank rel=noopener href="'+esc(shopLink(y))+'"><span>'+esc(y.shop)+'<small>'+esc(y.stock)+(y.observed?' · '+esc(y.observed):'')+'</small><small>'+esc(y.title)+'</small></span><b>'+euro(y.price)+' ↗</b></a>').join('')+'</details>'
 }
 function motion(el,dx=0,out=false,finish){
  if(!el.animate||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){finish?.();return}
@@ -421,7 +679,12 @@ function motion(el,dx=0,out=false,finish){
  animation.onfinish=()=>finish?.()
 }
 function modalMotion(el,out=false,finish){
- if(!el.animate||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){finish?.();return}
+ if(!el.animate||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){el.style.translate='';finish?.();syncTabs();return}
+ if(phone()){
+  // no telemóvel os painéis sobem de baixo; ao fechar partem de onde o dedo os largou
+  let from=el.style.translate||'0 0',a=el.animate(out?[{translate:from},{translate:'0 100%'}]:[{translate:'0 100%'},{translate:'0 0'}],{duration:out?200:320,easing:out?'cubic-bezier(.4,0,1,1)':'cubic-bezier(.32,.72,0,1)',fill:out?'forwards':'none'})
+  a.onfinish=()=>{el.style.translate='';finish?.();a.cancel();syncTabs()};return
+ }
  let frames=[{opacity:0,transform:'translateY(12px) scale(.982)'},{opacity:1,transform:'translateY(0) scale(1)'}]
  let animation=el.animate(out?frames.reverse():frames,{duration:out?150:220,easing:out?'cubic-bezier(.4,0,1,1)':'cubic-bezier(.16,1,.3,1)'})
  animation.onfinish=()=>finish?.()
@@ -437,9 +700,15 @@ function closeProduct(cb){
  product.classList.add('closing')
  modalMotion(product,true,()=>{product.classList.remove('closing');product.close();productFromDeals=false;cb?.()})
 }
-let dealsTab='destaque',dealsCache=null
+let dealsTab=LAPTOP?'destaque':'descontos',dealsCache=null
 function median(nums){let s=nums.slice().sort((a,b)=>a-b),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2}
 function computeDeals(){
+ if(!LAPTOP){
+  // só há desconto quando o mesmo produto (EAN) tem preço em várias lojas; acima de 52% é quase sempre erro de associação
+  let grouped=groupOffers(rows.filter(x=>x.shop&&x.stock!=='Sem stock'&&x.condition!=='Recondicionado').map(x=>({...x})))
+  let descontos=grouped.map(g=>{let prices=g.sellers.map(s=>s.price),med=prices.length>1?median(prices):0,save=med-g.price,pct=med?save/med*100:0;return {...g,med,save,pct,sellersCount:prices.length}}).filter(x=>x.pct>=8&&x.pct<=52&&x.save>=2).sort((a,b)=>b.pct*Math.log2(b.sellersCount+1)-a.pct*Math.log2(a.sellersCount+1))
+  return {descontos,totalScanned:grouped.length}
+ }
  let pool=rows.filter(x=>x.shop&&x.stock!=='Sem stock'&&x.price>=240&&x.price<=4500&&!/recondicionado|usado|caixa aberta|grade [ab]/i.test(x.title+' '+x.condition)).map(x=>({...x}))
  let grouped=groupOffers(pool)
  let enriched=grouped.map(g=>{
@@ -469,16 +738,17 @@ function computeDeals(){
 }
 function dealPills(x){
  let p=[]
- if(x.save>=50)p.push('<span class=save>-'+Math.round(x.save)+' € ('+Math.round(x.pct)+'% abaixo de '+x.sellersCount+' lojas)</span>')
+ if(x.save>=(LAPTOP?50:2))p.push('<span class=save>-'+Math.round(x.save)+' € ('+Math.round(x.pct)+'% abaixo de '+x.sellersCount+' lojas)</span>')
  if(x.value)p.push('<span>'+x.value.toFixed(1).replace('.',',')+' pts / 100 €</span>')
  if(x.multi)p.push('<span>Multi '+Math.round(x.multi).toLocaleString('pt-PT')+'</span>')
+ if(x.type)p.push('<span>'+esc(x.type)+'</span>')
  if(x.ram)p.push('<span>'+x.ram+' GB</span>')
  if(x.disk)p.push('<span>'+(x.disk>=900?Math.round(x.disk/1024*10)/10+' TB':x.disk+' GB')+'</span>')
  if(x.panel==='OLED')p.push('<span>OLED'+(x.hz>60?' '+x.hz+' Hz':'')+'</span>')
  else if(x.hz>60)p.push('<span>'+x.hz+' Hz</span>')
  return p.join('')
 }
-function dealSpecsLine(x){return [x.name||x.family,x.size,x.gpu,x.stock].filter(Boolean).join(' · ')}
+function dealSpecsLine(x){return [x.name||x.family||(LAPTOP?null:x.brand),x.size,x.gpu,x.stock].filter(Boolean).join(' · ')}
 let dealsShown=0
 function dealPhoto(x){
  let im=(x.gallery||photos([x]))[0]||(validImg(x.img)?x.img:'')
@@ -486,7 +756,7 @@ function dealPhoto(x){
 }
 function dealCardHtml(x){
  const btnPick='<button class="ghost'+(picked.has(x.url)?' picked':'')+'" onclick="pickFromDeal('+x.id+',this)">'+(picked.has(x.url)?'Na comparação':'Comparar')+'</button>'
- return '<div class=deal-card><div class=deal-card-top>'+dealPhoto(x)+'<div><h4 onclick="openFromDeal('+x.id+')">'+esc(shortName(x))+'</h4><p class=deal-meta style="margin:3px 0 0">'+esc(dealSpecsLine(x))+'</p></div></div><div class=deal-pills>'+dealPills(x)+'</div><div class=deal-card-foot><div>'+(x.med?'<div class=deal-was>'+euro(x.med)+'</div>':'')+'<div class=deal-price>'+euro(x.price)+'</div><div class=deal-shop>'+esc(x.shop)+'</div></div><div class=deal-btns>'+btnPick+'<a class=go target=_blank rel=noopener href="'+esc(x.go||x.url)+'">Loja ↗</a></div></div></div>'
+ return '<div class=deal-card><div class=deal-card-top>'+dealPhoto(x)+'<div><h4 onclick="openFromDeal('+x.id+')">'+esc(shortName(x))+'</h4><p class=deal-meta style="margin:3px 0 0">'+esc(dealSpecsLine(x))+'</p></div></div><div class=deal-pills>'+dealPills(x)+'</div><div class=deal-card-foot><div>'+(x.med?'<div class=deal-was>'+euro(x.med)+'</div>':'')+'<div class=deal-price>'+euro(x.price)+'</div><div class=deal-shop>'+esc(x.shop)+'</div></div><div class=deal-btns>'+btnPick+'<a class=go target=_blank rel=noopener href="'+esc(shopLink(x))+'">Loja ↗</a></div></div></div>'
 }
 function appendDeals(batch=12){
  let items=dealsCache?.[dealsTab]||[]
@@ -502,10 +772,10 @@ function renderDeals(){
  let items=dealsCache[dealsTab]||[]
  dealsSub.textContent='Analisados '+dealsCache.totalScanned.toLocaleString('pt-PT')+' modelos em '+new Set(rows.map(r=>r.shop).filter(Boolean)).size+' lojas · '+items.length+' nesta categoria.'
  for(let b of dealsTabs.querySelectorAll('button'))b.classList.toggle('active',b.dataset.tab===dealsTab)
- if(!items.length){dealsBody.innerHTML='<p>Sem destaques disponíveis nesta categoria neste momento.</p>';return}
+ if(!items.length){dealsBody.innerHTML='<p>'+(LAPTOP?'Sem destaques disponíveis nesta categoria neste momento.':'De momento, nenhum destes produtos está bem mais barato numa loja do que nas outras.')+'</p>';return}
  const hero=items[0]
  const btnPick=x=>'<button class="ghost'+(picked.has(x.url)?' picked':'')+'" onclick="pickFromDeal('+x.id+',this)">'+(picked.has(x.url)?'Na comparação':'Comparar')+'</button>'
- dealsBody.innerHTML='<div class=deal-hero>'+dealPhoto(hero)+'<div class=deal-hero-main><span class=deal-kicker>Melhor deal nesta categoria</span><h3 onclick="openFromDeal('+hero.id+')">'+esc(shortName(hero))+'</h3><p class=deal-meta>'+esc(dealSpecsLine(hero))+'</p><div class=deal-pills>'+dealPills(hero)+'</div></div><div class=deal-hero-side>'+(hero.med?'<span class=deal-was>Mediana '+euro(hero.med)+'</span>':'')+'<span class=deal-price>'+euro(hero.price)+'</span><span class=deal-shop>'+esc(hero.shop)+' · '+esc(hero.stock)+'</span><div class=deal-btns>'+btnPick(hero)+'<a class=go target=_blank rel=noopener href="'+esc(hero.go||hero.url)+'">Ver loja ↗</a></div></div></div><div class=deals-grid></div><div class=deals-more></div>'
+ dealsBody.innerHTML='<div class=deal-hero>'+dealPhoto(hero)+'<div class=deal-hero-main><span class=deal-kicker>Melhor deal nesta categoria</span><h3 onclick="openFromDeal('+hero.id+')">'+esc(shortName(hero))+'</h3><p class=deal-meta>'+esc(dealSpecsLine(hero))+'</p><div class=deal-pills>'+dealPills(hero)+'</div></div><div class=deal-hero-side>'+(hero.med?'<span class=deal-was>Mediana '+euro(hero.med)+'</span>':'')+'<span class=deal-price>'+euro(hero.price)+'</span><span class=deal-shop>'+esc(hero.shop)+' · '+esc(hero.stock)+'</span><div class=deal-btns>'+btnPick(hero)+'<a class=go target=_blank rel=noopener href="'+esc(shopLink(hero))+'">Ver loja ↗</a></div></div></div><div class=deals-grid></div><div class=deals-more></div>'
  dealsShown=1
  appendDeals(12)
 }
@@ -513,9 +783,10 @@ dealsBody.addEventListener('scroll',()=>{if(dealsBody.scrollTop+dealsBody.client
 const DEALS_ORDER=['destaque','descontos','valor','oled','gaming','budget']
 function openDeals(){
  if(!rows.length)return
+ if(!LAPTOP)dealsModal.querySelector('h2').lastChild.textContent='Melhores deals em '+LABEL
  dealsCache=computeDeals();renderDeals()
  dealsModal.classList.remove('closing')
- dealsModal.showModal();dealsBody.scrollTop=0
+ dealsModal.showModal();sheetOpened();dealsBody.scrollTop=0
  modalMotion(dealsModal,false)
  window.lucide?.createIcons()
 }
@@ -562,15 +833,15 @@ grip.onkeydown=e=>{let sign={ArrowLeft:1,ArrowRight:-1,ArrowUp:1,ArrowDown:-1}[e
 
 const INC_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>'
 function card(x){
- let kk=x.source==='KuantoKusta'&&!x.shop
+ let kk=x.source&&!x.shop&&x.offers
  let incBadge=x.missing.length?'<span class=inc-badge title="Falta confirmar: '+esc(x.missing.join(', '))+'">'+INC_ICON+'Incompleto</span>':''
- return `<article>${gallery(x,true)}<div><small><b class="${['Sem stock','Por confirmar'].includes(x.stock)?'neutral':''}">${esc(x.stock)}</b> · ${esc(x.shop||'Mínimo agregado')}${x.observed?' · via KuantoKusta · '+esc(x.observed):''} ${x.condition==='Recondicionado'?'· Recondicionado':''}${incBadge}</small><h3 tabindex=0 role=button>${esc(shortName(x))}</h3>${x.sellers?.length>1?shopsFor(x):''}${x.locations?.length?'<b>Em loja · '+esc(x.locations.join(', '))+'</b>':''}
- <div class=spec><button class=brief aria-expanded=false onclick="toggleExtra(this)"><span>${esc([x.ram&&x.ram+' GB',x.disk&&(x.disk>=1000?Math.round(x.disk/1000)+' TB':x.disk+' GB'),x.name,x.size&&(x.size+(x.estimated?' aprox.':'')),x.panel,x.resolution,x.hz&&x.hz+' Hz'].filter(Boolean).join(' · ')||'Ficha e testes')}</span></button></div><div class=extra hidden> ${x.total?'<div class=stats><span>Single '+x.one+'</span><span>Multi '+x.many+'</span><span>'+x.value+' pts/100 €</span></div>':'<p>CPU sem índice confirmado</p>'}
+ return `<article>${gallery(x,true)}<div><small><b class="${['Sem stock','Por confirmar'].includes(x.stock)?'neutral':'ok'}">${esc(x.stock)}</b> · ${esc(x.shop||'Mínimo agregado')}${x.observed?' · via '+esc(x.source||'KuantoKusta')+' · '+esc(x.observed):''} ${['Recondicionado','Usado'].includes(x.condition)?'· '+x.condition:''}${incBadge}</small><h3 tabindex=0 role=button>${esc(shortName(x))}</h3>${x.sellers?.length>1?shopsFor(x):''}${x.locations?.length?'<b>Em loja · '+esc(x.locations.join(', '))+'</b>':''}
+ <div class=spec><button class=brief aria-expanded=false onclick="toggleExtra(this)"><span>${esc([x.type,x.ram&&x.ram+' GB',x.disk&&(x.disk>=1000?Math.round(x.disk/1000)+' TB':x.disk+' GB'),x.name,x.size&&(x.size+(x.estimated?' aprox.':'')),x.panel,x.resolution,x.hz&&x.hz+' Hz',...(LAPTOP?[]:[x.network,...x.link,...x.conn,x.socket,x.ddr,x.load&&x.load+' kg',x.litres&&x.litres+' L',x.energy&&'Classe '+x.energy,x.watts&&x.watts+' W',x.gpu])].filter(Boolean).join(' · ')||'Ficha')}</span></button></div><div class=extra hidden> ${x.total?'<div class=stats><span>Single '+x.one+'</span><span>Multi '+x.many+'</span><span>'+x.value+' pts/100 €</span></div>':LAPTOP?'<p>CPU sem índice confirmado</p>':''}
  ${x.missing.length?'<p class=warn>Falta confirmar · '+esc(x.missing.join(', '))+'</p>':''}
  <p>${esc([x.kg&&x.kg+' kg',x.wh&&x.wh+' Wh',x.touch==='Sim'&&'Tátil',x.color].filter(Boolean).join(' · '))}</p>
- ${sellerList(x)}<details><summary>Ficha e testes</summary><p>${x.checked?esc(x.evidence||x.stock)+" · "+new Date(x.checked).toLocaleTimeString("pt-PT"):""}</p><p>${esc(x.desc)} ${esc(x.detail||'')}</p><p>${esc(x.build||'')} ${esc(x.cert||'')}</p>${tests(x)}</details>
+ ${sellerList(x)}<details><summary>${LAPTOP?'Ficha e testes':'Ficha'}</summary><p>${x.checked?esc(x.evidence||x.stock)+" · "+new Date(x.checked).toLocaleTimeString("pt-PT"):""}</p><p>${esc(x.desc)} ${esc(x.detail||'')}</p><p>${esc(x.build||'')} ${esc(x.cert||'')}</p>${LAPTOP?tests(x):''}</details>
 </div></div>
- <div>${kk?'<small>'+x.offers+' ofertas desde</small><br>':''}<strong>${euro(x.price)}</strong><br><a class=go target=_blank rel=noopener href="${esc(x.go||x.url)}">${x.go?'Ver na loja':x.source?'Ver no KuantoKusta':'Ver loja'} ↗</a></div></article>`
+ <div>${kk?'<small>'+x.offers+' ofertas desde</small><br>':''}<strong>${euro(x.price)}</strong><br><a class=go target=_blank rel=noopener href="${esc(shopLink(x))}">${storeLabel(x)} ↗</a></div></article>`
 }
 function tests(x){return '<p>'+[['Geekbench 6.7',x.single,x.multi]].filter(a=>a[1]||a[2]).map(([t,s,m])=>t+' · '+(s||'—')+' single / '+(m||'—')+' multi').join('<br>')+(x.link?'<br><a target=_blank href="'+esc(x.link)+'">Technical City ↗</a>':'')+'</p>'}
 function appendRows(){
@@ -581,6 +852,7 @@ function appendRows(){
  selection()
 }
 function selection(){
+ nPicked.textContent=picked.size;nPicked.hidden=!picked.size
  cmp.hidden=!panel.hidden||!picked.size;cmp.textContent='Comparar ('+picked.size+')'
  list.querySelectorAll('input').forEach(e=>{e.checked=picked.has(rows[e.dataset.i].url);e.disabled=false})
 }
@@ -596,11 +868,12 @@ function expandPane(on){
  $('workspace').classList.toggle('wide',on)
  $('expandBtn').textContent=on?'Reduzir':'Expandir'
 }
-function hidePanel(){motion(panel,14,true,()=>{panel.hidden=true;expandPane(false);selection()})}
+function hidePanel(){if(panel.hidden)return;(phone()?modalMotion:(e,o,f)=>motion(e,14,o,f))(panel,true,()=>{panel.hidden=true;expandPane(false);selection()})}
 function togglePick(i){
  let x=rows[i]
  if(picked.has(x.url))picked.delete(x.url)
  else picked.add(x.url)
+ if(phone()&&panel.hidden){selection();toastMsg(picked.has(x.url)?'Adicionado à comparação':'Retirado da comparação');return}
  if(picked.size){compare();motion(matrix,8)}else hidePanel()
 }
 function removePicked(i){togglePick(i)}
@@ -609,9 +882,10 @@ function openProduct(i,fromDeals=false){
  let x=rows[i]
  productFromDeals=Boolean(fromDeals&&dealsModal.open)
  productBack.hidden=!productFromDeals
- productHeading.textContent=productFromDeals?'':'Ficha do portátil'
+ productHeading.textContent=productFromDeals?'':'Ficha do produto'
  let info={'EAN':x.ean,...benchFields(x),'Loja':x.shop,'Disponibilidade':x.stock,'Loja física':x.locations?.join(', '),'CPU':x.name,'RAM':x.ram&&x.ram+' GB','RAM soldada':x.solder,'Disco':x.disk&&x.disk+' GB','Sistema':x.os,'Ecrã':[x.size,x.panel,x.resolution,x.hz&&x.hz+' Hz'].filter(Boolean).join(' · '),'Tátil':x.touch,'Gráfica':x.gpu,'Dedicada':x.dedicated,'Peso':x.kg&&x.kg+' kg','Bateria':x.wh&&x.wh+' Wh','Cor':x.color,'Construção':x.build}
- $('productBody').innerHTML=gallery(x)+'<h2>'+esc(x.title)+'</h2><div class=bar><strong>'+(x.offers?'Desde ':'')+euro(x.price)+'</strong><button id=productPick >'+(picked.has(x.url)?'Retirar da comparação':'Comparar')+'</button><a class=go target=_blank rel=noopener href="'+esc(x.go||x.url)+'">'+(x.go?'Ver na loja':x.source?'Ver no KuantoKusta':'Ver loja')+' ↗</a></div><p>'+esc(x.evidence||'')+'</p><table>'+Object.entries(info).filter(([k,v])=>v).map(([k,v])=>'<tr><th>'+k+'</th><td>'+esc(v)+'</td></tr>').join('')+'</table>'+(x.sellers?.length>1?shopsFor(x):sellerList(x))+(x.link?'<a target=_blank href="'+esc(x.link)+'">Technical City ↗</a>':'')
+ if(!LAPTOP)info={'EAN':x.ean,'Loja':x.shop,'Disponibilidade':x.stock,...Object.fromEntries(Object.entries(otherFields()).map(([k,f])=>[k,f(x)])),'Descrição':x.source?null:x.desc}
+ $('productBody').innerHTML=gallery(x)+'<h2>'+esc(x.title)+'</h2><div class=bar><strong>'+(x.offers?'Desde ':'')+euro(x.price)+'</strong><button id=productPick >'+(picked.has(x.url)?'Retirar da comparação':'Comparar')+'</button><a class=go target=_blank rel=noopener href="'+esc(shopLink(x))+'">'+storeLabel(x)+' ↗</a></div><p>'+esc(x.evidence||'')+'</p><table>'+Object.entries(info).filter(([k,v])=>v).map(([k,v])=>'<tr><th>'+k+'</th><td>'+esc(v)+'</td></tr>').join('')+'</table>'+(x.sellers?.length>1?shopsFor(x):sellerList(x))+(x.link?'<a target=_blank href="'+esc(x.link)+'">Technical City ↗</a>':'')
  $('productPick').onclick=()=>{
   if(productFromDeals){
    togglePick(i)
@@ -621,7 +895,7 @@ function openProduct(i,fromDeals=false){
   }else closeProduct(()=>togglePick(i))
  }
  product.classList.remove('closing')
- product.showModal();product.scrollTop=0;modalMotion(product,false);window.lucide?.createIcons()
+ product.showModal();sheetOpened();product.scrollTop=0;modalMotion(product,false);window.lucide?.createIcons()
 }
 product.onclick=e=>{if(e.target===product){let r=product.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeProduct()}}
 list.onclick=e=>{
@@ -640,6 +914,7 @@ async function photoData(x){
   let k=Math.min(240/img.width,240/img.height);g.drawImage(img,(240-img.width*k)/2,(240-img.height*k)/2,img.width*k,img.height*k);URL.revokeObjectURL(url)
   return c.toDataURL('image/jpeg',.85)}catch{return null}
 }
+const sharePath=id=>'/?'+(LAPTOP?'':'cat='+CAT.id+'&')+'c='+encodeURIComponent(id)
 async function shareComparison(){
  let models=[...picked].map(u=>rows.find(x=>x.url===u)).filter(Boolean)
  if(!models.length)return
@@ -647,18 +922,20 @@ async function shareComparison(){
  if(btn)btn.disabled=true
  try{
   const r=await fetch('/share',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+   cat:LAPTOP?undefined:CAT.id,
    urls:models.map(x=>x.url),
-   items:models.map(x=>({url:x.url,go:x.go,title:x.title,shop:x.shop,price:x.price,img:x.img,ean:x.ean,spec:x.spec,ram:x.ram,disk:x.disk,os:x.os,brand:x.brand,name:x.name,single:x.single,multi:x.multi,condition:x.condition,source:x.source,desc:x.desc}))
+   items:models.map(x=>({url:x.url,go:x.go,title:x.title,type:x.type,shop:x.shop,price:x.price,img:x.img,ean:x.ean,spec:x.spec,ram:x.ram,disk:x.disk,os:x.os,brand:x.brand,name:x.name,single:x.single,multi:x.multi,condition:x.condition,source:x.source,desc:x.desc}))
   })})
   if(!r.ok)throw Error('HTTP '+r.status)
   const {id,url:sharedUrl}=await r.json()
-  const link=sharedUrl||(location.origin+'/?c='+encodeURIComponent(id))
-  if(location.hostname!=='127.0.0.1'&&location.hostname!=='localhost'){try{history.replaceState(null,'','/?c='+encodeURIComponent(id))}catch{}}
+  const link=sharedUrl||(location.origin+sharePath(id))
+  if(location.hostname!=='127.0.0.1'&&location.hostname!=='localhost'){try{history.replaceState(null,'',sharePath(id))}catch{}}
   let copied=false
   try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(link);copied=true}}catch{}
   if(!copied){
    try{const ta=document.createElement('textarea');ta.value=link;ta.style.cssText='position:fixed;opacity:0';document.body.append(ta);ta.select();copied=document.execCommand('copy');ta.remove()}catch{}
   }
+  toastMsg(copied?'Link copiado':'Link pronto')
   if(lbl){lbl.textContent=copied?'Link copiado':'Link pronto';setTimeout(()=>{lbl.textContent='Partilhar'},2600)}
   if(!copied)prompt('Copia o link desta comparação:',link)
  }catch(e){console.error(e);alert('Não foi possível criar o link de partilha.')}finally{if(btn)btn.disabled=false}
@@ -695,7 +972,7 @@ async function savePDF(){
  try{
  if(!window.RadarPDF)await new Promise((ok,fail)=>{let script=document.createElement('script');script.onload=ok;script.onerror=fail;script.src='/export.js';document.head.append(script)})
  let models=[...picked].map(u=>rows.find(x=>x.url===u)).filter(Boolean)
- if(models.length)window.RadarPDF.comparison(matrix.querySelector('table'),models,await Promise.all(models.map(photoData))).save('Comparacao-portateis-'+new Date().toISOString().slice(0,10)+'.pdf')
+ if(models.length)window.RadarPDF.comparison(matrix.querySelector('table'),models,await Promise.all(models.map(photoData))).save('Comparacao-'+CAT.id+'-'+new Date().toISOString().slice(0,10)+'.pdf')
  }catch(e){console.error(e);alert('Não foi possível gerar o PDF. Tenta novamente.')}finally{downloadPDF.disabled=false}
 }
 const specCache={}
@@ -778,18 +1055,27 @@ function summaryRows(a,data){
  const R=(k,f)=>bestRow(k,f,a)
  let used=new Set(['Modelo','Preço','Stock','CPU','RAM (GB)','Disco (GB)','Peso (kg)','Capacidade (Wh)','Autonomia anunciada (h)','Construção','Gráfica','RAM soldada','Dedicada','Integrada','Cor','Single-core','Multi-core','Índice geral','Ecrã','Atualização (Hz)','Tátil'])
  let rest=Object.entries(data).filter(([k])=>!used.has(k)).map(([k,f])=>bestRow(k,f,a)).join('')
- const modelRow='<tr><th>Modelo</th>'+a.map(x=>'<td><a class=model-link target=_blank rel=noopener href="'+esc(x.go||x.url)+'" title="Consultar na loja">'+esc(shortName(x))+' ↗</a><small class=model-shop>'+esc(x.shop||'Vendedor não identificado')+'</small></td>').join('')+'</tr>'
+ const modelRow='<tr><th>Modelo</th>'+a.map(x=>'<td><a class=model-link target=_blank rel=noopener href="'+esc(shopLink(x))+'" title="Consultar na loja">'+esc(shortName(x))+' ↗</a><small class=model-shop>'+esc(x.shop||'Vendedor não identificado')+'</small></td>').join('')+'</tr>'
  return modelRow+grpRow(a,'Essencial')+R('Preço',data['Preço'])+R('Stock',data['Stock'])+R('Processador',cpu)+R('Single-core',data['Single-core'])+R('Multi-core',data['Multi-core'])+R('Média geral',data['Índice geral'])+R('Gráfica',gpu)+R('Memória RAM',ram)+R('SSD',ssd)
   +screenRows(a)
   +grpRow(a,'Construção e bateria')+R('Material',x=>x.build||'')+R('Formato',x=>sv(x,'Design','Formato')||sv(x,'Design','Tipo')||'')+R('Dimensões (L × P × A)',dims)+R('Peso',x=>x.kg&&x.kg+' kg')+R('Bateria',bat)+R('Cor',x=>x.color||'')
   +grpRow(a,'Fonte, benchmarks e outros dados')+rest
 }
+// linhas da ficha e da comparação nas outras categorias, pela ordem dos filtros do separador
+function otherFields(){
+ let ranges={size:['Ecrã',x=>x.size],hz:['Taxa de atualização',x=>x.hz&&x.hz+' Hz'],ram:['RAM',x=>x.ram&&label('ram',x.ram)],disk:['Capacidade',x=>x.disk&&label('disk',x.disk)]}
+ return {[fields.brand[0]]:x=>x.brand,...Object.fromEntries(CAT.ranges.map(k=>ranges[k])),...Object.fromEntries(CAT.facets.map(k=>[fields[k][0],x=>vals(x,k).map(v=>label(k,v)).join(', ')])),'Estado':x=>x.condition}
+}
+function otherRows(a){
+ return '<tr><th>Modelo</th>'+a.map(x=>'<td><a class=model-link target=_blank rel=noopener href="'+esc(shopLink(x))+'">'+esc(shortName(x))+' ↗</a><small class=model-shop>'+esc(x.shop||'Mínimo agregado')+'</small></td>').join('')+'</tr>'
+  +Object.entries({'Preço':x=>(x.offers?'Desde ':'')+euro(x.price),'Stock':x=>x.stock,...otherFields(),'Fonte':x=>x.source||'Loja direta','Descrição':x=>x.source?'':x.desc}).filter(([k,f])=>!onlyDiff.checked||new Set(a.map(x=>String(f(x)||''))).size>1).map(([k,f])=>bestRow(k,f,a)).join('')
+}
 function compare(){
  let a=[...picked].map(u=>rows.find(x=>x.url===u)).filter(Boolean)
  let data={'Modelo':x=>shortName(x),'Loja':x=>x.shop||'Vendedor não identificado','Fonte':x=>x.source||'Loja direta','Preço':x=>(x.offers?'Desde ':'')+euro(x.price),'Stock':x=>x.stock,'Loja física':x=>x.locations?.join(', '),'CPU':x=>x.name,'Índice geral':x=>x.total,'Pontos/100 €':x=>x.value,'Single-core':x=>x.one,'Multi-core':x=>x.many,'Geekbench 6.7 · single':x=>x.single,'Geekbench 6.7 · multi':x=>x.multi,'RAM (GB)':x=>x.ram,'RAM soldada':x=>x.solder,'Disco (GB)':x=>x.disk,'Sistema':x=>x.os,'Ecrã':x=>[x.size,x.panel,x.resolution,x.hz&&x.hz+' Hz'].filter(Boolean).join(' · '),'Atualização (Hz)':x=>x.hz,'Tátil':x=>x.touch,'Conversível':x=>x.convertible,'Peso (kg)':x=>x.kg,'Autonomia anunciada (h)':x=>x.hours,'Capacidade (Wh)':x=>x.wh,'Cor':x=>x.color,'Gráfica':x=>x.gpu,'Dedicada':x=>x.dedicated,'Integrada':x=>x.integrated,'Construção':x=>x.build,'Resistência':x=>x.cert,'Ficha':x=>[x.desc,x.detail].filter(Boolean).join(' · ')}
  if(!a.length)return hidePanel()
- if(panel.hidden){side.classList.remove('show');panel.hidden=false;motion(panel,18)}selection();panelTitle.textContent='Comparação · '+a.length
- matrix.innerHTML=(a.length===1?'<p>Seleciona outro portátil para comparar.</p>':'')+'<table><tr><th>Escolha</th>'+a.map(x=>{let im=(x.gallery||photos([x]))[0]||(validImg(x.img)?x.img:'');return '<td>'+(im?'<img alt="" src="'+esc(im)+'" onclick="openProduct('+x.id+')" onerror="this.outerHTML=\'<div class=ph onclick=openProduct('+x.id+')>\'+PH+\'</div>\'">':'<div class=ph onclick="openProduct('+x.id+')">'+PH+'</div>')+'<button class=quiet onclick="removePicked('+x.id+')">Retirar</button></td>'}).join('')+'</tr>'+summaryRows(a,data)+specRows(a)+'<tr><th>Fontes</th>'+a.map(x=>'<td>'+(x.link?'<a target=_blank href="'+esc(x.link)+'">Technical City ↗</a><br>':'')+'<a href="'+esc(x.go||x.url)+'" target=_blank>Consultar ↗</a></td>').join('')+'</tr></table>'
+ if(panel.hidden){side.classList.remove('show');panel.hidden=false;phone()?modalMotion(panel):motion(panel,18);sheetOpened()}selection();panelTitle.textContent='Comparação · '+a.length;diffLabel.hidden=a.length<2
+ matrix.innerHTML=(a.length===1?'<p>Seleciona outro produto para comparar.</p>':'')+'<table><tr><th>Escolha</th>'+a.map(x=>{let im=(x.gallery||photos([x]))[0]||(validImg(x.img)?x.img:'');return '<td>'+(im?'<img alt="" src="'+esc(im)+'" onclick="openProduct('+x.id+')" onerror="this.outerHTML=\'<div class=ph onclick=openProduct('+x.id+')>\'+PH+\'</div>\'">':'<div class=ph onclick="openProduct('+x.id+')">'+PH+'</div>')+'<button class=quiet onclick="removePicked('+x.id+')">Retirar</button></td>'}).join('')+'</tr>'+(LAPTOP?summaryRows(a,data)+specRows(a):otherRows(a))+'<tr><th>Fontes</th>'+a.map(x=>'<td>'+(LAPTOP&&x.link?'<a target=_blank href="'+esc(x.link)+'">Technical City ↗</a><br>':'')+'<a href="'+esc(shopLink(x))+'" target=_blank>Consultar ↗</a></td>').join('')+'</tr></table>'
 
 }
 function dualRange(minSize,maxSize,sizeLo,sizeHi,sizeTrack,read,fallback){
@@ -814,7 +1100,7 @@ function screenValues(from){
  sizeLo.value=minSize.value||l;sizeHi.value=maxSize.value||h
  sizeLo.style.zIndex=+sizeLo.value>=h-.1?2:0
  let a=100*(sizeLo.value-l)/(h-l||1),b=100*(sizeHi.value-l)/(h-l||1)
- sizeTrack.style.background='linear-gradient(to right,#dae5e5 '+a+'%,#00765c '+a+'% '+b+'%,#dae5e5 '+b+'%)'
+ sizeTrack.style.background='linear-gradient(to right,#dae5e5 '+a+'%,var(--c) '+a+'% '+b+'%,#dae5e5 '+b+'%)'
 }
 for(let e of [sizeLo,sizeHi,minSize,maxSize]){
  e.oninput=()=>screenValues(e.type==='range'?e:null)
@@ -838,7 +1124,7 @@ function steppedRange(loEl,hiEl,trackEl,minLbl,maxLbl,read,fmt,fallback){
   }
   loEl.style.zIndex=+loEl.value>=last?2:0
   let a=100*(+loEl.value)/(last||1),b=100*(+hiEl.value)/(last||1)
-  trackEl.style.background='linear-gradient(to right,#dae5e5 '+a+'%,#00765c '+a+'% '+b+'%,#dae5e5 '+b+'%)'
+  trackEl.style.background='linear-gradient(to right,#dae5e5 '+a+'%,var(--c) '+a+'% '+b+'%,#dae5e5 '+b+'%)'
   minLbl.textContent=fmt(vals[+loEl.value]);maxLbl.textContent=fmt(vals[+hiEl.value])
  }
  for(let e of [loEl,hiEl]){e.oninput=()=>paint(e);e.onchange=()=>{paint(e);filter()}}
@@ -865,7 +1151,8 @@ function prices(from,lazy){
  lower.value=lo.value||0;upper.value=hi.value||maxPrice
  lower.style.zIndex=+lower.value>maxPrice*.98?2:0
  let a=100*lower.value/maxPrice,b=100*upper.value/maxPrice
- document.querySelector('.track').style.background='linear-gradient(to right,#dae5e5 '+a+'%,#00765c '+a+'% '+b+'%,#dae5e5 '+b+'%)'
+ document.querySelector('.track').style.background='linear-gradient(to right,#dae5e5 '+a+'%,var(--c) '+a+'% '+b+'%,#dae5e5 '+b+'%)'
+ if(!LAPTOP)hiNote.textContent=+(hi.value||maxPrice)>=maxPrice?'No máximo, sem limite de preço':''
  if(lazy)lazyFilter(160);else filter()
 }
 for(let el of [lo,hi,lower,upper])el.oninput=e=>prices(el,e.isTrusted&&el.type==='number')
@@ -873,7 +1160,7 @@ q.oninput=e=>{if(e.isTrusted&&q.value.trim())lazyFilter(180);else filter()}
 sorter.onchange=filter
 function resetAll(){onlySellers.checked=false;for(let k of Object.keys(limits))$(k).value='';baseline.value='';beat.selectedIndex=0;for(let e of [unknown,preferTouch,preferLight,preferMetal,preferConvertible])e.checked=false;active={};q.value='';setStock([]);ramSlider.reset();diskSlider.reset();sorter.selectedIndex=0;lo.value=0;hi.value=maxPrice;sizeBounds();renderFilters();prices()}
 // guarda filtros, pesquisa, ordenação e comparação neste navegador
-const SAVE='radar-state-v1',BOXES=['unknown','preferTouch','preferLight','preferMetal','preferConvertible','onlyDiff']
+const SAVE='radar-state-v1'+(LAPTOP?'':'-'+CAT.id),BOXES=['unknown','preferTouch','preferLight','preferMetal','preferConvertible','onlyDiff']
 let restored=false
 function saveState(){
  if(!restored)return
@@ -898,30 +1185,150 @@ function restoreState(){
  }catch{return false}
 }
 addEventListener('pagehide',saveState);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveState()});setInterval(saveState,3000)
+const RANGES=[['size','screenRange'],['hz','hzRange'],['ram','ramRange'],['disk','diskRange']]
 async function sync(){
  try{
- let d=await(await fetch('/api')).json()
- if(Date.now()-d.time>3600000){statusText.textContent='Dados desatualizados';list.innerHTML='';found=[];return}
+ let d=await(await fetch('/api'+(LAPTOP?'':'?cat='+CAT.id))).json()
+ if(!LAPTOP&&!d.rows.length){statusText.textContent='';coverage.innerHTML='<p>Ainda estamos a recolher '+esc(LABEL)+'. Volta daqui a uns minutos.</p>';return}
+ if(Date.now()-d.time>(LAPTOP?3600000:86400000)){statusText.textContent='Dados desatualizados';coverage.innerHTML='<p>Os dados estão desatualizados. Voltamos a mostrar preços assim que a recolha terminar.</p>';list.innerHTML='';found=[];return}
  if(rows.length&&(results.scrollTop>300||product.open||dealsModal.open)){
+ if(!LAPTOP)for(const x of d.rows)if(!x.source)shopHost[x.shop]??=x.url.split('/')[2]
  let fresh=new Map(d.rows.map(x=>[x.url,x]))
- for(let x of rows){let newer=fresh.get(x.url);if(!newer||newer.stock!==x.stock||!newer.checked||Date.now()-newer.checked>2100000){if(x.stock!=='Sem stock'){x.stock=newer?.stock==='Sem stock'?'Sem stock':'Por confirmar';x.locations=[]}}}
+ for(let x of rows){let newer=fresh.get(x.url);if(!newer||newer.stock!==x.stock||!newer.checked||Date.now()-newer.checked>(newer.ttl||2100000)){if(x.stock!=='Sem stock'){x.stock=newer?.stock==='Sem stock'?'Sem stock':'Por confirmar';x.locations=[]}}}
  for(let el of list.querySelectorAll('article')){let x=rows[el.querySelector('input').dataset.i];if(x.stock==='Por confirmar'||x.stock==='Sem stock'){el.querySelector('small b').textContent=x.stock;el.querySelector('h3')?.parentNode.querySelector(':scope > b')?.remove()}}
  statusText.textContent='Volta ao topo para atualizar os resultados';return}
  rows=d.rows.map((x,i)=>enrich({...x,id:i},d))
  byProduct=new Map()
  for(let x of rows.filter(x=>x.observed)){let key=x.url.split('#')[0];if(!byProduct.has(key))byProduct.set(key,[]);byProduct.get(key).push(x)}
+ // muito abaixo do preço habitual do tipo é quase sempre peça ou acessório: não abre a lista por relevância
+ typeLow=new Map();if(!LAPTOP)for(const [t,l] of Map.groupBy(rows,x=>x.type))typeLow.set(t,l.map(x=>x.price).sort((a,b)=>a-b)[l.length>>1]*.35)
  processors.innerHTML=[...new Set(rows.map(x=>x.name).filter(Boolean))].sort().map(v=>'<option value="'+esc(v)+'"></option>').join('')
  let old=maxPrice;maxPrice=Math.ceil(Math.max(100,...rows.map(x=>x.price))/100)*100
+ // um artigo de 100 000 € esmagava o cursor: vai até ao percentil 97 e o máximo significa sem limite
+ if(!LAPTOP){let p=rows.map(x=>x.price).sort((a,b)=>a-b)[Math.floor(rows.length*.97)],step=p>500?100:10;maxPrice=Math.max(step,Math.ceil(p/step)*step)}
  lower.max=upper.max=maxPrice
  if(!old||+hi.value===old)hi.value=maxPrice
  if(!old)lo.value=0
- let sharedOpen=!restored&&await restoreSharedComparison(d)
+ let first=!restored,sharedOpen=!restored&&await restoreSharedComparison(d)
  let reopen=sharedOpen||(!restored&&restoreState())
  picked=new Set([...picked].filter(u=>rows.some(x=>x.url===u)))
- statusText.textContent='Atualizado às '+new Date(d.time).toLocaleTimeString('pt-PT')+' · aprox. 30 min'+(d.errors.length?' · '+d.errors.length+(d.errors.length===1?' falha':' falhas'):'')
- sizeBounds();renderStock();renderFilters();prices();if(sharedOpen)expandPane(true);if(!panel.hidden||reopen)compare()
- }catch(e){statusText.textContent='Não foi possível atualizar';console.error(e)}
+ if(first&&SUB_URL&&!sharedOpen){resetAll();active={[SUBK]:new Set([SUB_URL])}}
+ statusText.textContent='Atualizado às '+new Date(d.time).toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})
+ statusText.title=(LAPTOP?'Preços e stock revistos a cada 30 minutos, aproximadamente.':'')+(d.errors.length?' '+d.errors.length+(d.errors.length===1?' fonte falhou':' fontes falharam')+' na última recolha.':'')
+ if(!LAPTOP)for(let [k,id] of RANGES)$(id).hidden=!CAT.ranges.includes(k)||rows.filter(x=>x[k]).length<rows.length*.1
+ sizeBounds();renderStock();renderFilters();prices();if(sharedOpen)expandPane(true);if(!panel.hidden||reopen&&(sharedOpen||!phone()))compare();selection()
+ }catch(e){statusText.textContent='Não foi possível atualizar';if(!rows.length)coverage.innerHTML='<p>Não foi possível carregar os produtos. Verifica a ligação; tentamos outra vez dentro de um minuto.</p>';console.error(e)}
 }
+const byId=Object.fromEntries(CATS.map(c=>[c.id,c]))
+groups.innerHTML=GROUPS.map(g=>'<a href="'+catHref(g[1][0])+'"'+(g===GROUP?' aria-current=true':'')+'>'+g[0]+'</a>').join('')+'<button onclick="openMenu()" title="Ver todas as categorias e subcategorias"><i data-lucide="layout-grid"></i>Todas</button>'
+catTitle.children[1].textContent=CAT.label;catTitle.children[0].dataset.lucide=CAT.icon
+cats.innerHTML=CATS.filter(c=>GROUP[1].includes(c.id)).map(c=>'<a href="'+catHref(c.id)+'"'+(c===CAT?' aria-current=page':'')+' draggable=false style="--t:'+c.color+'"><i data-lucide="'+c.icon+'"></i>'+c.label+'</a>').join('')
+window.lucide?.createIcons()
+{
+ let on=cats.querySelector('[aria-current]')
+ // parte de onde a barra estava na página anterior e desliza até ao separador escolhido
+ let calm=matchMedia('(prefers-reduced-motion:reduce)').matches,to=on.offsetLeft-(cats.clientWidth-on.offsetWidth)/2,was=null
+ try{was=sessionStorage.getItem('radar-cats-'+GROUP[0])}catch{}
+ cats.scrollLeft=was??to
+ if(was!=null)cats.scrollTo({left:to,behavior:calm?'auto':'smooth'})
+ addEventListener('pagehide',()=>{try{sessionStorage.setItem('radar-cats-'+GROUP[0],cats.scrollLeft)}catch{}})
+ let edges=()=>{catbar.classList.toggle('l',cats.scrollLeft>4);catbar.classList.toggle('r',cats.scrollLeft<cats.scrollWidth-cats.clientWidth-4)}
+ cats.addEventListener('scroll',edges,{passive:true});new ResizeObserver(edges).observe(cats)
+ for(let b of catbar.querySelectorAll('.catnav'))b.onclick=()=>cats.scrollBy({left:b.dataset.d*cats.clientWidth*.7,behavior:calm?'auto':'smooth'})
+ // roda do rato na vertical também percorre a barra
+ cats.addEventListener('wheel',e=>{if(!e.ctrlKey&&Math.abs(e.deltaY)>Math.abs(e.deltaX)&&cats.scrollWidth>cats.clientWidth){e.preventDefault();cats.scrollLeft+=e.deltaY*(e.deltaMode?30:1)}},{passive:false})
+ // arrastar com o rato; o toque já desliza nativamente
+ let from=null,moved=false
+ cats.onpointerdown=e=>{moved=false;if(e.pointerType==='mouse'&&e.button===0)from=[e.clientX,cats.scrollLeft]}
+ addEventListener('pointermove',e=>{if(!from)return;let d=e.clientX-from[0];if(Math.abs(d)>5)moved=true;if(moved){cats.classList.add('drag');cats.scrollLeft=from[1]-d}})
+ for(let ev of ['pointerup','pointercancel'])addEventListener(ev,()=>{from=null;cats.classList.remove('drag')})
+ cats.addEventListener('click',e=>{if(moved)e.preventDefault()},true)
+ // favicon: ícone da categoria sobre a cor da categoria
+ favicon.href='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="'+CAT.color+'"/><g transform="translate(5 5) scale(.917)" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'+on.querySelector('svg').innerHTML+'</g></svg>')
+}
+if(!LAPTOP){
+ for(let [k,id] of RANGES)$(id).hidden=!CAT.ranges.includes(k)
+ $('stockBox').append(unknown.parentElement)
+ let keep=[0,1,2,9,...(CAT.ranges.includes('ram')?[6]:[]),...(CAT.ranges.includes('disk')?[10]:[])]
+ for(let o of sorter.options)if(!keep.includes(o.index))o.hidden=o.disabled=true
+ q.placeholder='Procurar em '+LABEL+'…'
+}
+// ---- menu de categorias, painéis e barra inferior
+let menuReady=null
+function menuHtml(sum){
+ return GROUPS.map(([name,ids])=>'<section><h2>'+name+'</h2>'+ids.map(id=>{
+  let c=byId[id],subs=Object.entries(sum[id]||{}).sort(subOrder).map(e=>e[0])
+  return '<div class=mi style="--t:'+c.color+'"><a href="'+catHref(id)+'"'+(c===CAT?' aria-current=page':'')+'><i data-lucide="'+c.icon+'"></i>'+c.label+'</a>'+(subs.length>1?'<button aria-expanded='+(c===CAT)+' aria-label="Subcategorias de '+c.label+'"><i data-lucide="chevron-down"></i></button></div><div class=ms'+(c===CAT?'':' hidden')+'>'+subs.map(v=>'<a href="'+catHref(id,v)+'">'+esc(v)+'</a>').join(''):'')+'</div>'
+ }).join('')+'</section>').join('')
+}
+async function openMenu(){
+ if(menu.open)return
+ if(!menuReady){menuReady=true;menuBody.innerHTML=menuHtml({})
+  fetch('/cats').then(r=>r.json()).then(j=>{menuBody.innerHTML=menuHtml(j);lucide.createIcons()}).catch(()=>{menuReady=null})}
+ menu.showModal();sheetOpened();modalMotion(menu);lucide.createIcons()
+}
+function closeMenu(){if(!menu.open||menu.classList.contains('closing'))return;menu.classList.add('closing');modalMotion(menu,true,()=>{menu.classList.remove('closing');menu.close();syncTabs()})}
+menu.addEventListener('cancel',e=>{e.preventDefault();closeMenu()})
+menu.onclick=e=>{
+ if(e.target===menu){let r=menu.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom)closeMenu();return}
+ let b=e.target.closest('.mi button')
+ if(b){let box=b.parentElement.nextElementSibling,open=box.hidden;b.setAttribute('aria-expanded',open);if(open){box.hidden=false;motion(box)}else motion(box,0,true,()=>box.hidden=true);return}
+ // a página nova ocupa o lugar do painel no histórico: Voltar regressa à categoria anterior
+ let a=e.target.closest('a');if(a&&guard&&!e.metaKey&&!e.ctrlKey){e.preventDefault();location.replace(a.href)}
+}
+function toggleSide(on=!side.classList.contains('show')){
+ expandPane(false)
+ if(!phone()&&!on&&side.classList.contains('show'))motion(side,-14,true,()=>side.classList.remove('show'))
+ else side.classList.toggle('show',on)
+ if(!phone()&&on)motion(side,-14)
+ document.body.classList.toggle('filters',on)
+ if(on)sheetOpened()
+ side.style.translate='';syncTabs()
+}
+function openCompare(){toast.classList.remove('on');if(picked.size)compare();else toastMsg('Marca produtos na lista para os comparares')}
+function goHome(){if(!closeSheet())results.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+let toastTimer
+function toastMsg(t){toast.textContent=t;toast.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('on'),1800)}
+// fecha o painel de cima; devolve false se não havia nenhum aberto
+function closeSheet(){
+ if(product.open)closeProduct();else if(dealsModal.open)closeDeals();else if(menu.open)closeMenu();else if(side.classList.contains('show'))toggleSide(false);else if(!panel.hidden)hidePanel();else return false
+ return true
+}
+function syncTabs(){
+ let on=dealsModal.open?'deals':menu.open?'menu':!panel.hidden?'compare':'list'
+ for(let b of tabbar.children)b.toggleAttribute('aria-current',b.dataset.tab===on)
+}
+// o botão Voltar do telemóvel fecha o painel em vez de sair da página
+let guard=false
+function sheetOpened(){syncTabs();if(phone()&&!guard){guard=true;history.pushState({sheet:1},'')}}
+addEventListener('popstate',()=>{
+ if(!guard)return
+ guard=false
+ let more=(product.open?1:0)+(dealsModal.open?1:0)+(panel.hidden?0:1)>1
+ if(!closeSheet())return history.back()
+ if(more){guard=true;history.pushState({sheet:1},'')}
+ if(rows.length)renderSubs()
+})
+// arrastar o cabeçalho para baixo fecha o painel
+for(let [el,head,close] of [[side,side.querySelector('.bar'),()=>toggleSide(false)],[menu,menu.querySelector('.bar'),closeMenu],[product,product.querySelector('.bar'),()=>closeProduct()],[dealsModal,dealsModal.querySelector('.deals-top'),()=>closeDeals()],[panel,panel.querySelector('.bar'),hidePanel]]){
+ let y0=null,t0,dy=0
+ head.addEventListener('pointerdown',e=>{if(phone()&&!e.target.closest('button,input,label')){y0=e.clientY;t0=e.timeStamp;dy=0;head.setPointerCapture(e.pointerId);el.style.transition='none'}})
+ head.addEventListener('pointermove',e=>{if(y0===null)return;dy=Math.max(0,e.clientY-y0);el.style.translate='0 '+dy+'px'})
+ for(let ev of ['pointerup','pointercancel'])head.addEventListener(ev,e=>{
+  if(y0===null)return
+  y0=null;el.style.transition=''
+  if(ev==='pointerup'&&(dy>el.offsetHeight*.25||dy>30&&dy/(e.timeStamp-t0)>.5))return close()
+  if(dy&&!matchMedia('(prefers-reduced-motion:reduce)').matches)el.animate([{translate:'0 '+dy+'px'},{translate:'0 0'}],{duration:220,easing:'cubic-bezier(.32,.72,0,1)'})
+  el.style.translate=''
+ })
+}
+// deslizar a fotografia na ficha
+{let x0,y0
+ productBody.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true})
+ productBody.addEventListener('touchend',e=>{let g=e.target.closest('.gallery'),dx=e.changedTouches[0].clientX-x0;if(g&&Math.abs(dx)>40&&Math.abs(dx)>2*Math.abs(e.changedTouches[0].clientY-y0))g.querySelector(dx<0?'.next':'.prev')?.click()},{passive:true})}
+// a lista começa por baixo do cabeçalho fixo, que muda de altura com os filtros ativos
+new ResizeObserver(()=>document.body.style.setProperty('--top',$('top').offsetHeight+'px')).observe($('top'))
+window.lucide?.createIcons()
 sync();setInterval(sync,60000)
 window.addEventListener('focus',()=>{if(!product.open&&!dealsModal.open&&results.scrollTop<300)sync()})
 </script></html>
